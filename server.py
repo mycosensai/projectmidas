@@ -21,7 +21,7 @@ DB=DATA/'midas.json'; LOCK=threading.RLock(); UPLOAD_LOCK=threading.Lock()
 SEED={'settings':{'seedingOptIn':False,'maxSeedGB':0,'seedDays':0},'models':[
  {'id':'midas-demo-7b','name':'Midas Demo 7B','family':'Dense transformer','params':'7B','format':'GGUF','license':'Apache-2.0','source':'Example entry · not verified','status':'Demo · no weights','size':'4.1 GB','seeders':0,'leechers':0,'infohash':'','description':'Sample entry only. No weights or download link.'},
  {'id':'midas-vision-base','name':'Open Vision Base','family':'Vision language','params':'3B','format':'safetensors','license':'Review required','source':'Example entry · no upstream verified','status':'Review required','size':'2.7 GB','seeders':0,'leechers':0,'infohash':'','description':'Placeholder. Confirm the upstream source and license before listing.'},
- {'id':'midas-embed-small','name':'Community Embed Small','family':'Embedding','params':'0.5B','format':'safetensors','license':'MIT','source':'Example entry · not verified','status':'Demo · no weights','size':'0.9 GB','seeders':0,'leechers':0,'infohash':'','description':'Example record only; not a verified model distribution.'}], 'posts':[{'id':'welcome','modelId':'midas-demo-7b','handle':'anonymous','text':'Welcome to the local prototype. Share provenance and redistribution terms.','created':'2026-01-01T00:00:00Z'}], 'events':[]}
+ {'id':'midas-embed-small','name':'Community Embed Small','family':'Embedding','params':'0.5B','format':'safetensors','license':'MIT','source':'Example entry · not verified','status':'Demo · no weights','size':'0.9 GB','seeders':0,'leechers':0,'infohash':'','description':'Example record only; not a verified model distribution.'}], 'registry':[], 'posts':[{'id':'welcome','modelId':'midas-demo-7b','handle':'anonymous','text':'Welcome to the local prototype. Share provenance and redistribution terms.','created':'2026-01-01T00:00:00Z'}], 'events':[]}
 def persist():
  tmp=DB.with_suffix('.json.tmp'); tmp.write_text(json.dumps(STATE,indent=2),encoding='utf-8')
  if DB.exists():
@@ -64,6 +64,9 @@ def human_size(n):
   n /= 1024
 def safe_upload_name(raw):
  name=Path(str(raw or '').replace('\\','/')).name.strip()
+ stem,dot,ext=name.rpartition('.')[0],name.rpartition('.')[1],name.rpartition('.')[2]
+ if not dot: stem,ext=name,''
+ name=(stem[:160-len(ext)-1]+'.'+ext if ext else stem[:160])
  name=re.sub(r'[^A-Za-z0-9._-]', '_', name)[:160]
  if not name or name in ('.','..'): raise ValueError('Invalid filename')
  ext=Path(name).suffix.lower()
@@ -154,7 +157,11 @@ class ChunkReader:
    self.remaining[0]-=len(chunk); self.buf+=chunk
   out=self.buf[:size]; self.buf=self.buf[size:]; return out
 def quota_ok(ip):
- now_ts=time.time(); entry=QUOTA_COUNTS.get(ip)
+ now_ts=time.time()
+ if len(QUOTA_COUNTS)>4096:
+  for k,[start,_n] in list(QUOTA_COUNTS.items()):
+   if now_ts-start>7200: QUOTA_COUNTS.pop(k,None)
+ entry=QUOTA_COUNTS.get(ip)
  if not entry or now_ts-entry[0] > 3600: QUOTA_COUNTS[ip]=[now_ts,1]; return True
  if entry[1] >= QUOTA_LIMIT: return False
  entry[1]+=1; return True
@@ -202,6 +209,12 @@ class Handler(BaseHTTPRequestHandler):
      try: return self.send_json(200,query_models(qs.get('q',[''])[0],qs.get('format',[''])[0],qs.get('license',[''])[0],qs.get('status',[''])[0],qs.get('limit',['20'])[0],qs.get('offset',['0'])[0]))
      except ValueError as e: return self.send_json(400,{'error':str(e)})
     if p=='/api/posts': return self.send_json(200,{'posts':STATE['posts']})
+    if p=='/api/registry': return self.send_json(200,{'registry':STATE.get('registry',[])})
+    mr=re.fullmatch(r'/api/registry/([A-Z0-9-]+)',p)
+    if mr:
+     for r in STATE.get('registry',[]):
+      if r['tokenId']==mr.group(1): return self.send_json(200,{'record':r})
+     return self.send_json(404,{'error':'Token not found'})
     if p=='/api/admin':
      if not self.admin_ok(): return self.send_json(401,{'error':'Admin token required'})
      return self.send_json(200,{'models':len(STATE['models']),'posts':len(STATE['posts']),'settings':STATE['settings'],'events':STATE['events'][:10],'torrentClient':False,'vpnCheck':'not configured'})
@@ -233,6 +246,22 @@ class Handler(BaseHTTPRequestHandler):
    return self.send_error(404)
   raw=target.read_bytes(); ctype='text/html; charset=utf-8' if target.suffix=='.html' else 'text/css; charset=utf-8' if target.suffix=='.css' else 'application/javascript; charset=utf-8' if target.suffix=='.js' else 'application/octet-stream'
   self.send_response(200); self.send_header('Content-Type',ctype); self.send_header('X-Content-Type-Options','nosniff'); self.send_header('Content-Security-Policy',"default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; img-src 'self' data:"); self.send_header('Content-Length',str(len(raw))); self.common(); self.end_headers(); self.wfile.write(raw)
+ def do_HEAD(self):
+  p=urlparse(self.path).path
+  if p=='/':
+   p='/index.html'
+  if p.startswith('/api/'):
+   if p in ('/api/health','/api/stats','/api/catalog','/api/posts'):
+    self.send_response(200); self.send_header('Content-Type','application/json; charset=utf-8'); self.send_header('Content-Length','0'); self.common(); self.end_headers(); return
+   return self.send_json(404,{'error':'Not found'})
+  target=(STATIC/p.lstrip('/')).resolve()
+  if STATIC.resolve() not in target.parents and target!=STATIC.resolve(): return self.send_error(403)
+  if target.is_dir(): target=target/'index.html'
+  if not target.is_file():
+   nf=STATIC/'404.html'
+   if nf.is_file(): self.send_response(404); self.send_header('Content-Type','text/html; charset=utf-8'); self.send_header('Content-Length',str(nf.stat().st_size)); self.end_headers(); return
+   return self.send_error(404)
+  self.send_response(200); self.send_header('Content-Type','text/html' if target.suffix=='.html' else 'application/octet-stream'); self.send_header('Content-Length',str(target.stat().st_size)); self.common(); self.end_headers()
  def do_POST(self):
   p=urlparse(self.path).path
   if p=='/api/upload':
@@ -240,7 +269,8 @@ class Handler(BaseHTTPRequestHandler):
    if n<=0: return self.send_json(400,{'error':'Empty body'})
    if n>MAX_UPLOAD: return self.send_json(413,{'error':f'File exceeds the {MAX_UPLOAD/1024**3:.0f} GB limit'})
    if n > shutil.disk_usage(UPLOADS).free: return self.send_json(507,{'error':'Not enough disk space to accept this upload'})
-   if not quota_ok(self.client_address[0]): return self.send_json(429,{'error':'Upload quota exceeded for this IP. Try again later.'})
+   if not quota_ok(self.client_address[0]):
+    self.send_response(429); self.send_header('Content-Type','application/json; charset=utf-8'); self.send_header('Retry-After','60'); self.send_header('Content-Length','0'); self.common(); self.end_headers(); return
    remaining=[n]; reader=ChunkReader(self.rfile, remaining)
    try: model=upload_model(reader,self.headers.get('X-Filename',''),self.headers.get('X-License',''),self.headers.get('X-Source',''),self.headers.get('X-Description',''),self.headers.get('X-Uploader',''))
    except Refused as e: return self.send_json(e.code,{'error':str(e)})
@@ -264,6 +294,15 @@ class Handler(BaseHTTPRequestHandler):
     (TORRENTS/(ih+'.torrent')).write_bytes(raw)
     model={'id':secrets.token_hex(7),'name':safe_text(b['name'],90),'family':safe_text(b.get('family') or 'Community upload',60),'params':safe_text(b.get('version') or 'unreported',80),'format':safe_text(b.get('format') or 'unknown',40),'license':safe_text(b['license'],200),'source':safe_text(b['source'],300),'status':'Local metadata only · review required','size':f'{total/1e9:.2f} GB','seeders':0,'leechers':0,'infohash':ih,'description':f'{nfiles} files · {npieces} pieces; no transfer has started.'}
     STATE['models'].insert(0,model); STATE['events'].insert(0,{'kind':'torrent-created','infohash':ih,'at':now()}); persist(); return self.send_json(201,{'model':model,'torrentFile':'/api/torrent/'+ih})
+   if p=='/api/registry':
+    owner=safe_text(b.get('ownerAddress'),42); modelId=safe_text(b.get('modelId'),80); name=safe_text(b.get('tokenName') or 'Midas Token',80)
+    if not re.fullmatch(r'0x[0-9a-fA-F]{40}',owner): return self.send_json(400,{'error':'A 0x-prefixed 40-character EVM address is required'})
+    model=next((m for m in STATE['models'] if m['id']==modelId),None)
+    if not model: return self.send_json(400,{'error':'Model not found'})
+    reg=STATE.setdefault('registry',[])
+    tokenId='MIDAS-'+f"{len(reg)+1:04d}"
+    rec={'tokenId':tokenId,'modelId':modelId,'ownerAddress':owner,'tokenName':name,'sha256':model.get('sha256') or None,'infohash':model.get('infohash') or None,'status':'off-chain registry entry — not a blockchain transaction','created':now()}
+    reg.append(rec); persist(); return self.send_json(201,{'record':rec})
    if p=='/api/admin/settings':
     if not self.admin_ok(): return self.send_json(401,{'error':'Admin token required'})
     s=STATE['settings']; s.update({'seedingOptIn':bool(b.get('seedingOptIn')),'maxSeedGB':max(0,min(100000,int(b.get('maxSeedGB') or 0))),'seedDays':max(0,min(3650,int(b.get('seedDays') or 0)))}); persist(); return self.send_json(200,{'settings':s,'seedingStarted':False})

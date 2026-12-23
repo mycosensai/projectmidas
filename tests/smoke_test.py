@@ -27,6 +27,21 @@ class MidasSmoke(unittest.TestCase):
   try:
    with urllib.request.urlopen(req,timeout=3) as r: return r.status,json.loads(r.read())
   except urllib.error.HTTPError as e: return e.code,json.loads(e.read())
+ def test_registry_offchain(self):
+  status,data=self.post_raw('/api/upload', b'GGUF registry test', {'X-Filename':'reg.gguf','X-License':'MIT','X-Source':'https://example.test/reg'})
+  self.assertEqual(status,201, data); mid=data['model']['id']
+  st,r=self.post('/api/registry',{'modelId':mid,'ownerAddress':'0x'+'11'*20,'tokenName':'Model One'})
+  self.assertEqual(st,201, r); self.assertTrue(r['record']['tokenId'].startswith('MIDAS-'))
+  self.assertEqual(self.get('/api/registry')[0],200)
+  self.assertEqual(self.post('/api/registry',{'modelId':mid,'ownerAddress':'not-an-address'})[0],400)
+ def test_head_requests(self):
+  for path in ('/','/catalog.html','/api/health','/api/stats'):
+   req=urllib.request.Request(self.base+path, method='HEAD')
+   with urllib.request.urlopen(req, timeout=3) as r: self.assertEqual(r.status,200, path)
+ def test_long_filename_keeps_extension(self):
+  name='x'*220+'.gguf'
+  status,data=self.post_raw('/api/upload', b'GGUF' + os.urandom(16), {'X-Filename':name,'X-License':'MIT','X-Source':'https://example.test/long'})
+  self.assertEqual(status,201, data); self.assertTrue(data['model']['fileName'].endswith('.gguf'))
  def test_pages_and_health(self):
   for p in ('/','/catalog.html','/admin.html','/model.html','/upload.html','/assets/midas.css','/assets/midas.js'):
    with self.subTest(path=p): self.assertEqual(self.get(p)[0],200)

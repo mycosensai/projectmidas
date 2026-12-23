@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex"><meta name="theme-color" content="#050409">
+  <title>Registry / Project Midas</title>
+  <link rel="stylesheet" href="/assets/midas.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="wordmark" href="/"><span class="mark">M</span><span>PROJECT <b>MIDAS</b><small>MODEL COMMONS / 01</small></span></a>
+    <nav class="main-nav"><a href="/">Overview</a><a href="/catalog.html">Catalog</a><a href="/upload.html">Upload</a><a href="/registry.html" class="active">Registry</a><a href="/admin.html">Node console</a></nav>
+    <div class="top-status"><span class="pulse"></span>OFF-CHAIN REGISTRY</div>
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+  </header>
+  <main class="wrap">
+    <section class="page-head">
+      <div><p class="eyebrow">[ TOKEN / ASSET REGISTRY ]</p><h1>REGISTRY.</h1></div>
+      <p>Create an off-chain registry entry linking a model record to an owner address. This is not a blockchain transaction, not a coin, and not encryption.</p>
+    </section>
+    <div class="notice"><strong>WHAT THIS IS NOT.</strong> No token is minted, no chain is contacted, no WalletConnect session is opened, and no file is encrypted. On-chain embedding of multi-GB weights is not practical; a real design would store a hash/pointer on-chain and the payload on IPFS/Arweave, with a token representing rights or access.</div>
+    <div class="catalog-layout">
+      <section>
+        <form id="registry-form" class="panel">
+          <span class="kicker">[ REGISTER AN ASSET ]</span><h3>Link model to owner</h3>
+          <div class="form-grid">
+            <select class="input wide" id="model-id" name="modelId"><option value="">Select a model…</option></select>
+            <input class="input wide" id="owner" name="ownerAddress" placeholder="0x + 40 hex characters" maxlength="42" required>
+            <input class="input wide" id="tname" name="tokenName" placeholder="Token name (optional)" maxlength="80">
+          </div>
+          <div class="hero-actions" style="margin-top:14px">
+            <button class="button primary" type="submit">REGISTER OFF-CHAIN <span>↗</span></button>
+            <span class="status" id="rstate">READY</span>
+          </div>
+        </form>
+        <div class="panel"><span class="kicker">[ ENTRIES ]</span><h3>Registry records</h3><div id="rows"><p class="muted">Loading…</p></div></div>
+      </section>
+      <aside>
+        <section class="side-panel"><span class="kicker">[ FIELDS ]</span><h3>Owner address</h3><p>EVM address only (0x + 40 hex). Solana addresses are not accepted by this prototype.</p></section>
+        <section class="side-panel"><span class="kicker">[ NEXT ]</span><h3>On-chain path</h3><p>A real implementation needs a chain, a token standard, storage for the payload, and legal review of what the token represents.</p></section>
+      </aside>
+    </div>
+  </main>
+  <footer class="footer"><a class="wordmark" href="/"><span class="mark">M</span><span>PROJECT <b>MIDAS</b><small>MODEL COMMONS / 01</small></span></a><span>OFF-CHAIN ONLY.<br>NO TOKEN IS MINTED HERE.</span><span>LOCAL PROTOTYPE / © 2026</span></footer>
+  <script>
+  const $=s=>document.querySelector(s);
+  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  async function loadModels(){const r=await fetch('/api/catalog');const d=await r.json();const sel=$('#model-id');sel.innerHTML='<option value="">Select a model…</option>'+d.models.map(m=>`<option value="${m.id}">${esc(m.name)} — ${esc(m.status)}</option>`).join('');}
+  async function loadRegistry(){const r=await fetch('/api/registry');const d=await r.json();$('#rows').innerHTML=d.registry.length?d.registry.map(x=>`<article class="post"><div class="post-head"><span>${esc(x.tokenId)} / ${esc(x.ownerAddress)}</span><span>${new Date(x.created).toLocaleString()}</span></div><p>${esc(x.tokenName)} · model ${esc(x.modelId)}<br><span class="code">${esc(x.status)}</span></p></article>`).join(''):'<p class="muted">No registry entries yet.</p>';}
+  document.addEventListener('DOMContentLoaded',async()=>{await loadModels();await loadRegistry();$('#registry-form').addEventListener('submit',async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));try{const r=await fetch('/api/registry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});const j=await r.json();if(!r.ok){alert(j.error);return}$('#rstate').textContent='RECORDED '+j.record.tokenId;e.target.reset();await loadRegistry();}catch(err){alert('Registry error')}});});
+  </script>
+</body>
+</html>
