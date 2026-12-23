@@ -77,3 +77,9 @@ No malware scanning, no authentication, no public deployment, and no VPN routing
 - Frontend: filters, debounced search, URL sync, load-more, skeletons, copy buttons, upload progress/cancel, draft persistence, admin token prompt.
 
 Run: `python3 server.py` → `http://127.0.0.1:8787/`. Set `MIDAS_ADMIN_TOKEN` to protect the console. See `IMPROVEMENTS.md` for 100 tracked items (implemented vs planned).
+
+## Visual
+
+Every page mounts a fixed canvas of descending gold glitter behind the content (`initSparkles` in `web/assets/midas.js`). It respects `prefers-reduced-motion`, caps device pixel ratio, and clears when the tab is hidden. The canonical palette remains `--void #050409`, `--obsidian #08070d`, `--gold #d4af37`, `--gold300 #f0de8e`, `--text #efeae0`.
+
+See `IMPROVEMENTS-1000.md` for the 1,000-item backlog and `IMPROVEMENTS.md` for the first 100.

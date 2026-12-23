@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Project Midas local-first catalog API and static server."""
 from __future__ import annotations
-import hashlib, json, os, re, secrets, shutil, threading, time
+import hashlib, hmac, json, os, re, secrets, shutil, threading, time
 from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -15,6 +15,8 @@ QUOTA_LIMIT=int(os.environ.get('MIDAS_UPLOAD_PER_HOUR','12'))
 QUOTA_COUNTS={}
 ALLOWED_EXT={'.gguf':['GGUF'],'.safetensors':['safetensors'],'.onnx':['ONNX'],'.ort':['ONNX Runtime'],'.h5':['HDF5'],'.hdf5':['HDF5'],'.keras':['Keras'],'.tflite':['TFLite'],'.mlmodel':['Core ML'],'.xml':['OpenVINO'],'.npy':['NumPy array'],'.npz':['NumPy archive']}
 ADMIN_TOKEN=os.environ.get('MIDAS_ADMIN_TOKEN','').strip()
+class Refused(ValueError):
+ def __init__(self,msg,code=415): super().__init__(msg); self.code=code
 DB=DATA/'midas.json'; LOCK=threading.RLock(); UPLOAD_LOCK=threading.Lock()
 SEED={'settings':{'seedingOptIn':False,'maxSeedGB':0,'seedDays':0},'models':[
  {'id':'midas-demo-7b','name':'Midas Demo 7B','family':'Dense transformer','params':'7B','format':'GGUF','license':'Apache-2.0','source':'Example entry · not verified','status':'Demo · no weights','size':'4.1 GB','seeders':0,'leechers':0,'infohash':'','description':'Sample entry only. No weights or download link.'},
@@ -65,8 +67,8 @@ def safe_upload_name(raw):
  name=re.sub(r'[^A-Za-z0-9._-]', '_', name)[:160]
  if not name or name in ('.','..'): raise ValueError('Invalid filename')
  ext=Path(name).suffix.lower()
- if ext in {'.pt','.pth','.ckpt','.bin'}: raise ValueError('Pickle-based checkpoints are refused for safety. Convert to safetensors/GGUF/ONNX first.')
- if ext not in ALLOWED_EXT: raise ValueError(f'File type {ext or "(none)"} is not accepted. Allowed: '+', '.join(sorted(ALLOWED_EXT)))
+ if ext in {'.pt','.pth','.ckpt','.bin'}: raise Refused('Pickle-based checkpoints are refused for safety. Convert to safetensors/GGUF/ONNX first.')
+ if ext not in ALLOWED_EXT: raise Refused(f'File type {ext or "(none)"} is not accepted. Allowed: '+', '.join(sorted(ALLOWED_EXT)))
  return name
 def sha256_file(path: Path) -> str:
  h=hashlib.sha256()
@@ -170,18 +172,19 @@ def query_models(q='', format='', license='', status='', limit=20, offset=0):
  return {'models':out[offset:offset+limit],'total':len(out),'limit':limit,'offset':offset}
 class Handler(BaseHTTPRequestHandler):
  server_version='Midas'
+ sys_version=''
  def log_message(self,fmt,*args): print(f'{self.address_string()} {fmt%args}')
  def common(self):
-  self.send_header('X-Content-Type-Options','nosniff'); self.send_header('X-Frame-Options','DENY'); self.send_header('Referrer-Policy','no-referrer'); self.send_header('Permissions-Policy','geolocation=(), camera=(), microphone=()'); self.send_header('Cross-Origin-Opener-Policy','same-origin')
+  self.send_header('X-Frame-Options','DENY'); self.send_header('Referrer-Policy','no-referrer'); self.send_header('Permissions-Policy','geolocation=(), camera=(), microphone=()'); self.send_header('Cross-Origin-Opener-Policy','same-origin')
  def send_json(self,code,obj):
-  raw=json.dumps(obj,ensure_ascii=False).encode(); self.send_response(code); self.send_header('Content-Type','application/json; charset=utf-8'); self.send_header('Cache-Control','no-store'); self.send_header('Content-Length',str(len(raw))); self.common(); self.end_headers(); self.wfile.write(raw)
+  raw=json.dumps(obj,ensure_ascii=False).encode(); self.send_response(code); self.send_header('Content-Type','application/json; charset=utf-8'); self.send_header('Cache-Control','no-store'); self.send_header('Content-Length',str(len(raw))); self.common(); self.send_header('X-Content-Type-Options','nosniff'); self.end_headers(); self.wfile.write(raw)
  def body(self):
   n=int(self.headers.get('Content-Length','0'))
   if n>1000000: raise ValueError('Request too large')
   return json.loads(self.rfile.read(n) or b'{}')
  def admin_ok(self):
   if not ADMIN_TOKEN: return True
-  return self.headers.get('Authorization')==f'Bearer {ADMIN_TOKEN}' or self.headers.get('X-Midas-Token')==ADMIN_TOKEN
+  return hmac.compare_digest(self.headers.get('Authorization',''),f'Bearer {ADMIN_TOKEN}') or hmac.compare_digest(self.headers.get('X-Midas-Token',''),ADMIN_TOKEN)
  def do_GET(self):
   u=urlparse(self.path); p=unquote(u.path)
   if p.startswith('/api/'):
@@ -236,9 +239,11 @@ class Handler(BaseHTTPRequestHandler):
    n=int(self.headers.get('Content-Length','0') or 0)
    if n<=0: return self.send_json(400,{'error':'Empty body'})
    if n>MAX_UPLOAD: return self.send_json(413,{'error':f'File exceeds the {MAX_UPLOAD/1024**3:.0f} GB limit'})
+   if n > shutil.disk_usage(UPLOADS).free: return self.send_json(507,{'error':'Not enough disk space to accept this upload'})
    if not quota_ok(self.client_address[0]): return self.send_json(429,{'error':'Upload quota exceeded for this IP. Try again later.'})
    remaining=[n]; reader=ChunkReader(self.rfile, remaining)
    try: model=upload_model(reader,self.headers.get('X-Filename',''),self.headers.get('X-License',''),self.headers.get('X-Source',''),self.headers.get('X-Description',''),self.headers.get('X-Uploader',''))
+   except Refused as e: return self.send_json(e.code,{'error':str(e)})
    except ValueError as e: return self.send_json(400,{'error':str(e)})
    code=200 if model.get('duplicateOf') else 201
    return self.send_json(code,{'model':model,'duplicate':bool(model.get('duplicateOf'))})

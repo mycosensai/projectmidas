@@ -75,7 +75,7 @@ class MidasSmoke(unittest.TestCase):
  def test_upload_rejects_pickle_and_unknown_types(self):
   for name in ('model.pt','model.exe'):
    status,data=self.post_raw('/api/upload', b'x', {'X-Filename':name,'X-License':'MIT','X-Source':'https://example.test'})
-   self.assertEqual(status,400, (name,data))
+   self.assertEqual(status,415, (name,data))
    msg=data['error'].lower(); self.assertTrue('refused' in msg or 'not accepted' in msg, msg)
  def test_local_model_registration_creates_torrent(self):
   model_dir=Path(self.tmp.name)/'models'/'smoke-model'; model_dir.mkdir(parents=True)
