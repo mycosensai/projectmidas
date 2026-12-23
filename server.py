@@ -15,6 +15,7 @@ QUOTA_LIMIT=int(os.environ.get('MIDAS_UPLOAD_PER_HOUR','12'))
 QUOTA_COUNTS={}
 ALLOWED_EXT={'.gguf':['GGUF'],'.safetensors':['safetensors'],'.onnx':['ONNX'],'.ort':['ONNX Runtime'],'.h5':['HDF5'],'.hdf5':['HDF5'],'.keras':['Keras'],'.tflite':['TFLite'],'.mlmodel':['Core ML'],'.xml':['OpenVINO'],'.npy':['NumPy array'],'.npz':['NumPy archive']}
 ADMIN_TOKEN=os.environ.get('MIDAS_ADMIN_TOKEN','').strip()
+SWARM_URL=os.environ.get('MIDAS_SWARM_URL','http://127.0.0.1:8790')
 class Refused(ValueError):
  def __init__(self,msg,code=415): super().__init__(msg); self.code=code
 DB=DATA/'midas.json'; LOCK=threading.RLock(); UPLOAD_LOCK=threading.Lock()
@@ -209,6 +210,11 @@ class Handler(BaseHTTPRequestHandler):
      try: return self.send_json(200,query_models(qs.get('q',[''])[0],qs.get('format',[''])[0],qs.get('license',[''])[0],qs.get('status',[''])[0],qs.get('limit',['20'])[0],qs.get('offset',['0'])[0]))
      except ValueError as e: return self.send_json(400,{'error':str(e)})
     if p=='/api/posts': return self.send_json(200,{'posts':STATE['posts']})
+    if p=='/api/swarm':
+     import urllib.request
+     try:
+      with urllib.request.urlopen(SWARM_URL+'/api/swarm',timeout=3) as r: return self.send_json(200,json.loads(r.read()))
+     except Exception: return self.send_json(503,{'error':'Swarm service offline','hint':'Run: python3 swarm.py with a libtorrent-enabled interpreter'})
     if p=='/api/registry': return self.send_json(200,{'registry':STATE.get('registry',[])})
     mr=re.fullmatch(r'/api/registry/([A-Z0-9-]+)',p)
     if mr:
@@ -277,6 +283,16 @@ class Handler(BaseHTTPRequestHandler):
    except ValueError as e: return self.send_json(400,{'error':str(e)})
    code=200 if model.get('duplicateOf') else 201
    return self.send_json(code,{'model':model,'duplicate':bool(model.get('duplicateOf'))})
+  if p.startswith('/api/swarm/') or p=='/api/swarm':
+   import urllib.request
+   try:
+    n=int(self.headers.get('Content-Length','0') or 0); raw=self.rfile.read(n) if n else b'{}'
+    req=urllib.request.Request(SWARM_URL+p,data=raw,headers={'Content-Type':'application/json'},method=self.command)
+    with urllib.request.urlopen(req,timeout=10) as r: return self.send_json(r.status,json.loads(r.read()))
+   except urllib.error.HTTPError as e:
+    try: return self.send_json(e.code,json.loads(e.read()))
+    except Exception: return self.send_json(e.code,{'error':'Swarm error'})
+   except Exception: return self.send_json(503,{'error':'Swarm service offline'})
   try: b=self.body()
   except Exception as e: return self.send_json(400,{'error':str(e)})
   with LOCK:

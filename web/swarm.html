@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex"><meta name="theme-color" content="#050409">
+  <title>Swarm / Project Midas</title>
+  <link rel="stylesheet" href="/assets/midas.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="wordmark" href="/"><span class="mark">M</span><span>PROJECT <b>MIDAS</b><small>MODEL COMMONS / 01</small></span></a>
+    <nav class="main-nav"><a href="/">Overview</a><a href="/catalog.html">Catalog</a><a href="/upload.html">Upload</a><a href="/registry.html">Registry</a><a href="/swarm.html" class="active">Swarm</a><a href="/admin.html">Node console</a></nav>
+    <div class="top-status"><span class="pulse"></span>LIVE SWARM CHANNELS</div>
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+  </header>
+  <main class="wrap">
+    <section class="page-head">
+      <div><p class="eyebrow">[ BITTORRENT / SEED + LEECH ]</p><h1>SWARM CHANNELS.</h1></div>
+      <p>Start live seeding or leeching for a torrent in <code>data/torrents</code>. Sessions run in a separate libtorrent service and are listed below.</p>
+    </section>
+    <div class="notice" id="swarm-notice"><strong>SWARM SERVICE CHECK.</strong> The control service runs separately on 127.0.0.1:8790 with a libtorrent-enabled Python. Restarting it stops all torrent handles.</div>
+    <div class="catalog-layout">
+      <section>
+        <form id="swarm-form" class="panel">
+          <span class="kicker">[ CHANNEL CONTROL ]</span><h3>Start a channel</h3>
+          <div class="form-grid">
+            <input class="input wide" id="target" placeholder="Torrent filename (e.g. <infohash>.torrent) or 40-hex infohash" required>
+            <select class="input wide" id="action"><option value="seed">Seed (upload to peers)</option><option value="leech">Leech (download from peers)</option></select>
+          </div>
+          <div class="hero-actions" style="margin-top:14px">
+            <button class="button primary" id="ssubmit" type="submit">START CHANNEL <span>↗</span></button>
+            <span class="status" id="sstate">READY</span>
+          </div>
+        </form>
+        <div class="panel"><span class="kicker">[ ACTIVE SESSIONS ]</span><h3>Live channels</h3><div id="rows"><p class="muted">Loading…</p></div></div>
+      </section>
+      <aside>
+        <section class="side-panel"><span class="kicker">[ WHAT HAPPENS ]</span><h3>Real transfers</h3><p>libtorrent opens a peer connection, announces via DHT, and moves pieces. Seeders upload; leechers download and re-seed when complete.</p></section>
+        <section class="side-panel"><span class="kicker">[ LIMITS ]</span><h3>Local-only control</h3><p>No tracker is configured by default; DHT is used for peer discovery. Public deployment requires your own tracker or the ability to reach peers.</p></section>
+      </aside>
+    </div>
+  </main>
+  <footer class="footer"><a class="wordmark" href="/"><span class="mark">M</span><span>PROJECT <b>MIDAS</b><small>MODEL COMMONS / 01</small></span></a><span>LIVE SEED/LEECH VIA LIBTORRENT.<br>NO TRACKER BY DEFAULT.</span><span>LOCAL PROTOTYPE / © 2026</span></footer>
+  <script>
+  const $=s=>document.querySelector(s);
+  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const fmt=n=>n>1048576?(n/1048576).toFixed(1)+' MB/s':(n/1024).toFixed(0)+' KB/s';
+  async function refresh(){
+    try{
+      const r=await fetch('/api/swarm'); const d=await r.json();
+      $('#rows').innerHTML=d.sessions&&d.sessions.length?d.sessions.map(s=>`<article class="post"><div class="post-head"><span>${esc(s.action||'session')} / ${esc(s.infohash.slice(0,12))}…</span><span>${esc(s.state)}</span></div><p>${Math.round((s.progress||0)*100)}% · ${s.seeds} seeds · ${s.peers} peers · ⬇${fmt(s.download_speed)} · ⬆${fmt(s.upload_speed)}</p><button class="tag copy-btn" data-stop="${esc(s.infohash)}">STOP</button></article>`).join(''):'<p class="muted">No active channels.</p>';
+      document.querySelectorAll('[data-stop]').forEach(b=>b.onclick=async()=>{await fetch('/api/swarm/'+b.dataset.stop,{method:'DELETE'});refresh()});
+      $('#swarm-notice').innerHTML='<strong>SWARM SERVICE ONLINE.</strong> Channels are live in this process. Restarting the service stops them.';
+    }catch(e){ $('#rows').innerHTML='<p class="muted">Swarm service offline. Start <code>swarm.py</code> with a libtorrent-enabled Python.</p>'; $('#swarm-notice').innerHTML='<strong>SWARM SERVICE OFFLINE.</strong> Start the control service to create channels.'; }
+  }
+  document.addEventListener('DOMContentLoaded',async()=>{await refresh();setInterval(refresh,3000);
+    $('#swarm-form').addEventListener('submit',async e=>{e.preventDefault();const d={torrent:$('#target').value};const action=$('#action').value;
+      const r=await fetch('/api/swarm/'+action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});
+      const j=await r.json(); $('#sstate').textContent=r.ok===false?'FAILED':'STARTED'; if(!r.ok) alert(j.error||j.hint||'Failed'); else $('#sstate').textContent='STARTED '+j.infohash.slice(0,12)+'…'; await refresh(); });
+  });
+  </script>
+</body>
+</html>

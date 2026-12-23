@@ -5,7 +5,7 @@ class MidasSmoke(unittest.TestCase):
  @classmethod
  def setUpClass(cls):
   with socket.socket() as s: s.bind(('127.0.0.1',0)); cls.port=s.getsockname()[1]
-  env=os.environ.copy(); env['MIDAS_PORT']=str(cls.port); cls.tmp=tempfile.TemporaryDirectory(prefix='midas-test-'); env['MIDAS_DATA_DIR']=cls.tmp.name
+  env=os.environ.copy(); env['MIDAS_PORT']=str(cls.port); cls.tmp=tempfile.TemporaryDirectory(prefix='midas-test-'); env['MIDAS_DATA_DIR']=cls.tmp.name; env['MIDAS_SWARM_URL']='http://127.0.0.1:9'
   cls.proc=subprocess.Popen([sys.executable,str(ROOT/'server.py')],cwd=ROOT,env=env,stdout=subprocess.DEVNULL,stderr=subprocess.PIPE)
   cls.base=f'http://127.0.0.1:{cls.port}'
   for _ in range(60):
@@ -34,6 +34,8 @@ class MidasSmoke(unittest.TestCase):
   self.assertEqual(st,201, r); self.assertTrue(r['record']['tokenId'].startswith('MIDAS-'))
   self.assertEqual(self.get('/api/registry')[0],200)
   self.assertEqual(self.post('/api/registry',{'modelId':mid,'ownerAddress':'not-an-address'})[0],400)
+ def test_swarm_offline(self):
+  self.assertEqual(self.get('/api/swarm')[0],503)
  def test_head_requests(self):
   for path in ('/','/catalog.html','/api/health','/api/stats'):
    req=urllib.request.Request(self.base+path, method='HEAD')
