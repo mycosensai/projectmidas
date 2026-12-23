@@ -1,1 +1,1 @@
-{"name":"project-midas","version":"0.1.0","private":true,"description":"Project Midas model commons: license-aware catalog and opt-in BitTorrent mirroring","main":"server.js","scripts":{"start":"node server.js","check":"node --check server.js"},"engines":{"node":">=20"}}
+{"name":"project-midas","version":"0.2.0","private":true,"description":"Project Midas — gold/obsidian model commons","scripts":{"start":"python3 server.py"},"engines":{"python":">=3.10"}}

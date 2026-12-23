@@ -1,29 +1,66 @@
-# Project Midas — local prototype
+# Project Midas — Gold/Obsidian model commons
 
-A license-aware catalog and opt-in BitTorrent mirroring proof-of-concept.
+A local-first, license-aware catalog and community index for redistributable AI weights. The interface uses the Project Midas gold-on-obsidian visual system and consists of Overview, Catalog/Forum, Model Dossier, and Node Console pages.
 
 ## Run locally
 
-Requires Node.js 20+. `npm start` starts the web app at http://127.0.0.1:8787. State is in `data/midas.sqlite.json` (JSON in this prototype); models are NOT automatically downloaded or shared.
+Requires Python 3.10+:
 
-- `/` — project explainer and node map (illustrative, browser-generated points; not live geolocation).
-- `/catalog` — public listing/forum, local search and detail pages.
-- `/admin` — local admin overview and operational controls. In this prototype controls affect local app settings only and are not an authentication boundary; do not expose this port to the internet.
-- `/api/health`, `/api/catalog`, `/api/admin` — inspect API.
+```sh
+python3 server.py
+```
 
-## Add a model locally
+Open <http://127.0.0.1:8787>. Defaults to loopback only. State lives in `data/midas.json`; model folders must be inside `data/models/`; generated torrent metadata is saved under `data/torrents/`.
 
-1. Copy legally redistributable model files into a directory.
-2. Start the server and open `/catalog`.
-3. Use **Register local model folder** to submit an absolute local path. This prototype does not accept uploads and does not download the path's contents over HTTP. It generates a v1 torrent and piece hashes for files on disk.
-4. Review the license, source, and provenance fields before publishing the listing.
+## Components
 
-**Important:** this first slice does not initiate a BitTorrent transfer or publicly announce the torrent. The preceding local seed/leech experiment is in `../model-seed`; the web prototype only generates metadata. Public seeding requires a tracker/DHT-capable client, a model directory the process can read, egress/port configuration, a tested VPN kill switch, and user opt-in. No admin toggle can replace those host/network prerequisites.
+- **Python** `server.py`: static HTTP server, JSON API, local torrent-v1 metadata generation, forum/catalog persistence, strict local model-root constraint.
+- **HTML/CSS/JavaScript** `web/`: responsive gold-on-black cyberpunk layout, overview, catalog, model dossiers, forum, illustrative map, and admin controls.
+- **Java 17** `java/src/main/java/win/projectmidas/MidasHealth.java`: optional loopback-only health sidecar; build/run instructions below.
+- **Rust** `rust/midas-hash`: SHA-256 per-file manifest-root CLI for verifying local model folders.
 
-## Anonymous mode
+### Java sidecar (optional)
 
-Read-only catalog browsing needs no account. Posting and changes in this prototype are local and unprotected; it is not safe to run on a public interface. Real anonymous participation would still expose network metadata to a tracker/peer unless routed correctly; do not promise anonymity. Add rate limits, moderation/abuse reporting, CSRF defenses, authentication for admin, signed manifests, backups, logs policy, and threat-model review before deployment.
+```sh
+mkdir -p build/java
+javac -d build/java java/src/main/java/win/projectmidas/MidasHealth.java
+java -cp build/java win.projectmidas.MidasHealth
+```
 
-## Scope
+Health endpoint: `http://127.0.0.1:8788/health`.
 
-The request for "1,000 features" is converted into a small, testable first slice rather than a giant unverified feature dump. No claims of legal, anonymity, security, live map, or production readiness are made. Only list models whose licenses permit redistribution; maintain takedown/contact process and provenance. Do not list leaked or access-controlled weights.
+### Rust manifest hasher (optional)
+
+```sh
+cargo run --manifest-path rust/midas-hash/Cargo.toml -- data/models/my-model
+```
+
+Emits JSON containing each relative file path, byte count, SHA-256, and a deterministic manifest root. It does not sign the manifest; the hash is not publisher authentication.
+
+## Boundaries / unfinished production work
+
+- No live BitTorrent client, DHT/tracker announcing, seeding or leeching is integrated with the website. The app can create a `.torrent` file from a local folder only.
+- The node dashboard is unauthenticated and is not an authorization boundary. Do not bind to a public interface or expose it through a VPN/proxy.
+- No VPN tunnel configuration, kill switch, egress verification, or anonymity guarantee.
+- Map is illustrative, not live peer data. No peer geolocation is collected.
+- Demo records are placeholders. Validate license, source, provenance and redistribution permissions before listing real weights.
+- Production requires authentication/authorization, CSRF/rate limits/moderation, signed manifests, backups, audit/privacy policy, threat model, and tested VPN isolation before any public deployment or seeding.
+
+
+## Uploading weights
+
+`POST /api/upload` accepts the raw file bytes with metadata headers:
+
+- `X-Filename` (required, allowlisted extension)
+- `X-License` (required by policy; stored on the record)
+- `X-Source` (upstream URL or repo)
+- `X-Description` (optional, 500 char cap)
+- `X-Uploader` (optional pseudonym)
+
+The server streams the body to a per-upload directory, computes SHA-256, writes a BitTorrent v1 descriptor for the file, and adds an entry marked **Uploaded · unreviewed**. `GET /api/file/<model-id>` returns the stored bytes as an attachment; `GET /api/torrent/<infohash>` returns the descriptor.
+
+Accepted: `.gguf`, `.safetensors`, `.onnx`, `.ort`, `.h5`, `.hdf5`, `.keras`, `.tflite`, `.mlmodel`, `.xml`, `.npy`, `.npz`.
+Refused: pickle checkpoints (`.pt`, `.pth`, `.ckpt`, `.bin`), executables, archives, and any other extension.
+Default cap: 8 GB per file (`MIDAS_MAX_UPLOAD_GB`).
+
+No malware scanning, no authentication, no public deployment, and no VPN routing are implemented. Unreviewed uploads are not endorsements. Uploads are visible to anyone who can reach the local service and the server sees the uploader's IP.

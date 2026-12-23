@@ -1,3 +1,10 @@
+# Local generated/runtime state
+__pycache__/
+*.py[cod]
+/build/
+/target/
+rust/**/target/
+*.class
 node_modules/
 .env
 .env.*
@@ -7,4 +14,4 @@ node_modules/
 # Local catalog data, model files and generated torrents are not source-control content.
 data/midas.json
 data/models/
-data/*.torrent
+data/torrents/
