@@ -64,3 +64,16 @@ Refused: pickle checkpoints (`.pt`, `.pth`, `.ckpt`, `.bin`), executables, archi
 Default cap: 8 GB per file (`MIDAS_MAX_UPLOAD_GB`).
 
 No malware scanning, no authentication, no public deployment, and no VPN routing are implemented. Unreviewed uploads are not endorsements. Uploads are visible to anyone who can reach the local service and the server sees the uploader's IP.
+
+## Hardening and API additions (2026-12-23)
+
+- Uploads are deduplicated by SHA-256: a repeat returns the original record with HTTP 200 and `duplicate: true`.
+- Uploads are validated by magic bytes for `.gguf` (`GGUF`), `.safetensors` (JSON header), `.npy`, and `.npz`.
+- Per-IP upload quota: `MIDAS_UPLOAD_PER_HOUR` (default 12) → HTTP 429.
+- Admin endpoints require `MIDAS_ADMIN_TOKEN` (Bearer or `X-Midas-Token`) when set; unset means local-only access.
+- New endpoints: `GET /api/model/<id>`, `GET /api/stats`, `GET /api/search?q=&format=&license=&status=&limit=&offset=`.
+- State writes are atomic (`tmp` + replace) and keep `data/midas.json.bak`.
+- Security headers added; custom `/404.html`; `robots.txt` disallows `/api/` and `/admin.html`.
+- Frontend: filters, debounced search, URL sync, load-more, skeletons, copy buttons, upload progress/cancel, draft persistence, admin token prompt.
+
+Run: `python3 server.py` → `http://127.0.0.1:8787/`. Set `MIDAS_ADMIN_TOKEN` to protect the console. See `IMPROVEMENTS.md` for 100 tracked items (implemented vs planned).

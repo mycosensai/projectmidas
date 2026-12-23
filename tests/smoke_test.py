@@ -12,12 +12,16 @@ class MidasSmoke(unittest.TestCase):
    try:
     with urllib.request.urlopen(cls.base+'/api/health',timeout=.4): break
    except Exception: time.sleep(.15)
-  else: raise RuntimeError('Midas server did not start')
+  else:
+   err=cls.proc.stderr.read().decode('utf-8','replace') if cls.proc.stderr else ''
+   raise RuntimeError('Midas server did not start: ' + err[-800:])
  @classmethod
  def tearDownClass(cls):
   cls.proc.terminate(); cls.proc.wait(timeout=5); cls.tmp.cleanup()
  def get(self,path):
-  with urllib.request.urlopen(self.base+path,timeout=3) as r: return r.status,r.headers,r.read()
+  try:
+   with urllib.request.urlopen(self.base+path,timeout=3) as r: return r.status,r.headers,r.read()
+  except urllib.error.HTTPError as e: return e.code,e.headers,e.read()
  def post(self,path,payload):
   req=urllib.request.Request(self.base+path,data=json.dumps(payload).encode(),headers={'Content-Type':'application/json'},method='POST')
   try:
@@ -40,13 +44,34 @@ class MidasSmoke(unittest.TestCase):
    with urllib.request.urlopen(req, timeout=10) as r: return r.status, json.loads(r.read())
   except urllib.error.HTTPError as e: return e.code, json.loads(e.read())
  def test_upload_roundtrip(self):
-  payload=b'FAKE-GGUF-HEADER\n' + os.urandom(4096)
+  payload=b'GGUF' + b'FAKE-GGUF-HEADER\n' + os.urandom(4096)
   status,data=self.post_raw('/api/upload', payload, {'X-Filename':'smoke-model.gguf','X-License':'MIT','X-Source':'https://example.test/model','X-Description':'Smoke upload','X-Uploader':'tester'})
   self.assertEqual(status,201, data)
   m=data['model']
   self.assertEqual(m['format'],'GGUF'); self.assertEqual(m['bytes'],len(payload)); self.assertEqual(m['sha256'],hashlib.sha256(payload).hexdigest())
   st,headers,body=self.get('/api/file/'+m['id'])
   self.assertEqual(st,200); self.assertEqual(body,payload); self.assertEqual(headers.get_content_type(),'application/octet-stream')
+ def test_upload_dedupe(self):
+  payload=b'GGUF' + b'SAME-BYTES-FOR-DEDUPE\n'
+  h={'X-Filename':'dedupe.gguf','X-License':'MIT','X-Source':'https://example.test/dedupe'}
+  s1,d1=self.post_raw('/api/upload', payload, h); s2,d2=self.post_raw('/api/upload', payload, h)
+  before=len(json.loads(self.get('/api/catalog')[2])['models'])
+  self.assertEqual(s1,201); self.assertEqual(s2,200, d2)
+  self.assertTrue(d2.get('duplicate')); self.assertEqual(d1['model']['id'], d2['model']['id'])
+  after=len(json.loads(self.get('/api/catalog')[2])['models']); self.assertEqual(before, after)
+ def test_rejects_bad_gguf_magic(self):
+  status,data=self.post_raw('/api/upload', b'NOT-A-GGUF' + os.urandom(64), {'X-Filename':'fake.gguf','X-License':'MIT','X-Source':'https://example.test'})
+  self.assertEqual(status,400); self.assertIn('GGUF', data['error'])
+ def test_model_endpoint_and_search(self):
+  payload=b'GGUF' + os.urandom(32)
+  status,data=self.post_raw('/api/upload', payload, {'X-Filename':'search-me.gguf','X-License':'Apache-2.0','X-Source':'https://example.test/search'})
+  self.assertEqual(status,201, data); mid=data['model']['id']
+  self.assertEqual(self.get('/api/model/'+mid)[0],200)
+  self.assertEqual(self.get('/api/model/deadbeefdead')[0],404)
+  found=json.loads(self.get('/api/search?format=GGUF&limit=100')[2])
+  self.assertGreaterEqual(found['total'],1); self.assertTrue(any(m['id']==mid for m in found['models']))
+  self.assertEqual(self.get('/api/search?license=MIT')[0],200)
+  self.assertEqual(self.get('/api/stats')[0],200)
  def test_upload_rejects_pickle_and_unknown_types(self):
   for name in ('model.pt','model.exe'):
    status,data=self.post_raw('/api/upload', b'x', {'X-Filename':name,'X-License':'MIT','X-Source':'https://example.test'})
