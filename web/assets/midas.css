@@ -37,3 +37,23 @@ main:focus{outline:none}
 .muted{color:var(--dim)}
 .catalog-grid{display:grid;gap:10px;align-content:start;padding-top:10px}
 .catalog-grid .model-card{display:grid;grid-template-columns:1fr auto;gap:12px}
+
+
+/* Command center / live telemetry */
+.live-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:18px 0 22px}
+.live-card{position:relative;overflow:hidden;border:1px solid var(--border);background:linear-gradient(180deg,var(--surface2),var(--surface));padding:16px 18px}
+.live-card strong{display:block;font:32px/1 var(--display);color:var(--gold300);text-shadow:0 0 18px rgba(212,175,55,.35);margin:8px 0 4px}
+.live-card small{color:var(--dim);font:9px var(--mono);letter-spacing:.12em}
+.live-online{color:var(--gold300)!important}.live-offline{color:#ff9b9b!important}
+.panel-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.live-list{display:grid;gap:2px}
+.live-item{border-top:1px solid var(--border);padding:10px 0}
+.live-item:first-child{border-top:0}
+.live-item-head{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.live-item-head strong{font-size:13px}
+.live-item-meta{display:flex;gap:12px;flex-wrap:wrap;color:var(--dim);font:10px var(--mono);margin-top:4px}
+.meter{height:10px;background:var(--surface);border:1px solid var(--border);margin:8px 0 4px;overflow:hidden}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--gold700),var(--gold300));transition:width .6s ease}
+/* noir cyberpunk atmosphere */
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:60;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55) 100%)}
+@media (prefers-reduced-motion:reduce){.meter i{transition:none}}

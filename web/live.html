@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex"><meta name="theme-color" content="#050409">
+  <title>Command Center / Project Midas</title>
+  <link rel="stylesheet" href="/assets/midas.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="wordmark" href="/"><span class="mark">M</span><span>PROJECT <b>MIDAS</b><small>MODEL COMMONS / 01</small></span></a>
+    <nav class="main-nav" id="main-nav" aria-label="Main">
+      <a href="/">Overview</a>
+      <a href="/catalog.html">Catalog</a>
+      <a href="/upload.html">Upload</a>
+      <a href="/registry.html">Registry</a>
+      <a href="/swarm.html">Swarm</a>
+      <a href="/research.html">Research</a>
+      <a href="/live.html" class="active" aria-current="page">Command</a>
+      <a href="/admin.html">Node console</a>
+    </nav>
+    <div class="top-status"><span class="pulse" aria-hidden="true"></span><span id="live-state">CHECKING</span><span class="divider" aria-hidden="true"></span><span id="clock">--:--:-- UTC</span></div>
+    <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">☰</button>
+  </header>
+
+  <main id="main" tabindex="-1" class="wrap">
+    <section class="page-head">
+      <div><p class="eyebrow">[ LIVE SYSTEM TELEMETRY ]</p><h1>COMMAND CENTER.</h1></div>
+      <p>Live status for the API, catalog, swarm service, and active channels. Polls every 4 seconds; no data leaves this node.</p>
+    </section>
+
+    <div class="notice" id="live-notice"><strong>CONNECTING.</strong> Waiting for the local API and swarm service.</div>
+
+    <section class="live-grid" aria-label="System metrics">
+      <div class="live-card"><span class="kicker">[ CATALOG ]</span><strong id="stat-models">0</strong><small>MODEL RECORDS</small></div>
+      <div class="live-card"><span class="kicker">[ FORUM ]</span><strong id="stat-posts">0</strong><small>POSTS</small></div>
+      <div class="live-card"><span class="kicker">[ UPLOADS ]</span><strong id="stat-uploads">0</strong><small>UPLOAD EVENTS</small></div>
+      <div class="live-card"><span class="kicker">[ SWARM ]</span><strong id="stat-swarm">0</strong><small>ACTIVE CHANNELS</small></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><span class="kicker">[ ACTIVE CHANNELS ]</span><h3>Live torrent sessions</h3><span class="code" id="live-updated">—</span></div>
+      <div id="swarm-list" class="live-list"><p class="muted">Loading…</p></div>
+    </section>
+
+    <section class="panel">
+      <span class="kicker">[ HOW THIS WORKS ]</span><h3>Real-time by design</h3>
+      <p>The page polls the local API every 4 seconds and animates counters and transfer meters. Swarm sessions are reported by the libtorrent service; the web server proxies them. When the swarm service is offline, the page shows OFFLINE and keeps polling.</p>
+    </section>
+  </main>
+
+  <footer class="footer"><a class="wordmark" href="/"><span class="mark">M</span><span>PROJECT <b>MIDAS</b><small>MODEL COMMONS / 01</small></span></a><span>LIVE TELEMETRY.<br>LOCAL ONLY.</span><span>LOCAL PROTOTYPE / © 2026</span></footer>
+  <script src="/assets/page-live.js"></script>
+</body>
+</html>

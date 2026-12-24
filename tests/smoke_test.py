@@ -136,7 +136,7 @@ class MidasSmoke(unittest.TestCase):
   status,data=self.post_raw('/api/upload', b'GGUF' + os.urandom(16), {'X-Filename':name,'X-License':'MIT','X-Source':'https://example.test/long'})
   self.assertEqual(status,201, data); self.assertTrue(data['model']['fileName'].endswith('.gguf'))
  def test_pages_and_health(self):
-  for p in ('/','/catalog.html','/admin.html','/model.html','/upload.html','/assets/midas.css','/assets/midas.js'):
+  for p in ('/','/live.html','/catalog.html','/admin.html','/model.html','/upload.html','/assets/midas.css','/assets/midas.js','/assets/page-live.js'):
    with self.subTest(path=p): self.assertEqual(self.get(p)[0],200)
   health=json.loads(self.get('/api/health')[2])
   self.assertTrue(health['ok']); self.assertEqual(sorted(health['torrentModes']),['hybrid','v1','v2'])

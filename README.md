@@ -113,3 +113,7 @@ python3 server.py                                   # web on 127.0.0.1:8787
 
 Useful env: `MIDAS_PORT`, `MIDAS_SWARM_URL`, `MIDAS_ADMIN_TOKEN`, `MIDAS_TORRENT_MODE`,
 `MIDAS_MAX_UPLOAD_GB`, `MIDAS_UPLOAD_PER_HOUR`.
+
+## Project expound
+
+See `docs/PROJECT.md` for the full narrative: architecture, features, data flow, API, limits, and non-goals.
