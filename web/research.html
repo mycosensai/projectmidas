@@ -5,51 +5,34 @@
   <meta name="robots" content="noindex"><meta name="theme-color" content="#050409">
   <title>Research Catalog / Project Midas</title>
   <link rel="stylesheet" href="/assets/midas.css">
+  <script src="/assets/midas.js" defer></script>
+  <script src="/assets/page-research.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="topbar">
     <a class="wordmark" href="/"><span class="mark">M</span><span>PROJECT <b>MIDAS</b><small>MODEL COMMONS / 01</small></span></a>
-    <nav class="main-nav"><a href="/">Overview</a><a href="/catalog.html">Catalog</a><a href="/upload.html">Upload</a><a href="/registry.html">Registry</a><a href="/swarm.html">Swarm</a><a href="/research.html" class="active">Research</a><a href="/admin.html">Node console</a></nav>
-    <div class="top-status"><span class="pulse"></span>HF RESEARCH CATALOG</div>
-    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav class="main-nav" id="main-nav" aria-label="Main"><a href="/">Overview</a><a href="/catalog.html">Catalog</a><a href="/upload.html">Upload</a><a href="/registry.html">Registry</a><a href="/swarm.html">Swarm</a><a href="/research.html" class="active" aria-current="page">Research</a><a href="/admin.html">Node console</a></nav>
+    <div class="top-status"><span class="pulse" aria-hidden="true"></span>HF RESEARCH CATALOG</div>
+    <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">☰</button>
   </header>
-  <main class="wrap">
+  <main id="main" tabindex="-1" class="wrap">
     <section class="page-head">
       <div><p class="eyebrow">[ HUGGING FACE / RESEARCH INDEX ]</p><h1>RESEARCH CATALOG.</h1></div>
       <p>About 100 public LLMs researched from the Hugging Face API, prioritizing uncensored/abliterated releases. Metadata only.</p>
     </section>
     <div class="notice"><strong>NO WEIGHTS HERE.</strong> This page lists repository metadata (license, format, downloads, gated flag) for research and discovery. This project does not download, mirror, host, seed, or redistribute model weights. Gated models require accepting Hugging Face terms and an account/token. Some licenses are non-permissive or unclear; verify before any use.</div>
     <div class="toolbar">
-      <input id="q" class="input" placeholder="Search model, org, license…">
+      <label class="visually-hidden" for="q">Search the research catalog</label>
+      <input id="q" class="input" type="search" placeholder="Search model, org, license…" autocomplete="off">
       <label class="checkline"><input id="f-abl" type="checkbox"> Uncensored / abliterated</label>
       <label class="checkline"><input id="f-gated" type="checkbox"> Gated only</label>
       <select id="sort" class="input"><option value="downloads">Sort / downloads</option><option value="name">Sort / name</option><option value="likes">Sort / likes</option></select>
     </div>
-    <p id="count" class="code">LOADING…</p>
-    <div id="list" class="catalog-grid"><p class="muted">Loading…</p></div>
+    <p id="count" class="code" role="status" aria-live="polite">LOADING…</p>
+    <div id="list" class="catalog-grid" aria-busy="false"><p class="muted">Loading…</p></div>
   </main>
   <footer class="footer"><a class="wordmark" href="/"><span class="mark">M</span><span>PROJECT <b>MIDAS</b><small>MODEL COMMONS / 01</small></span></a><span>METADATA ONLY.<br>NO WEIGHTS MIRRORED OR SEEDED.</span><span>LOCAL PROTOTYPE / © 2026</span></footer>
-  <script>
-  const $=s=>document.querySelector(s);
-  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  let models=[];
-  const fmt=n=>n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e3?(n/1e3).toFixed(0)+'K':String(n);
-  function render(){
-    const q=$('#q').value.toLowerCase();
-    let list=models.filter(m=>!q||(m.id+' '+(m.author||'')+' '+(m.license||'')+' '+(m.pipeline_tag||'')).toLowerCase().includes(q));
-    if($('#f-abl').checked) list=list.filter(m=>m.uncensored);
-    if($('#f-gated').checked) list=list.filter(m=>m.gated);
-    const sort=$('#sort').value;
-    list=list.slice().sort((a,b)=>sort==='name'?a.id.localeCompare(b.id):sort==='likes'?(b.likes||0)-(a.likes||0):(b.downloads||0)-(a.downloads||0));
-    $('#count').textContent=list.length+' OF '+models.length+' MODELS';
-    $('#list').innerHTML=list.length?list.map(m=>`<a class="model-card" href="${esc(m.url||('#'+m.id))}" target="_blank" rel="noopener"><div><span class="kicker">${esc(m.pipeline_tag||'model')} · ${esc((m.formats||[]).join(', ')||'—')}</span><h3>${esc(m.id)}</h3><p>${esc(m.license||'license unknown')}${m.gated?' · gated':''}${m.uncensored?' · uncensored':''}</p><div class="model-meta"><span class="tag gold">⬇ ${fmt(m.downloads||0)}</span><span class="tag">♥ ${fmt(m.likes||0)}</span><span class="tag">${m.gated?'GATED':'OPEN'}</span></div></div><div class="model-side"><strong>${esc(m.license_category||'—')}</strong><small>${esc((m.formats||[]).join(', ')||'—')}</small><small>${esc((m.source_query||''))}</small></div></a>`).join(''):'<div class="empty">NO MATCHES</div>';
-  }
-  document.addEventListener('DOMContentLoaded',async()=>{
-    try{ const r=await fetch('/data/hf_models.json'); const d=await r.json(); models=d.models||[]; }
-    catch(e){ $('#list').innerHTML='<div class="empty">CATALOG OFFLINE / '+esc(e.message)+'</div>'; $('#count').textContent='0'; return; }
-    ['#q','#f-abl','#f-gated','#sort'].forEach(s=>$(s).addEventListener('input',render));
-    render();
-  });
-  </script>
+
 </body>
 </html>

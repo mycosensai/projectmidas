@@ -1,23 +1,29 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050409'/%3E%3Ctext x='16' y='22' font-size='18' text-anchor='middle' fill='%23d4af37' font-family='serif'%3EM%3C/text%3E%3C/svg%3E">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050409'/%3E%3Ctext x='16' y='22' font-size='18' text-anchor='middle' fill='%23d4af37' font-family='serif'%3EM%3C/text%3E%3C/svg%3E">
   <meta name="theme-color" content="#050409">
   <meta name="description" content="Upload an open model weight file to the Project Midas index.">
   <title>Upload / Project Midas</title>
   <link rel="stylesheet" href="/assets/midas.css">
   <script src="/assets/midas.js" defer></script>
+  <script src="/assets/page-upload.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="topbar">
-    <a class="wordmark" href="/"><span class="mark">M</span><span>PROJECT <b>MIDAS</b><small>MODEL COMMONS / 01</small></span></a>
-    <nav class="main-nav">
-      <a href="/">Overview</a><a href="/#protocol">Protocol</a><a href="/catalog.html">Catalog</a><a href="/upload.html" class="active">Upload</a><a href="/registry.html">Registry</a><a href="/swarm.html">Swarm</a><a href="/swarm.html">Swarm</a><a href="/admin.html">Node console</a>
+    <a class="wordmark" href="/" aria-label="Project Midas home"><span class="mark">M</span><span>PROJECT <b>MIDAS</b><small>MODEL COMMONS / 01</small></span></a>
+    <nav class="main-nav" id="main-nav" aria-label="Main">
+      <a href="/">Overview</a><a href="/#protocol">Protocol</a><a href="/catalog.html">Catalog</a>
+      <a class="active" href="/upload.html" aria-current="page">Upload</a>
+      <a href="/registry.html">Registry</a><a href="/swarm.html">Swarm</a><a href="/admin.html">Node console</a>
     </nav>
-    <div class="top-status"><span class="pulse"></span>UPLOAD PORTAL</div>
-    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+    <div class="top-status"><span class="pulse" aria-hidden="true"></span>UPLOAD PORTAL</div>
+    <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">☰</button>
   </header>
-  <main class="wrap">
+
+  <main id="main" tabindex="-1" class="wrap">
     <section class="page-head">
       <div><p class="eyebrow">[ DIRECT UPLOAD / WEIGHTS ]</p><h1>DROP THE FILE.</h1></div>
       <p>Submit one model weight file with its license and source. The server validates the type, stores it, builds a torrent descriptor, and returns its SHA-256.</p>
@@ -27,30 +33,48 @@
 
     <div class="catalog-layout">
       <section>
-        <form id="upload-form" class="panel">
+        <form id="upload-form" class="panel" aria-label="Upload model weights" novalidate>
           <span class="kicker">[ FILE / LICENSE / SOURCE ]</span>
           <h3>Upload model weights</h3>
           <div id="dropzone" class="dropzone">
-            <input id="file-input" type="file" name="file" required>
+            <label class="visually-hidden" for="file-input">Model weight file</label>
+            <input id="file-input" type="file" name="file" required aria-describedby="file-error">
             <p><strong>Drag &amp; drop a weight file here</strong><span>or browse — .gguf, .safetensors, .onnx, .ort, .h5, .keras, .tflite, .mlmodel, .npy/.npz</span></p>
           </div>
+          <span class="field-error" id="file-error" role="alert"></span>
+
           <div class="form-grid" style="margin-top:14px">
-            <input class="input" id="license" name="license" placeholder="License (e.g. Apache-2.0, MIT, custom)" maxlength="200" required>
-            <input class="input" id="source" name="source" placeholder="Upstream source URL or repo" maxlength="300" required>
-            <input class="input" id="uploader" name="uploader" placeholder="Pseudonym / handle (optional)" maxlength="40">
-            <input class="input" id="displayName" name="name" placeholder="Display name (optional)" maxlength="90">
+            <label class="visually-hidden" for="license">License</label>
+            <input class="input" id="license" name="license" placeholder="License (e.g. Apache-2.0, MIT, custom)" maxlength="200" required autocomplete="off">
+            <label class="visually-hidden" for="source">Source</label>
+            <input class="input" id="source" name="source" placeholder="Upstream source URL or repo" maxlength="300" required autocomplete="off">
+            <label class="visually-hidden" for="uploader">Pseudonym or handle</label>
+            <input class="input" id="uploader" name="uploader" placeholder="Pseudonym / handle (optional)" maxlength="40" autocomplete="nickname">
+            <label class="visually-hidden" for="displayName">Display name</label>
+            <input class="input" id="displayName" name="name" placeholder="Display name (optional)" maxlength="90" autocomplete="off">
+            <label class="visually-hidden" for="description">Description</label>
             <textarea class="wide" id="description" name="description" placeholder="Short description, architecture, and intended use" maxlength="500"></textarea>
           </div>
+
           <div class="hero-actions" style="margin-top:18px">
-            <button class="button primary" id="submit-btn" type="submit">UPLOAD AND BUILD METADATA <span>↗</span></button>
-            <span class="status" id="upload-state">READY</span>
+            <button class="button primary" id="submit-btn" type="submit">UPLOAD AND BUILD METADATA <span aria-hidden="true">↗</span></button>
+            <span class="status" id="upload-state" role="status" aria-live="polite">READY</span>
           </div>
+
+          <div class="upload-progress hidden" id="upload-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Upload progress">
+            <div class="progress-track"><span id="progress-bar"></span></div>
+            <span id="progress-text">0%</span>
+          </div>
+
+          <span class="field-error" id="upload-error" role="alert"></span>
+          <p class="muted" style="margin-top:12px">Metadata is sent in request headers, so license, source and description must be plain ASCII.</p>
         </form>
-        <div id="result" class="panel hidden">
+
+        <div id="result" class="panel hidden" aria-live="polite">
           <span class="kicker">[ RECEIPT ]</span><h3>Upload recorded.</h3>
           <p id="result-summary"></p>
           <p class="code" id="result-hash"></p>
-          <a class="button primary" id="result-link" href="/catalog.html">OPEN CATALOG <span>↗</span></a>
+          <a class="button primary" id="result-link" href="/catalog.html">OPEN CATALOG <span aria-hidden="true">↗</span></a>
         </div>
       </section>
       <aside>
@@ -61,68 +85,7 @@
       </aside>
     </div>
   </main>
+
   <footer class="footer"><a class="wordmark" href="/"><span class="mark">M</span><span>PROJECT <b>MIDAS</b><small>MODEL COMMONS / 01</small></span></a><span>UNREVIEWED UPLOADS ARE NOT ENDORSEMENTS.<br>VERIFY THE LICENSE AND THE SOURCE.</span><span>LOCAL PROTOTYPE / © 2026</span></footer>
-  <script>
-  (() => {
-    const form=document.getElementById('upload-form');
-    const fileInput=document.getElementById('file-input');
-    const dropzone=document.getElementById('dropzone');
-    const state=document.getElementById('upload-state');
-    const submit=document.getElementById('submit-btn');
-    const result=document.getElementById('result');
-    const summary=document.getElementById('result-summary');
-    const hash=document.getElementById('result-hash');
-    const link=document.getElementById('result-link');
-    const allowed=new Set(['.gguf','.safetensors','.onnx','.ort','.h5','.hdf5','.keras','.tflite','.mlmodel','.xml','.npy','.npz']);
-    const refused=new Set(['.pt','.pth','.ckpt','.bin']);
-    function fmt(n){const u=['B','KB','MB','GB','TB'];let i=0;while(n>=1024&&i<u.length-1){n/=1024;i++}return n.toFixed(n<10&&i>0?1:0)+' '+u[i]}
-    function pickFile(file){
-      if(!file) return;
-      const ext=file.name.toLowerCase().split('.').pop();
-      const dot='.'+ext;
-      if(refused.has(dot)){state.textContent='REFUSED · PICKLE CHECKPOINT';alert('Pickle-based checkpoints are refused for safety. Convert to safetensors/GGUF/ONNX first.');fileInput.value='';return}
-      if(!allowed.has(dot)){state.textContent='REFUSED · TYPE NOT ALLOWED';alert('That file type is not accepted. See the accepted formats list.');fileInput.value='';return}
-      state.textContent='READY · '+file.name+' · '+fmt(file.size);
-    }
-    fileInput.addEventListener('change',()=>pickFile(fileInput.files[0]));
-    ['dragenter','dragover'].forEach(ev=>dropzone.addEventListener(ev,e=>{e.preventDefault();dropzone.style.borderColor='var(--gold300)'}));
-    ['dragleave','drop'].forEach(ev=>dropzone.addEventListener(ev,e=>{e.preventDefault();dropzone.style.borderColor=''}));
-    dropzone.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f){fileInput.files=e.dataTransfer.files;pickFile(f)}});
-    form.addEventListener('submit',e=>{
-      e.preventDefault();
-      const file=fileInput.files[0];
-      if(!file) return;
-      const body=new Blob([file],{type:file.type||'application/octet-stream'});
-      const xhr=new XMLHttpRequest();
-      xhr.open('POST','/api/upload');
-      xhr.setRequestHeader('X-Filename',file.name);
-      xhr.setRequestHeader('X-License',document.getElementById('license').value);
-      xhr.setRequestHeader('X-Source',document.getElementById('source').value);
-      xhr.setRequestHeader('X-Description',document.getElementById('description').value);
-      xhr.setRequestHeader('X-Uploader',document.getElementById('uploader').value);
-      if(document.getElementById('displayName').value) xhr.setRequestHeader('X-Display-Name',document.getElementById('displayName').value);
-      submit.disabled=true; state.textContent='UPLOADING…';
-      xhr.upload.onprogress=(ev)=>{if(ev.lengthComputable)state.textContent='UPLOADING · '+fmt(ev.loaded)+' / '+fmt(ev.total)};
-      xhr.onload=()=>{
-        submit.disabled=false;
-        let data={}; try{data=JSON.parse(xhr.responseText)}catch(_){}
-        if(xhr.status===201&&data.model){
-          const m=data.model;
-          summary.textContent=`${m.name} · ${m.format} · ${m.size} · status: ${m.status}. SHA-256: ${m.sha256}. Torrent: ${m.infohash}.`;
-          hash.textContent='SHA-256 '+m.sha256+'\nInfoHash '+m.infohash+'\nFile '+m.fileName;
-          link.href='/catalog.html';
-          result.classList.remove('hidden');
-          state.textContent='COMPLETE';
-          form.reset(); dropzone.style.borderColor='';
-        } else {
-          state.textContent='FAILED';
-          alert('Upload rejected: '+(data.error||('HTTP '+xhr.status)));
-        }
-      };
-      xhr.onerror=()=>{submit.disabled=false;state.textContent='NETWORK ERROR';alert('Network error during upload.')};
-      xhr.send(body);
-    });
-  })();
-  </script>
 </body>
 </html>

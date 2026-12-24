@@ -1,1 +1,117 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050409'/%3E%3Ctext x='16' y='22' font-size='18' text-anchor='middle' fill='%23d4af37' font-family='serif'%3EM%3C/text%3E%3C/svg%3E"><meta name="theme-color" content="#050409"><title>Model Index / Project Midas</title><link rel="stylesheet" href="/assets/midas.css"><script src="/assets/midas.js" defer></script></head><body><header class="topbar"><a class="wordmark" href="/"><span class="mark">M</span><span>PROJECT <b>MIDAS</b><small>MODEL COMMONS / 01</small></span></a><nav class="main-nav"><a href="/">Overview</a><a href="/#protocol">Protocol</a><a class="active" href="/catalog.html">Catalog <i id="nav-count">03</i></a><a href="/upload.html">Upload</a><a href="/registry.html">Registry</a><a href="/swarm.html">Swarm</a><a href="/swarm.html">Swarm</a><a href="/admin.html">Node console</a></nav><div class="top-status"><span class="pulse"></span>LOCAL INDEX</div><button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button></header><main class="wrap"><section class="page-head"><div><p class="eyebrow">[ MODEL DATABASE / COMMUNITY LAYER ]</p><h1>THE OPEN INDEX.</h1></div><p>Search community listings by architecture, format, and license. Every listing should carry a source you can inspect.</p></section><div class="notice"><strong>LOCAL PROTOTYPE.</strong> Entries below are examples, not verified weights. Torrent piece hashes detect corruption; they do not prove who trained or published a model.</div><div class="toolbar"><input id="search" class="input" placeholder="Search model, family, format, license…"><select id="filter-format"><option value="">All formats</option><option>GGUF</option><option>safetensors</option><option>ONNX</option><option>ONNX Runtime</option><option>HDF5</option><option>Keras</option><option>TFLite</option><option>Core ML</option><option>OpenVINO</option><option>NumPy array</option><option>NumPy archive</option><option>Community upload</option></select><select id="filter-license"><option value="">All licenses</option><option>MIT</option><option>Apache-2.0</option><option>Unspecified</option><option>Review required</option></select><select id="filter-status"><option value="">All statuses</option><option>Uploaded · unreviewed</option><option>Demo · no weights</option><option>Review required</option><option>Local metadata only · review required</option></select><button id="new-listing" class="button small">REGISTER LOCAL MODEL</button></div><div class="toolbar-sub"><span id="result-count" class="code">0 RECORDS</span><button id="load-more" class="button small hidden">LOAD MORE</button></div><form id="listing-form" class="panel hidden"><span class="kicker">LOCAL FOLDER / TORRENT METADATA</span><h3>Register a model folder</h3><div class="notice">Only use redistributable weights stored inside this app’s <code>data/models/</code> folder. The server hashes local files and writes a torrent file. It does not publish or seed it.</div><div class="form-grid"><input class="input" name="name" placeholder="Model name" required maxlength="90"><input class="input" name="folder" placeholder="Absolute path under data/models" required><input class="input" name="license" placeholder="Exact license" required maxlength="200"><input class="input" name="source" placeholder="Upstream source URL" required maxlength="300"><input class="input" name="version" placeholder="Revision / version"><input class="input" name="format" placeholder="GGUF / safetensors / …"><button class="button primary wide">HASH LOCAL FILES ↗</button></div></form><div class="catalog-layout"><section id="model-list" class="model-list"><div class="empty">SYNCING LOCAL INDEX…</div></section><aside><section class="side-panel"><span class="kicker">[ MESH / DEMO VIEW ]</span><h3>Distribution map</h3><div class="mini-map" id="mini-map"></div><p>Decorative points only. No live peer locations are collected or shown.</p></section><section class="side-panel"><span class="kicker">[ COMMUNITY / LOCAL ]</span><h3>Field notes</h3><div id="recent-posts"></div></section><section class="side-panel"><span class="kicker">[ CONTRIBUTE ]</span><h3>Add a field note.</h3><form id="post-form" class="form-grid"><input name="handle" class="input wide" placeholder="Pseudonym (optional)" maxlength="40"><input name="modelId" class="input wide" placeholder="Model ID, or GENERAL" maxlength="80"><textarea class="wide" name="text" placeholder="Source checks, benchmark methods, corrections…" required maxlength="1000"></textarea><button class="button small wide">POST TO LOCAL FORUM ↗</button></form></section></aside></div></main><footer class="footer"><a class="wordmark" href="/"><span class="mark">M</span><span>PROJECT <b>MIDAS</b><small>MODEL COMMONS / 01</small></span></a><span>NO ACCOUNT REQUIRED TO BROWSE.<br>PEER NETWORKS ARE NOT ANONYMOUS.</span><span>LOCAL PROTOTYPE / © 2026</span></footer></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050409'/%3E%3Ctext x='16' y='22' font-size='18' text-anchor='middle' fill='%23d4af37' font-family='serif'%3EM%3C/text%3E%3C/svg%3E">
+  <meta name="theme-color" content="#050409">
+  <meta name="description" content="Search the Project Midas model index by family, format, license and status.">
+  <title>Model Index / Project Midas</title>
+  <link rel="stylesheet" href="/assets/midas.css">
+  <script src="/assets/midas.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="wordmark" href="/" aria-label="Project Midas home"><span class="mark">M</span><span>PROJECT <b>MIDAS</b><small>MODEL COMMONS / 01</small></span></a>
+    <nav class="main-nav" id="main-nav" aria-label="Main">
+      <a href="/">Overview</a><a href="/#protocol">Protocol</a>
+      <a class="active" href="/catalog.html" aria-current="page">Catalog <i id="nav-count">--</i></a>
+      <a href="/upload.html">Upload</a><a href="/registry.html">Registry</a><a href="/swarm.html">Swarm</a><a href="/admin.html">Node console</a>
+    </nav>
+    <div class="top-status"><span class="pulse" aria-hidden="true"></span>LOCAL INDEX</div>
+    <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">☰</button>
+  </header>
+
+  <main id="main" tabindex="-1" class="wrap">
+    <section class="page-head">
+      <div><p class="eyebrow">[ MODEL DATABASE / COMMUNITY LAYER ]</p><h1>THE OPEN INDEX.</h1></div>
+      <p>Search community listings by architecture, format, and license. Every listing should carry a source you can inspect.</p>
+    </section>
+
+    <div class="notice"><strong>LOCAL PROTOTYPE.</strong> Entries below are examples, not verified weights. Torrent piece hashes detect corruption; they do not prove who trained or published a model.</div>
+
+    <div class="toolbar">
+      <label class="visually-hidden" for="search">Search the model index</label>
+      <input id="search" class="input" type="search" placeholder="Search model, family, format, license…" autocomplete="off">
+      <label class="visually-hidden" for="filter-format">Filter by format</label>
+      <select id="filter-format">
+        <option value="">All formats</option>
+        <option>GGUF</option><option>safetensors</option><option>ONNX</option><option>ONNX Runtime</option>
+        <option>HDF5</option><option>Keras</option><option>TFLite</option><option>Core ML</option>
+        <option>OpenVINO</option><option>NumPy array</option><option>NumPy archive</option><option>Community upload</option>
+      </select>
+      <label class="visually-hidden" for="filter-license">Filter by license</label>
+      <select id="filter-license">
+        <option value="">All licenses</option>
+        <option>MIT</option><option>Apache-2.0</option><option>Unspecified</option><option>Review required</option>
+      </select>
+      <label class="visually-hidden" for="filter-status">Filter by status</label>
+      <select id="filter-status">
+        <option value="">All statuses</option>
+        <option>Uploaded · unreviewed</option><option>Demo · no weights</option><option>Review required</option>
+        <option>Local metadata only · review required</option>
+      </select>
+      <button id="new-listing" class="button small" type="button" aria-expanded="false" aria-controls="listing-form">REGISTER LOCAL MODEL</button>
+    </div>
+
+    <div class="toolbar-sub">
+      <span id="result-count" class="code" role="status" aria-live="polite">Loading index…</span>
+      <button id="load-more" class="button small hidden" type="button">LOAD MORE</button>
+    </div>
+
+    <form id="listing-form" class="panel hidden" aria-label="Register a local model folder">
+      <span class="kicker">LOCAL FOLDER / TORRENT METADATA</span>
+      <h3>Register a model folder</h3>
+      <div class="notice">Only use redistributable weights stored inside this app’s <code>data/models/</code> folder. The server hashes local files and writes a torrent file. It does not publish or seed it.</div>
+      <div class="form-grid">
+        <label class="visually-hidden" for="reg-name">Model name</label>
+        <input class="input" id="reg-name" name="name" placeholder="Model name" required maxlength="90" autocomplete="off">
+        <label class="visually-hidden" for="reg-folder">Absolute folder path under data/models</label>
+        <input class="input" id="reg-folder" name="folder" placeholder="Absolute path under data/models" required aria-describedby="reg-folder-error" autocomplete="off">
+        <label class="visually-hidden" for="reg-license">Exact license</label>
+        <input class="input" id="reg-license" name="license" placeholder="Exact license" required maxlength="200" autocomplete="off">
+        <label class="visually-hidden" for="reg-source">Upstream source URL</label>
+        <input class="input" id="reg-source" name="source" placeholder="Upstream source URL" required maxlength="300" autocomplete="off">
+        <label class="visually-hidden" for="reg-version">Revision or version</label>
+        <input class="input" id="reg-version" name="version" placeholder="Revision / version" autocomplete="off">
+        <label class="visually-hidden" for="reg-format">Weight format</label>
+        <input class="input" id="reg-format" name="format" placeholder="GGUF / safetensors / …" autocomplete="off">
+        <span class="field-error" id="reg-folder-error" role="alert"></span>
+        <button class="button primary wide" type="submit">HASH LOCAL FILES ↗</button>
+      </div>
+    </form>
+
+    <div class="catalog-layout">
+      <section id="model-list" class="model-list" aria-label="Model records" aria-busy="true">
+        <div class="empty">SYNCING LOCAL INDEX…</div>
+      </section>
+      <aside>
+        <section class="side-panel">
+          <span class="kicker">[ MESH / DEMO VIEW ]</span><h3>Distribution map</h3>
+          <div class="mini-map" id="mini-map" aria-hidden="true"></div>
+          <p>Decorative points only. No live peer locations are collected or shown.</p>
+        </section>
+        <section class="side-panel">
+          <span class="kicker">[ COMMUNITY / LOCAL ]</span><h3>Field notes</h3>
+          <div id="recent-posts" aria-live="polite" aria-busy="false"></div>
+        </section>
+        <section class="side-panel">
+          <span class="kicker">[ CONTRIBUTE ]</span><h3>Add a field note.</h3>
+          <form id="post-form" class="form-grid">
+            <label class="visually-hidden" for="post-handle">Pseudonym</label>
+            <input id="post-handle" name="handle" class="input wide" placeholder="Pseudonym (optional)" maxlength="40" autocomplete="nickname">
+            <label class="visually-hidden" for="post-model">Model ID, or GENERAL</label>
+            <input id="post-model" name="modelId" class="input wide" placeholder="Model ID, or GENERAL" maxlength="80" autocomplete="off">
+            <label class="visually-hidden" for="post-text">Field note</label>
+            <textarea id="post-text" class="wide" name="text" placeholder="Source checks, benchmark methods, corrections…" required maxlength="1000" aria-describedby="post-error"></textarea>
+            <span class="field-error" id="post-error" role="alert"></span>
+            <button class="button small wide" type="submit">POST TO LOCAL FORUM ↗</button>
+          </form>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer"><a class="wordmark" href="/"><span class="mark">M</span><span>PROJECT <b>MIDAS</b><small>MODEL COMMONS / 01</small></span></a><span>NO ACCOUNT REQUIRED TO BROWSE.<br>PEER NETWORKS ARE NOT ANONYMOUS.</span><span>LOCAL PROTOTYPE / © 2026</span></footer>
+</body>
+</html>
