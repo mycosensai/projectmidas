@@ -130,3 +130,12 @@ EOF
 
 Re-run after any change to `server.py`, `swarm.py` or `web/`: D1, D2 and D13 are the entries most
 likely to move, and `docs/SPEC.md` §9 records the acceptance status that should flip with them.
+
+## Final wrap-up (2026-12-24)
+
+- 31/31 smoke tests pass; 18/18 swarm e2e checks pass (seed -> leech, SHA-256 match).
+- `py_compile`, `node --check` (all page scripts), `javac`, and `cargo build` clean.
+- `/live.html` and `/assets/page-live.js` served 200; stats report 109 catalog entries (105 research).
+- Commit `153816c` pushed to branch `midas-rebuild`. Remote `main` remains at `6e232f9` (old prototype);
+  it was not overwritten. Merging/rebase or force-push to `main` is a separate decision.
+- Not built by design: public hosting, on-chain minting, WalletConnect, file encryption, VPN/anonymity.
