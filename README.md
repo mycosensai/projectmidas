@@ -87,3 +87,7 @@ See `IMPROVEMENTS-1000.md` for the 1,000-item backlog and `IMPROVEMENTS.md` for 
 ## Research
 
 See `docs/RESEARCH-BRIEF.md` (BEP 3/5/14/29/37/52, libtorrent, WalletConnect, security research) and `IMPROVEMENTS-5000-P2P.md` (5,000 backlog rows).
+
+## Research catalog
+
+`research/hf_models_100.json` holds 105 verified Hugging Face model metadata records (uncensored/abliterated prioritized), served at `/research.html` and copied to `web/data/hf_models.json`. The catalog ingests them as metadata-only entries (`Public upstream · metadata only`); no weights are downloaded, mirrored, hosted, seeded, or redistributed.

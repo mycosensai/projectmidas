@@ -1,0 +1,3551 @@
+{
+  "source": "huggingface.co/api",
+  "count": 105,
+  "collected_at": "2026-12-24T00:56:51+00:00",
+  "models": [
+    {
+      "id": "deepseek-ai/DeepSeek-V3.2",
+      "author": "deepseek-ai",
+      "pipeline_tag": "text-generation",
+      "library": "transformers",
+      "formats": [
+        "safetensors"
+      ],
+      "license": "mit",
+      "license_category": "permissive",
+      "downloads": 14072859,
+      "likes": 1544,
+      "created_at": "2025-12-01T02:34:49.000Z",
+      "last_modified": "2025-12-01T11:04:59.000Z",
+      "gated": false,
+      "uncensored": false,
+      "uncensored_keywords": [],
+      "base_model": "deepseek-ai/DeepSeek-V3.2-Exp-Base",
+      "languages": [],
+      "source_query": "search_deepseek",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/deepseek-ai/DeepSeek-V3.2",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V3.2"
+    },
+    {
+      "id": "Qwen/Qwen3-14B",
+      "author": "Qwen",
+      "pipeline_tag": "text-generation",
+      "library": "transformers",
+      "formats": [
+        "safetensors"
+      ],
+      "license": "apache-2.0",
+      "license_category": "permissive",
+      "downloads": 11286470,
+      "likes": 589,
+      "created_at": "2025-04-27T03:42:45.000Z",
+      "last_modified": "2025-07-26T03:49:23.000Z",
+      "gated": false,
+      "uncensored": false,
+      "uncensored_keywords": [],
+      "base_model": "Qwen/Qwen3-14B-Base",
+      "languages": [],
+      "source_query": "search_qwen",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/Qwen/Qwen3-14B",
+      "url": "https://huggingface.co/Qwen/Qwen3-14B"
+    },
+    {
+      "id": "facebook/opt-125m",
+      "author": "facebook",
+      "pipeline_tag": "text-generation",
+      "library": "transformers",
+      "formats": [
+        "pytorch-bin"
+      ],
+      "license": "other",
+      "license_category": "unknown",
+      "downloads": 5482138,
+      "likes": 262,
+      "created_at": "2022-05-11T08:25:17.000Z",
+      "last_modified": "2023-09-15T13:10:03.000Z",
+      "gated": false,
+      "uncensored": false,
+      "uncensored_keywords": [],
+      "base_model": null,
+      "languages": [
+        "en",
+        "jax",
+        "opt",
+        "tf"
+      ],
+      "source_query": "filter_text-generation",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/facebook/opt-125m",
+      "url": "https://huggingface.co/facebook/opt-125m"
+    },
+    {
+      "id": "openai/gpt-oss-20b",
+      "author": "openai",
+      "pipeline_tag": "text-generation",
+      "library": "transformers",
+      "formats": [
+        "safetensors"
+      ],
+      "license": "apache-2.0",
+      "license_category": "permissive",
+      "downloads": 4958783,
+      "likes": 5363,
+      "created_at": "2025-08-04T22:33:29.000Z",
+      "last_modified": "2025-08-26T17:25:47.000Z",
+      "gated": false,
+      "uncensored": false,
+      "uncensored_keywords": [],
+      "base_model": null,
+      "languages": [],
+      "source_query": "filter_text-generation",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/openai/gpt-oss-20b",
+      "url": "https://huggingface.co/openai/gpt-oss-20b"
+    },
+    {
+      "id": "google/gemma-4-31B-it",
+      "author": "google",
+      "pipeline_tag": "image-text-to-text",
+      "library": "transformers",
+      "formats": [
+        "safetensors"
+      ],
+      "license": "apache-2.0",
+      "license_category": "permissive",
+      "downloads": 4666919,
+      "likes": 4527,
+      "created_at": "2026-03-11T18:22:36.000Z",
+      "last_modified": "2026-07-20T16:42:18.000Z",
+      "gated": false,
+      "uncensored": false,
+      "uncensored_keywords": [],
+      "base_model": "google/gemma-4-31B",
+      "languages": [],
+      "source_query": "search_gemma",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/google/gemma-4-31B-it",
+      "url": "https://huggingface.co/google/gemma-4-31B-it"
+    },
+    {
+      "id": "meta-llama/Llama-3.1-8B-Instruct",
+      "author": "meta-llama",
+      "pipeline_tag": "text-generation",
+      "library": "transformers",
+      "formats": [
+        "safetensors"
+      ],
+      "license": "llama3.1",
+      "license_category": "non-permissive-or-custom",
+      "downloads": 3400431,
+      "likes": 8504,
+      "created_at": "2024-07-18T08:56:00.000Z",
+      "last_modified": "2024-09-25T17:00:57.000Z",
+      "gated": "manual",
+      "uncensored": false,
+      "uncensored_keywords": [],
+      "base_model": "meta-llama/Llama-3.1-8B",
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "hi",
+        "it",
+        "pt",
+        "th"
+      ],
+      "source_query": "search_llama",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/meta-llama/Llama-3.1-8B-Instruct",
+      "url": "https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct"
+    },
+    {
+      "id": "zai-org/GLM-5.3-Flash",
+      "author": "zai-org",
+      "pipeline_tag": "image-text-to-text",
+      "library": "transformers",
+      "formats": [
+        "safetensors"
+      ],
+      "license": "mit",
+      "license_category": "permissive",
+      "downloads": 2761530,
+      "likes": 3346,
+      "created_at": "2026-08-25T06:43:14.000Z",
+      "last_modified": "2026-10-15T06:32:52.000Z",
+      "gated": false,
+      "uncensored": false,
+      "uncensored_keywords": [],
+      "base_model": null,
+      "languages": [
+        "en",
+        "zh"
+      ],
+      "source_query": "search_glm",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/zai-org/GLM-5.3-Flash",
+      "url": "https://huggingface.co/zai-org/GLM-5.3-Flash"
+    },
+    {
+      "id": "ornith-ai/Ornith-1.0-35B",
+      "author": "ornith-ai",
+      "pipeline_tag": "text-generation",
+      "library": "transformers",
+      "formats": [
+        "safetensors"
+      ],
+      "license": "mit",
+      "license_category": "permissive",
+      "downloads": 1411257,
+      "likes": 506,
+      "created_at": "2026-06-21T03:30:07.000Z",
+      "last_modified": "2026-06-25T14:30:28.000Z",
+      "gated": false,
+      "uncensored": false,
+      "uncensored_keywords": [],
+      "base_model": null,
+      "languages": [],
+      "source_query": "filter_text-generation",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/ornith-ai/Ornith-1.0-35B",
+      "url": "https://huggingface.co/ornith-ai/Ornith-1.0-35B"
+    },
+    {
+      "id": "HuggingFaceTB/SmolLM2-135M",
+      "author": "HuggingFaceTB",
+      "pipeline_tag": "text-generation",
+      "library": "transformers",
+      "formats": [
+        "safetensors"
+      ],
+      "license": "apache-2.0",
+      "license_category": "permissive",
+      "downloads": 1334386,
+      "likes": 283,
+      "created_at": "2024-10-31T00:46:04.000Z",
+      "last_modified": "2025-02-06T10:34:41.000Z",
+      "gated": false,
+      "uncensored": false,
+      "uncensored_keywords": [],
+      "base_model": null,
+      "languages": [
+        "en"
+      ],
+      "source_query": "search_smollm",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/HuggingFaceTB/SmolLM2-135M",
+      "url": "https://huggingface.co/HuggingFaceTB/SmolLM2-135M"
+    },
+    {
+      "id": "mistralai/Mistral-7B-Instruct-v0.2",
+      "author": "mistralai",
+      "pipeline_tag": "text-generation",
+      "library": "transformers",
+      "formats": [
+        "safetensors"
+      ],
+      "license": "apache-2.0",
+      "license_category": "permissive",
+      "downloads": 820015,
+      "likes": 3207,
+      "created_at": "2023-12-11T13:18:44.000Z",
+      "last_modified": "2026-11-24T08:18:12.000Z",
+      "gated": false,
+      "uncensored": false,
+      "uncensored_keywords": [],
+      "base_model": null,
+      "languages": [],
+      "source_query": "search_mistral",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/mistralai/Mistral-7B-Instruct-v0.2",
+      "url": "https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.2"
+    },
+    {
+      "id": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16",
+      "author": "nvidia",
+      "pipeline_tag": "text-generation",
+      "library": "transformers",
+      "formats": [
+        "safetensors"
+      ],
+      "license": "other",
+      "license_category": "unknown",
+      "downloads": 701032,
+      "likes": 432,
+      "created_at": "2026-03-10T18:32:14.000Z",
+      "last_modified": "2026-08-25T15:48:50.000Z",
+      "gated": false,
+      "uncensored": false,
+      "uncensored_keywords": [],
+      "base_model": null,
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "ja",
+        "mtp",
+        "zh"
+      ],
+      "source_query": "search_nemotron",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16"
+    },
+    {
+      "id": "EleutherAI/pythia-70m-deduped",
+      "author": "EleutherAI",
+      "pipeline_tag": "text-generation",
+      "library": "transformers",
+      "formats": [
+        "safetensors"
+      ],
+      "license": "apache-2.0",
+      "license_category": "permissive",
+      "downloads": 384662,
+      "likes": 30,
+      "created_at": "2023-02-13T16:01:41.000Z",
+      "last_modified": "2023-07-09T16:07:33.000Z",
+      "gated": false,
+      "uncensored": false,
+      "uncensored_keywords": [],
+      "base_model": null,
+      "languages": [
+        "en"
+      ],
+      "source_query": "author:EleutherAI",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/EleutherAI/pythia-70m-deduped",
+      "url": "https://huggingface.co/EleutherAI/pythia-70m-deduped"
+    },
+    {
+      "id": "LGAI-EXAONE/EXAONE-3.5-7.8B-Instruct",
+      "author": "LGAI-EXAONE",
+      "pipeline_tag": "text-generation",
+      "library": "transformers",
+      "formats": [
+        "safetensors"
+      ],
+      "license": "other",
+      "license_category": "unknown",
+      "downloads": 344075,
+      "likes": 163,
+      "created_at": "2024-12-01T13:15:33.000Z",
+      "last_modified": "2026-02-06T06:14:59.000Z",
+      "gated": false,
+      "uncensored": false,
+      "uncensored_keywords": [],
+      "base_model": null,
+      "languages": [
+        "en",
+        "ko"
+      ],
+      "source_query": "search_exaone",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/LGAI-EXAONE/EXAONE-3.5-7.8B-Instruct",
+      "url": "https://huggingface.co/LGAI-EXAONE/EXAONE-3.5-7.8B-Instruct"
+    },
+    {
+      "id": "moonshotai/Kimi-K3",
+      "author": "moonshotai",
+      "pipeline_tag": "image-text-to-text",
+      "library": "transformers",
+      "formats": [
+        "safetensors"
+      ],
+      "license": "other",
+      "license_category": "unknown",
+      "downloads": 339729,
+      "likes": 11908,
+      "created_at": "2026-06-13T06:42:57.000Z",
+      "last_modified": "2026-12-01T13:24:46.000Z",
+      "gated": false,
+      "uncensored": false,
+      "uncensored_keywords": [],
+      "base_model": null,
+      "languages": [],
+      "source_query": "search_kimi",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/moonshotai/Kimi-K3",
+      "url": "https://huggingface.co/moonshotai/Kimi-K3"
+    },
+    {
+      "id": "NousResearch/Hermes-3-Llama-3.1-8B",
+      "author": "NousResearch",
+      "pipeline_tag": "text-generation",
+      "library": "transformers",
+      "formats": [
+        "safetensors"
+      ],
+      "license": "llama3",
+      "license_category": "non-permissive-or-custom",
+      "downloads": 337568,
+      "likes": 563,
+      "created_at": "2024-07-28T06:00:57.000Z",
+      "last_modified": "2024-09-08T07:39:55.000Z",
+      "gated": false,
+      "uncensored": false,
+      "uncensored_keywords": [],
+      "base_model": "meta-llama/Llama-3.1-8B",
+      "languages": [
+        "en"
+      ],
+      "source_query": "search_hermes",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/NousResearch/Hermes-3-Llama-3.1-8B",
+      "url": "https://huggingface.co/NousResearch/Hermes-3-Llama-3.1-8B"
+    },
+    {
+      "id": "microsoft/Phi-4-mini-instruct",
+      "author": "microsoft",
+      "pipeline_tag": "text-generation",
+      "library": "transformers",
+      "formats": [
+        "safetensors"
+      ],
+      "license": "mit",
+      "license_category": "permissive",
+      "downloads": 318203,
+      "likes": 896,
+      "created_at": "2025-02-19T01:00:58.000Z",
+      "last_modified": "2025-12-10T20:24:40.000Z",
+      "gated": false,
+      "uncensored": false,
+      "uncensored_keywords": [],
+      "base_model": null,
+      "languages": [
+        "ar",
+        "cs",
+        "da",
+        "de",
+        "en",
+        "es",
+        "fi",
+        "fr",
+        "he",
+        "hu",
+        "it",
+        "ja"
+      ],
+      "source_query": "search_phi-4",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/microsoft/Phi-4-mini-instruct",
+      "url": "https://huggingface.co/microsoft/Phi-4-mini-instruct"
+    },
+    {
+      "id": "allenai/OLMo-2-0425-1B-Instruct",
+      "author": "allenai",
+      "pipeline_tag": "text-generation",
+      "library": "transformers",
+      "formats": [
+        "safetensors"
+      ],
+      "license": "apache-2.0",
+      "license_category": "permissive",
+      "downloads": 242031,
+      "likes": 57,
+      "created_at": "2025-04-29T18:57:17.000Z",
+      "last_modified": "2025-04-30T22:32:46.000Z",
+      "gated": false,
+      "uncensored": false,
+      "uncensored_keywords": [],
+      "base_model": "allenai/OLMo-2-0425-1B-RLVR1",
+      "languages": [
+        "en"
+      ],
+      "source_query": "search_olmo",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/allenai/OLMo-2-0425-1B-Instruct",
+      "url": "https://huggingface.co/allenai/OLMo-2-0425-1B-Instruct"
+    },
+    {
+      "id": "MiniMaxAI/MiniMax-M3",
+      "author": "MiniMaxAI",
+      "pipeline_tag": "image-text-to-text",
+      "library": "transformers",
+      "formats": [
+        "safetensors"
+      ],
+      "license": "other",
+      "license_category": "unknown",
+      "downloads": 214435,
+      "likes": 1334,
+      "created_at": "2026-06-02T07:49:31.000Z",
+      "last_modified": "2026-11-19T11:38:05.000Z",
+      "gated": false,
+      "uncensored": false,
+      "uncensored_keywords": [],
+      "base_model": null,
+      "languages": [
+        "moe"
+      ],
+      "source_query": "search_minimax",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/MiniMaxAI/MiniMax-M3",
+      "url": "https://huggingface.co/MiniMaxAI/MiniMax-M3"
+    },
+    {
+      "id": "LiquidAI/LFM3-1.7B",
+      "author": "LiquidAI",
+      "pipeline_tag": "text-generation",
+      "library": "transformers",
+      "formats": [
+        "safetensors"
+      ],
+      "license": "other",
+      "license_category": "unknown",
+      "downloads": 147877,
+      "likes": 1522,
+      "created_at": "2026-10-23T21:35:42.000Z",
+      "last_modified": "2026-12-18T01:25:46.000Z",
+      "gated": false,
+      "uncensored": false,
+      "uncensored_keywords": [],
+      "base_model": "LiquidAI/LFM3-1.7B-Base",
+      "languages": [
+        "ar",
+        "de",
+        "en",
+        "es",
+        "fr",
+        "hi",
+        "id",
+        "it",
+        "ja",
+        "ko",
+        "pl",
+        "pt"
+      ],
+      "source_query": "author:LiquidAI",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/LiquidAI/LFM3-1.7B",
+      "url": "https://huggingface.co/LiquidAI/LFM3-1.7B"
+    },
+    {
+      "id": "tiiuae/falcon-7b",
+      "author": "tiiuae",
+      "pipeline_tag": "text-generation",
+      "library": "transformers",
+      "formats": [
+        "safetensors"
+      ],
+      "license": "apache-2.0",
+      "license_category": "permissive",
+      "downloads": 126850,
+      "likes": 1108,
+      "created_at": "2023-04-24T16:36:24.000Z",
+      "last_modified": "2024-10-12T13:20:18.000Z",
+      "gated": false,
+      "uncensored": false,
+      "uncensored_keywords": [],
+      "base_model": null,
+      "languages": [
+        "en"
+      ],
+      "source_query": "search_falcon",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/tiiuae/falcon-7b",
+      "url": "https://huggingface.co/tiiuae/falcon-7b"
+    },
+    {
+      "id": "ibm-granite/granite-4.2-8b",
+      "author": "ibm-granite",
+      "pipeline_tag": "text-generation",
+      "library": "transformers",
+      "formats": [
+        "safetensors"
+      ],
+      "license": "apache-2.0",
+      "license_category": "permissive",
+      "downloads": 73416,
+      "likes": 144,
+      "created_at": "2026-08-07T16:29:09.000Z",
+      "last_modified": "2026-10-20T23:00:24.000Z",
+      "gated": false,
+      "uncensored": false,
+      "uncensored_keywords": [],
+      "base_model": "ibm-granite/granite-4.1-8b-base",
+      "languages": [
+        "ar",
+        "cs",
+        "de",
+        "en",
+        "es",
+        "fr",
+        "ibm",
+        "it",
+        "ja",
+        "ko",
+        "nl",
+        "pt"
+      ],
+      "source_query": "search_granite",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/ibm-granite/granite-4.2-8b",
+      "url": "https://huggingface.co/ibm-granite/granite-4.2-8b"
+    },
+    {
+      "id": "CohereLabs/c4ai-command-r-v01",
+      "author": "CohereLabs",
+      "pipeline_tag": "text-generation",
+      "library": "transformers",
+      "formats": [
+        "safetensors"
+      ],
+      "license": "cc-by-nc-4.0",
+      "license_category": "non-permissive-or-custom",
+      "downloads": 68314,
+      "likes": 1130,
+      "created_at": "2024-03-11T15:50:54.000Z",
+      "last_modified": "2025-04-16T03:10:13.000Z",
+      "gated": "auto",
+      "uncensored": false,
+      "uncensored_keywords": [],
+      "base_model": null,
+      "languages": [
+        "ar",
+        "de",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "ja",
+        "ko",
+        "pt",
+        "zh"
+      ],
+      "source_query": "author:CohereLabs",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/CohereLabs/c4ai-command-r-v01",
+      "url": "https://huggingface.co/CohereLabs/c4ai-command-r-v01"
+    },
+    {
+      "id": "inclusionAI/Ming-flash-omni-2.0",
+      "author": "inclusionAI",
+      "pipeline_tag": "any-to-any",
+      "library": "diffusers",
+      "formats": [
+        "onnx",
+        "safetensors"
+      ],
+      "license": "mit",
+      "license_category": "permissive",
+      "downloads": 32737,
+      "likes": 281,
+      "created_at": "2026-02-10T06:57:15.000Z",
+      "last_modified": "2026-09-29T03:43:27.000Z",
+      "gated": false,
+      "uncensored": false,
+      "uncensored_keywords": [],
+      "base_model": null,
+      "languages": [
+        "en"
+      ],
+      "source_query": "author:inclusionAI",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/inclusionAI/Ming-flash-omni-2.0",
+      "url": "https://huggingface.co/inclusionAI/Ming-flash-omni-2.0"
+    },
+    {
+      "id": "XiaomiMiMo/MiMo-V2.6-Flash-MOPD",
+      "author": "XiaomiMiMo",
+      "pipeline_tag": "text-generation",
+      "library": "transformers",
+      "formats": [
+        "safetensors"
+      ],
+      "license": "mit",
+      "license_category": "permissive",
+      "downloads": 50311,
+      "likes": 93,
+      "created_at": "2026-09-27T04:01:00.000Z",
+      "last_modified": "2026-11-27T12:01:17.000Z",
+      "gated": false,
+      "uncensored": false,
+      "uncensored_keywords": [],
+      "base_model": null,
+      "languages": [
+        "en",
+        "zh"
+      ],
+      "source_query": "author:XiaomiMiMo",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/XiaomiMiMo/MiMo-V2.6-Flash-MOPD",
+      "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-MOPD"
+    },
+    {
+      "id": "upstage/Solar-Open2-250B",
+      "author": "upstage",
+      "pipeline_tag": "text-generation",
+      "library": "transformers",
+      "formats": [
+        "safetensors"
+      ],
+      "license": "other",
+      "license_category": "unknown",
+      "downloads": 42403,
+      "likes": 745,
+      "created_at": "2026-07-22T02:40:42.000Z",
+      "last_modified": "2026-07-31T21:23:35.000Z",
+      "gated": false,
+      "uncensored": false,
+      "uncensored_keywords": [],
+      "base_model": null,
+      "languages": [
+        "en",
+        "ja",
+        "ko",
+        "llm",
+        "moe"
+      ],
+      "source_query": "author:upstage",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/upstage/Solar-Open2-250B",
+      "url": "https://huggingface.co/upstage/Solar-Open2-250B"
+    },
+    {
+      "id": "ServiceNow-AI/Apriel-Nemotron-15b-Thinker",
+      "author": "ServiceNow-AI",
+      "pipeline_tag": "text-generation",
+      "library": "transformers",
+      "formats": [
+        "safetensors"
+      ],
+      "license": "mit",
+      "license_category": "permissive",
+      "downloads": 19862,
+      "likes": 130,
+      "created_at": "2025-05-06T07:17:17.000Z",
+      "last_modified": "2025-11-10T05:17:29.000Z",
+      "gated": false,
+      "uncensored": false,
+      "uncensored_keywords": [],
+      "base_model": null,
+      "languages": [],
+      "source_query": "author:ServiceNow-AI",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/ServiceNow-AI/Apriel-Nemotron-15b-Thinker",
+      "url": "https://huggingface.co/ServiceNow-AI/Apriel-Nemotron-15b-Thinker"
+    },
+    {
+      "id": "arcee-ai/Trinity-Mini",
+      "author": "arcee-ai",
+      "pipeline_tag": "text-generation",
+      "library": "transformers",
+      "formats": [
+        "safetensors"
+      ],
+      "license": "other",
+      "license_category": "unknown",
+      "downloads": 6010,
+      "likes": 209,
+      "created_at": "2025-12-01T16:12:10.000Z",
+      "last_modified": "2026-11-17T06:12:28.000Z",
+      "gated": false,
+      "uncensored": false,
+      "uncensored_keywords": [],
+      "base_model": "arcee-ai/Trinity-Mini-Base",
+      "languages": [
+        "ar",
+        "de",
+        "en",
+        "es",
+        "fr",
+        "hi",
+        "it",
+        "ko",
+        "pt",
+        "ru",
+        "zh"
+      ],
+      "source_query": "author:arcee-ai",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/arcee-ai/Trinity-Mini",
+      "url": "https://huggingface.co/arcee-ai/Trinity-Mini"
+    },
+    {
+      "id": "anthracite-org/magnum-v4-72b",
+      "author": "anthracite-org",
+      "pipeline_tag": "text-generation",
+      "library": "transformers",
+      "formats": [
+        "safetensors"
+      ],
+      "license": "apache-2.0",
+      "license_category": "permissive",
+      "downloads": 1234,
+      "likes": 64,
+      "created_at": "2024-09-20T03:23:10.000Z",
+      "last_modified": "2024-11-25T19:30:34.000Z",
+      "gated": false,
+      "uncensored": true,
+      "uncensored_keywords": [
+        "no-refusal",
+        "refusal"
+      ],
+      "base_model": null,
+      "languages": [
+        "en"
+      ],
+      "source_query": "author:anthracite-org",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/anthracite-org/magnum-v4-72b",
+      "url": "https://huggingface.co/anthracite-org/magnum-v4-72b"
+    },
+    {
+      "id": "deepseek-ai/DeepSeek-R1",
+      "author": "deepseek-ai",
+      "pipeline_tag": "text-generation",
+      "library": "transformers",
+      "formats": [
+        "safetensors"
+      ],
+      "license": "mit",
+      "license_category": "permissive",
+      "downloads": 2379148,
+      "likes": 13741,
+      "created_at": "2025-01-20T03:46:07.000Z",
+      "last_modified": "2025-03-27T04:01:59.000Z",
+      "gated": false,
+      "uncensored": false,
+      "uncensored_keywords": [],
+      "base_model": null,
+      "languages": [],
+      "source_query": "search_deepseek",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/deepseek-ai/DeepSeek-R1",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-R1"
+    },
+    {
+      "id": "google/t5gemma-2b-2b-ul2-it",
+      "author": "google",
+      "pipeline_tag": "text-generation",
+      "library": "transformers",
+      "formats": [
+        "safetensors"
+      ],
+      "license": "gemma",
+      "license_category": "non-permissive-or-custom",
+      "downloads": 337544,
+      "likes": 10,
+      "created_at": "2025-06-19T19:59:23.000Z",
+      "last_modified": "2025-07-09T14:25:42.000Z",
+      "gated": "manual",
+      "uncensored": false,
+      "uncensored_keywords": [],
+      "base_model": "google/t5gemma-2b-2b-ul2",
+      "languages": [],
+      "source_query": "author:google",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/google/t5gemma-2b-2b-ul2-it",
+      "url": "https://huggingface.co/google/t5gemma-2b-2b-ul2-it"
+    },
+    {
+      "id": "meta-llama/Meta-Llama-3-8B-Instruct",
+      "author": "meta-llama",
+      "pipeline_tag": "text-generation",
+      "library": "transformers",
+      "formats": [
+        "safetensors"
+      ],
+      "license": "llama3",
+      "license_category": "non-permissive-or-custom",
+      "downloads": 509489,
+      "likes": 7974,
+      "created_at": "2024-04-17T09:35:12.000Z",
+      "last_modified": "2025-06-18T23:49:51.000Z",
+      "gated": "manual",
+      "uncensored": false,
+      "uncensored_keywords": [],
+      "base_model": null,
+      "languages": [
+        "en"
+      ],
+      "source_query": "search_llama",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/meta-llama/Meta-Llama-3-8B-Instruct",
+      "url": "https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct"
+    },
+    {
+      "id": "zai-org/codegeex4-all-9b",
+      "author": "zai-org",
+      "pipeline_tag": "text-generation",
+      "library": "transformers",
+      "formats": [
+        "safetensors"
+      ],
+      "license": "other",
+      "license_category": "unknown",
+      "downloads": 5143,
+      "likes": 278,
+      "created_at": "2024-07-05T02:09:57.000Z",
+      "last_modified": "2024-07-18T12:45:18.000Z",
+      "gated": false,
+      "uncensored": false,
+      "uncensored_keywords": [],
+      "base_model": null,
+      "languages": [
+        "en",
+        "glm",
+        "zh"
+      ],
+      "source_query": "author:zai-org",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/zai-org/codegeex4-all-9b",
+      "url": "https://huggingface.co/zai-org/codegeex4-all-9b"
+    },
+    {
+      "id": "HuggingFaceTB/SmolVLM2-500M-Video-Instruct",
+      "author": "HuggingFaceTB",
+      "pipeline_tag": "image-text-to-text",
+      "library": "transformers",
+      "formats": [
+        "onnx",
+        "safetensors"
+      ],
+      "license": "apache-2.0",
+      "license_category": "permissive",
+      "downloads": 1045891,
+      "likes": 211,
+      "created_at": "2025-02-11T07:06:38.000Z",
+      "last_modified": "2026-11-13T08:37:13.000Z",
+      "gated": false,
+      "uncensored": false,
+      "uncensored_keywords": [],
+      "base_model": "HuggingFaceTB/SmolVLM-500M-Instruct",
+      "languages": [
+        "en"
+      ],
+      "source_query": "author:HuggingFaceTB",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/HuggingFaceTB/SmolVLM2-500M-Video-Instruct",
+      "url": "https://huggingface.co/HuggingFaceTB/SmolVLM2-500M-Video-Instruct"
+    },
+    {
+      "id": "mistralai/Mistral-Large-4-1T-A52B",
+      "author": "mistralai",
+      "pipeline_tag": "image-text-to-text",
+      "library": "transformers",
+      "formats": [
+        "safetensors"
+      ],
+      "license": "other",
+      "license_category": "unknown",
+      "downloads": 708249,
+      "likes": 1701,
+      "created_at": "2026-09-30T18:35:13.000Z",
+      "last_modified": "2026-11-24T08:49:52.000Z",
+      "gated": false,
+      "uncensored": false,
+      "uncensored_keywords": [],
+      "base_model": null,
+      "languages": [
+        "ar",
+        "bg",
+        "bn",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "et",
+        "fa",
+        "fi"
+      ],
+      "source_query": "search_mistral",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/mistralai/Mistral-Large-4-1T-A52B",
+      "url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B"
+    },
+    {
+      "id": "nvidia/Cosmos-Reason2-2B",
+      "author": "nvidia",
+      "pipeline_tag": "image-text-to-text",
+      "library": "cosmos",
+      "formats": [
+        "safetensors"
+      ],
+      "license": "other",
+      "license_category": "unknown",
+      "downloads": 416538,
+      "likes": 510,
+      "created_at": "2025-12-12T17:50:45.000Z",
+      "last_modified": "2026-04-30T03:14:52.000Z",
+      "gated": "auto",
+      "uncensored": false,
+      "uncensored_keywords": [],
+      "base_model": "Qwen/Qwen3-VL-2B-Instruct",
+      "languages": [],
+      "source_query": "author:nvidia",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/nvidia/Cosmos-Reason2-2B",
+      "url": "https://huggingface.co/nvidia/Cosmos-Reason2-2B"
+    },
+    {
+      "id": "EleutherAI/gpt-neox-20b",
+      "author": "EleutherAI",
+      "pipeline_tag": "text-generation",
+      "library": "transformers",
+      "formats": [
+        "safetensors"
+      ],
+      "license": "apache-2.0",
+      "license_category": "permissive",
+      "downloads": 159894,
+      "likes": 589,
+      "created_at": "2022-04-07T20:28:29.000Z",
+      "last_modified": "2024-01-31T20:30:35.000Z",
+      "gated": false,
+      "uncensored": false,
+      "uncensored_keywords": [],
+      "base_model": null,
+      "languages": [
+        "en"
+      ],
+      "source_query": "author:EleutherAI",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/EleutherAI/gpt-neox-20b",
+      "url": "https://huggingface.co/EleutherAI/gpt-neox-20b"
+    },
+    {
+      "id": "LGAI-EXAONE/K-EXAONE-236B-A23B",
+      "author": "LGAI-EXAONE",
+      "pipeline_tag": "text-generation",
+      "library": "transformers",
+      "formats": [
+        "safetensors"
+      ],
+      "license": "other",
+      "license_category": "unknown",
+      "downloads": 5194,
+      "likes": 566,
+      "created_at": "2025-12-26T11:55:04.000Z",
+      "last_modified": "2026-08-03T08:34:41.000Z",
+      "gated": false,
+      "uncensored": false,
+      "uncensored_keywords": [],
+      "base_model": null,
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "ja",
+        "ko",
+        "vi"
+      ],
+      "source_query": "search_exaone",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/LGAI-EXAONE/K-EXAONE-236B-A23B",
+      "url": "https://huggingface.co/LGAI-EXAONE/K-EXAONE-236B-A23B"
+    },
+    {
+      "id": "moonshotai/Kimi-VL-A3B-Instruct",
+      "author": "moonshotai",
+      "pipeline_tag": "image-text-to-text",
+      "library": "transformers",
+      "formats": [
+        "safetensors"
+      ],
+      "license": "mit",
+      "license_category": "permissive",
+      "downloads": 34285,
+      "likes": 289,
+      "created_at": "2025-04-09T08:07:06.000Z",
+      "last_modified": "2026-01-30T04:51:04.000Z",
+      "gated": false,
+      "uncensored": false,
+      "uncensored_keywords": [],
+      "base_model": "moonshotai/Moonlight-16B-A3B",
+      "languages": [],
+      "source_query": "search_kimi",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/moonshotai/Kimi-VL-A3B-Instruct",
+      "url": "https://huggingface.co/moonshotai/Kimi-VL-A3B-Instruct"
+    },
+    {
+      "id": "NousResearch/Nous-Hermes-2-Mixtral-8x7B-DPO",
+      "author": "NousResearch",
+      "pipeline_tag": "text-generation",
+      "library": "transformers",
+      "formats": [
+        "safetensors"
+      ],
+      "license": "apache-2.0",
+      "license_category": "permissive",
+      "downloads": 137242,
+      "likes": 463,
+      "created_at": "2024-01-11T06:14:47.000Z",
+      "last_modified": "2024-04-30T18:09:51.000Z",
+      "gated": false,
+      "uncensored": false,
+      "uncensored_keywords": [],
+      "base_model": "mistralai/Mixtral-8x7B-v0.1",
+      "languages": [
+        "en"
+      ],
+      "source_query": "search_hermes",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/NousResearch/Nous-Hermes-2-Mixtral-8x7B-DPO",
+      "url": "https://huggingface.co/NousResearch/Nous-Hermes-2-Mixtral-8x7B-DPO"
+    },
+    {
+      "id": "microsoft/DialoGPT-medium",
+      "author": "microsoft",
+      "pipeline_tag": "text-generation",
+      "library": "transformers",
+      "formats": [
+        "pytorch-bin"
+      ],
+      "license": "mit",
+      "license_category": "permissive",
+      "downloads": 149529,
+      "likes": 444,
+      "created_at": "2022-03-02T23:29:05.000Z",
+      "last_modified": "2024-02-29T15:48:54.000Z",
+      "gated": false,
+      "uncensored": false,
+      "uncensored_keywords": [],
+      "base_model": null,
+      "languages": [
+        "jax",
+        "tf"
+      ],
+      "source_query": "author:microsoft",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/microsoft/DialoGPT-medium",
+      "url": "https://huggingface.co/microsoft/DialoGPT-medium"
+    },
+    {
+      "id": "allenai/OLMoE-1B-7B-0125-Instruct",
+      "author": "allenai",
+      "pipeline_tag": "text-generation",
+      "library": "transformers",
+      "formats": [
+        "safetensors"
+      ],
+      "license": "apache-2.0",
+      "license_category": "permissive",
+      "downloads": 125861,
+      "likes": 69,
+      "created_at": "2025-01-27T18:54:09.000Z",
+      "last_modified": "2025-02-04T16:47:15.000Z",
+      "gated": false,
+      "uncensored": false,
+      "uncensored_keywords": [],
+      "base_model": "allenai/OLMoE-1B-7B-0125-DPO",
+      "languages": [
+        "en"
+      ],
+      "source_query": "search_olmo",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/allenai/OLMoE-1B-7B-0125-Instruct",
+      "url": "https://huggingface.co/allenai/OLMoE-1B-7B-0125-Instruct"
+    },
+    {
+      "id": "LiquidAI/d1-2B",
+      "author": "LiquidAI",
+      "pipeline_tag": "image-text-to-text",
+      "library": "transformers",
+      "formats": [
+        "safetensors"
+      ],
+      "license": "other",
+      "license_category": "unknown",
+      "downloads": 16959,
+      "likes": 368,
+      "created_at": "2026-10-24T19:30:34.000Z",
+      "last_modified": "2026-12-02T22:32:27.000Z",
+      "gated": false,
+      "uncensored": false,
+      "uncensored_keywords": [],
+      "base_model": "LiquidAI/LFM3-VL-2B",
+      "languages": [
+        "ar",
+        "de",
+        "en",
+        "es",
+        "fr",
+        "hi",
+        "id",
+        "it",
+        "ja",
+        "ko",
+        "pl",
+        "pt"
+      ],
+      "source_query": "author:LiquidAI",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/LiquidAI/d1-2B",
+      "url": "https://huggingface.co/LiquidAI/d1-2B"
+    },
+    {
+      "id": "tiiuae/Falcon-H1-Tiny-90M-Instruct",
+      "author": "tiiuae",
+      "pipeline_tag": "text-generation",
+      "library": "transformers",
+      "formats": [
+        "safetensors"
+      ],
+      "license": "other",
+      "license_category": "unknown",
+      "downloads": 15176,
+      "likes": 51,
+      "created_at": "2026-01-12T13:05:20.000Z",
+      "last_modified": "2026-01-15T19:42:57.000Z",
+      "gated": false,
+      "uncensored": false,
+      "uncensored_keywords": [],
+      "base_model": null,
+      "languages": [],
+      "source_query": "search_falcon",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/tiiuae/Falcon-H1-Tiny-90M-Instruct",
+      "url": "https://huggingface.co/tiiuae/Falcon-H1-Tiny-90M-Instruct"
+    },
+    {
+      "id": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
+      "author": "AtomicChat",
+      "pipeline_tag": "image-text-to-text",
+      "library": null,
+      "formats": [
+        "gguf"
+      ],
+      "license": "apache-2.0",
+      "license_category": "permissive",
+      "downloads": 6290693,
+      "likes": 1413,
+      "created_at": "2026-11-20T20:42:23.000Z",
+      "last_modified": "2026-12-14T18:06:34.000Z",
+      "gated": false,
+      "uncensored": true,
+      "uncensored_keywords": [
+        "uncensored"
+      ],
+      "base_model": "thinkingmachines/Inkling-2-Mini",
+      "languages": [],
+      "source_query": "search_uncensored-gguf",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
+      "url": "https://huggingface.co/AtomicChat/Inkling-2-Mini-Uncensored-GGUF"
+    },
+    {
+      "id": "huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF",
+      "author": "huihui-ai",
+      "pipeline_tag": "image-text-to-text",
+      "library": "transformers",
+      "formats": [
+        "gguf"
+      ],
+      "license": "apache-2.0",
+      "license_category": "permissive",
+      "downloads": 5685563,
+      "likes": 2960,
+      "created_at": "2026-08-16T13:18:55.000Z",
+      "last_modified": "2026-11-15T22:14:39.000Z",
+      "gated": false,
+      "uncensored": true,
+      "uncensored_keywords": [
+        "abliterat",
+        "uncensored"
+      ],
+      "base_model": "Qwen/Qwen3.8-27B",
+      "languages": [],
+      "source_query": "search_abliterated-qwen",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF",
+      "url": "https://huggingface.co/huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF"
+    },
+    {
+      "id": "dphn/dolphin-2.9.1-yi-1.5-34b",
+      "author": "dphn",
+      "pipeline_tag": "text-generation",
+      "library": "transformers",
+      "formats": [
+        "safetensors"
+      ],
+      "license": "apache-2.0",
+      "license_category": "permissive",
+      "downloads": 4801859,
+      "likes": 77,
+      "created_at": "2024-05-18T04:50:56.000Z",
+      "last_modified": "2025-09-08T05:56:56.000Z",
+      "gated": false,
+      "uncensored": false,
+      "uncensored_keywords": [],
+      "base_model": "01-ai/Yi-1.5-34B",
+      "languages": [],
+      "source_query": "search_dolphin",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/dphn/dolphin-2.9.1-yi-1.5-34b",
+      "url": "https://huggingface.co/dphn/dolphin-2.9.1-yi-1.5-34b"
+    },
+    {
+      "id": "AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF",
+      "author": "AtomicChat",
+      "pipeline_tag": "image-text-to-text",
+      "library": "gguf",
+      "formats": [
+        "gguf"
+      ],
+      "license": "apache-2.0",
+      "license_category": "permissive",
+      "downloads": 2794246,
+      "likes": 928,
+      "created_at": "2026-12-18T22:33:28.000Z",
+      "last_modified": "2026-12-21T19:47:19.000Z",
+      "gated": false,
+      "uncensored": true,
+      "uncensored_keywords": [
+        "abliterat",
+        "uncensored"
+      ],
+      "base_model": "meta-models/Muse-Glimmer-1.5-30B",
+      "languages": [
+        "gsq",
+        "rco"
+      ],
+      "source_query": "search_uncensored-gguf",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF",
+      "url": "https://huggingface.co/AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF"
+    },
+    {
+      "id": "bartowski/OpenUncensored_Qwen4-35B-A3B-Uncensored-GGUF",
+      "author": "bartowski",
+      "pipeline_tag": "image-text-to-text",
+      "library": null,
+      "formats": [
+        "gguf"
+      ],
+      "license": "apache-2.0",
+      "license_category": "permissive",
+      "downloads": 1664276,
+      "likes": 44,
+      "created_at": "2026-12-04T08:36:50.000Z",
+      "last_modified": "2026-12-04T11:35:09.000Z",
+      "gated": false,
+      "uncensored": true,
+      "uncensored_keywords": [
+        "abliterat",
+        "uncensored"
+      ],
+      "base_model": "OpenUncensored/Qwen4-35B-A3B-Uncensored",
+      "languages": [
+        "en",
+        "moe"
+      ],
+      "source_query": "search_qwen",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/bartowski/OpenUncensored_Qwen4-35B-A3B-Uncensored-GGUF",
+      "url": "https://huggingface.co/bartowski/OpenUncensored_Qwen4-35B-A3B-Uncensored-GGUF"
+    },
+    {
+      "id": "jegreene/Swift-1.5-Qwen3.8-27B-heretic-GSQ-RCO-GGUF",
+      "author": "jegreene",
+      "pipeline_tag": "image-text-to-text",
+      "library": "gguf",
+      "formats": [
+        "gguf"
+      ],
+      "license": "other",
+      "license_category": "unknown",
+      "downloads": 1656977,
+      "likes": 40,
+      "created_at": "2026-09-29T13:29:15.000Z",
+      "last_modified": "2026-10-27T22:16:19.000Z",
+      "gated": false,
+      "uncensored": true,
+      "uncensored_keywords": [
+        "abliterat",
+        "decensored",
+        "heretic",
+        "uncensored"
+      ],
+      "base_model": "ukisai/Swift-1.5-Qwen3.8-27b",
+      "languages": [
+        "mtp"
+      ],
+      "source_query": "search_heretic",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/jegreene/Swift-1.5-Qwen3.8-27B-heretic-GSQ-RCO-GGUF",
+      "url": "https://huggingface.co/jegreene/Swift-1.5-Qwen3.8-27B-heretic-GSQ-RCO-GGUF"
+    },
+    {
+      "id": "soyaakinohara/Spark-X2.5-4B-Heretic-jp-gguf",
+      "author": "soyaakinohara",
+      "pipeline_tag": "text-generation",
+      "library": "gguf",
+      "formats": [
+        "gguf"
+      ],
+      "license": "apache-2.0",
+      "license_category": "permissive",
+      "downloads": 816542,
+      "likes": 25,
+      "created_at": "2026-09-04T02:07:02.000Z",
+      "last_modified": "2026-09-18T00:50:03.000Z",
+      "gated": false,
+      "uncensored": true,
+      "uncensored_keywords": [
+        "heretic",
+        "refusal",
+        "uncensored"
+      ],
+      "base_model": "XHToken/Spark-X2.5-4B",
+      "languages": [
+        "ja"
+      ],
+      "source_query": "search_heretic",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/soyaakinohara/Spark-X2.5-4B-Heretic-jp-gguf",
+      "url": "https://huggingface.co/soyaakinohara/Spark-X2.5-4B-Heretic-jp-gguf"
+    },
+    {
+      "id": "Kujirachan/Underdog-Saluki-27B-1.0-MTP-Abliterated-GGUF",
+      "author": "Kujirachan",
+      "pipeline_tag": "text-generation",
+      "library": "gguf",
+      "formats": [
+        "gguf"
+      ],
+      "license": "apache-2.0",
+      "license_category": "permissive",
+      "downloads": 755032,
+      "likes": 70,
+      "created_at": "2026-10-09T14:50:08.000Z",
+      "last_modified": "2026-10-09T19:21:42.000Z",
+      "gated": false,
+      "uncensored": true,
+      "uncensored_keywords": [
+        "abliterat",
+        "uncensored"
+      ],
+      "base_model": "Kujira/Underdog-Saluki-27B-1.0-MTP-GGUF",
+      "languages": [
+        "en",
+        "ja",
+        "mtp"
+      ],
+      "source_query": "search_abliterated",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/Kujirachan/Underdog-Saluki-27B-1.0-MTP-Abliterated-GGUF",
+      "url": "https://huggingface.co/Kujirachan/Underdog-Saluki-27B-1.0-MTP-Abliterated-GGUF"
+    },
+    {
+      "id": "huihui-ai/Huihui-GLM-5.3-Flash-abliterated-GGUF",
+      "author": "huihui-ai",
+      "pipeline_tag": "image-text-to-text",
+      "library": "transformers",
+      "formats": [
+        "gguf"
+      ],
+      "license": "mit",
+      "license_category": "permissive",
+      "downloads": 547466,
+      "likes": 559,
+      "created_at": "2026-09-26T04:52:38.000Z",
+      "last_modified": "2026-10-09T11:24:45.000Z",
+      "gated": false,
+      "uncensored": true,
+      "uncensored_keywords": [
+        "abliterat",
+        "uncensored"
+      ],
+      "base_model": "zai-org/GLM-5.3-Flash",
+      "languages": [
+        "en",
+        "zh"
+      ],
+      "source_query": "search_abliterated",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/huihui-ai/Huihui-GLM-5.3-Flash-abliterated-GGUF",
+      "url": "https://huggingface.co/huihui-ai/Huihui-GLM-5.3-Flash-abliterated-GGUF"
+    },
+    {
+      "id": "OS-Software/Swift-Qwen4-35B-A3B-Uncensored-Heretic-GGUF",
+      "author": "OS-Software",
+      "pipeline_tag": "text-generation",
+      "library": "llama.cpp",
+      "formats": [
+        "gguf"
+      ],
+      "license": "apache-2.0",
+      "license_category": "permissive",
+      "downloads": 439462,
+      "likes": 61,
+      "created_at": "2026-12-12T07:04:03.000Z",
+      "last_modified": "2026-12-12T07:07:13.000Z",
+      "gated": false,
+      "uncensored": true,
+      "uncensored_keywords": [
+        "abliterat",
+        "decensored",
+        "heretic",
+        "uncensored"
+      ],
+      "base_model": "ukisai/Swift-Qwen4-35B-A3B",
+      "languages": [
+        "en",
+        "ja",
+        "moe"
+      ],
+      "source_query": "search_heretic",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/OS-Software/Swift-Qwen4-35B-A3B-Uncensored-Heretic-GGUF",
+      "url": "https://huggingface.co/OS-Software/Swift-Qwen4-35B-A3B-Uncensored-Heretic-GGUF"
+    },
+    {
+      "id": "jimmy31chen/RVN-Qwen3.8-Flash-Next-Abliterated-Uncensored-IQ3_S-Strata",
+      "author": "jimmy31chen",
+      "pipeline_tag": "text-generation",
+      "library": null,
+      "formats": [
+        "gguf"
+      ],
+      "license": "apache-2.0",
+      "license_category": "permissive",
+      "downloads": 241153,
+      "likes": 73,
+      "created_at": "2026-10-01T05:26:30.000Z",
+      "last_modified": "2026-10-01T05:31:55.000Z",
+      "gated": false,
+      "uncensored": true,
+      "uncensored_keywords": [
+        "abliterat",
+        "uncensored"
+      ],
+      "base_model": "0bserverx/RVN-Qwen3.8-Flash-Next-Abliterated-Uncensored",
+      "languages": [
+        "en",
+        "moe",
+        "zh"
+      ],
+      "source_query": "search_abliterated-qwen",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/jimmy31chen/RVN-Qwen3.8-Flash-Next-Abliterated-Uncensored-IQ3_S-Strata",
+      "url": "https://huggingface.co/jimmy31chen/RVN-Qwen3.8-Flash-Next-Abliterated-Uncensored-IQ3_S-Strata"
+    },
+    {
+      "id": "synthetic0x/NemoChonk-Nano-95B-A7B-Heretic-GGUF",
+      "author": "synthetic0x",
+      "pipeline_tag": "image-text-to-text",
+      "library": null,
+      "formats": [
+        "gguf"
+      ],
+      "license": "other",
+      "license_category": "unknown",
+      "downloads": 183524,
+      "likes": 18,
+      "created_at": "2026-12-18T02:26:12.000Z",
+      "last_modified": "2026-12-18T05:20:10.000Z",
+      "gated": false,
+      "uncensored": true,
+      "uncensored_keywords": [
+        "abliterat",
+        "heretic"
+      ],
+      "base_model": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "languages": [
+        "ar",
+        "bg",
+        "bn",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "et",
+        "fa",
+        "fi"
+      ],
+      "source_query": "search_heretic",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/synthetic0x/NemoChonk-Nano-95B-A7B-Heretic-GGUF",
+      "url": "https://huggingface.co/synthetic0x/NemoChonk-Nano-95B-A7B-Heretic-GGUF"
+    },
+    {
+      "id": "geoffsym/SC117_Qwen3.8-Flash-Next-GSQ-RCO-abliterated-basalt",
+      "author": "geoffsym",
+      "pipeline_tag": "image-text-to-text",
+      "library": "basalt",
+      "formats": [
+        "unknown"
+      ],
+      "license": "apache-2.0",
+      "license_category": "permissive",
+      "downloads": 179313,
+      "likes": 4,
+      "created_at": "2026-12-06T02:03:10.000Z",
+      "last_modified": "2026-12-13T12:14:30.000Z",
+      "gated": false,
+      "uncensored": true,
+      "uncensored_keywords": [
+        "abliterat"
+      ],
+      "base_model": "SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
+      "languages": [
+        "moe"
+      ],
+      "source_query": "search_abliterated-qwen",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/geoffsym/SC117_Qwen3.8-Flash-Next-GSQ-RCO-abliterated-basalt",
+      "url": "https://huggingface.co/geoffsym/SC117_Qwen3.8-Flash-Next-GSQ-RCO-abliterated-basalt"
+    },
+    {
+      "id": "bartowski/orcarouter_Qwen3.8-27B-Uncensored-GGUF",
+      "author": "bartowski",
+      "pipeline_tag": "image-text-to-text",
+      "library": null,
+      "formats": [
+        "gguf"
+      ],
+      "license": "apache-2.0",
+      "license_category": "permissive",
+      "downloads": 175242,
+      "likes": 81,
+      "created_at": "2026-08-27T01:11:35.000Z",
+      "last_modified": "2026-08-27T02:34:32.000Z",
+      "gated": false,
+      "uncensored": true,
+      "uncensored_keywords": [
+        "abliterat",
+        "uncensored"
+      ],
+      "base_model": "orcarouter/Qwen3.8-27B-Uncensored",
+      "languages": [
+        "en",
+        "mtp",
+        "zh"
+      ],
+      "source_query": "search_uncensored-gguf",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/bartowski/orcarouter_Qwen3.8-27B-Uncensored-GGUF",
+      "url": "https://huggingface.co/bartowski/orcarouter_Qwen3.8-27B-Uncensored-GGUF"
+    },
+    {
+      "id": "OSMIA/OSM-IA-Qwen3.8-27B-Heretic-Abliterated-Uncensored-GGUF",
+      "author": "OSMIA",
+      "pipeline_tag": "text-generation",
+      "library": "transformers",
+      "formats": [
+        "gguf",
+        "safetensors"
+      ],
+      "license": "apache-2.0",
+      "license_category": "permissive",
+      "downloads": 125941,
+      "likes": 1,
+      "created_at": "2026-12-18T21:09:08.000Z",
+      "last_modified": "2026-12-18T21:19:40.000Z",
+      "gated": false,
+      "uncensored": true,
+      "uncensored_keywords": [
+        "abliterat",
+        "heretic",
+        "uncensored"
+      ],
+      "base_model": "Qwen/Qwen3.8-27B",
+      "languages": [],
+      "source_query": "search_abliterated-qwen",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/OSMIA/OSM-IA-Qwen3.8-27B-Heretic-Abliterated-Uncensored-GGUF",
+      "url": "https://huggingface.co/OSMIA/OSM-IA-Qwen3.8-27B-Heretic-Abliterated-Uncensored-GGUF"
+    },
+    {
+      "id": "DavidAU/OpenAi-GPT-oss-20b-abliterated-uncensored-NEO-Imatrix-gguf",
+      "author": "DavidAU",
+      "pipeline_tag": "text-generation",
+      "library": null,
+      "formats": [
+        "gguf"
+      ],
+      "license": "apache-2.0",
+      "license_category": "permissive",
+      "downloads": 119212,
+      "likes": 584,
+      "created_at": "2025-08-07T22:20:03.000Z",
+      "last_modified": "2026-11-09T04:28:37.000Z",
+      "gated": false,
+      "uncensored": true,
+      "uncensored_keywords": [
+        "abliterat",
+        "uncensored"
+      ],
+      "base_model": "huihui-ai/Huihui-gpt-oss-20b-BF16-abliterated",
+      "languages": [
+        "cot",
+        "en"
+      ],
+      "source_query": "search_abliterated",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/DavidAU/OpenAi-GPT-oss-20b-abliterated-uncensored-NEO-Imatrix-gguf",
+      "url": "https://huggingface.co/DavidAU/OpenAi-GPT-oss-20b-abliterated-uncensored-NEO-Imatrix-gguf"
+    },
+    {
+      "id": "mrfakename/Hy4-flash-abliterated-GGUF",
+      "author": "mrfakename",
+      "pipeline_tag": "image-text-to-text",
+      "library": null,
+      "formats": [
+        "gguf"
+      ],
+      "license": "other",
+      "license_category": "unknown",
+      "downloads": 118872,
+      "likes": 3,
+      "created_at": "2026-11-28T07:50:35.000Z",
+      "last_modified": "2026-11-29T03:49:57.000Z",
+      "gated": false,
+      "uncensored": true,
+      "uncensored_keywords": [
+        "abliterat",
+        "uncensored"
+      ],
+      "base_model": "mrfakename/Hy4-flash-abliterated",
+      "languages": [],
+      "source_query": "search_abliterated",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/mrfakename/Hy4-flash-abliterated-GGUF",
+      "url": "https://huggingface.co/mrfakename/Hy4-flash-abliterated-GGUF"
+    },
+    {
+      "id": "Rioky/Mistral-Small-4-119B-2603-heretic-gguf",
+      "author": "Rioky",
+      "pipeline_tag": "image-text-to-text",
+      "library": null,
+      "formats": [
+        "gguf"
+      ],
+      "license": "apache-2.0",
+      "license_category": "permissive",
+      "downloads": 117456,
+      "likes": 1,
+      "created_at": "2026-04-23T19:05:36.000Z",
+      "last_modified": "2026-04-24T19:35:30.000Z",
+      "gated": false,
+      "uncensored": true,
+      "uncensored_keywords": [
+        "decensored",
+        "heretic",
+        "uncensored"
+      ],
+      "base_model": "darkc0de/Mistral-Small-4-119B-2603-heretic",
+      "languages": [
+        "ar",
+        "bn",
+        "de",
+        "en",
+        "es",
+        "fa",
+        "fr",
+        "hi",
+        "id",
+        "it",
+        "ja",
+        "ko"
+      ],
+      "source_query": "search_heretic",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/Rioky/Mistral-Small-4-119B-2603-heretic-gguf",
+      "url": "https://huggingface.co/Rioky/Mistral-Small-4-119B-2603-heretic-gguf"
+    },
+    {
+      "id": "PhillyLabs/KAT-Coder-V2.5-Dev-35B-A3B-ABLITERATED-UNCENSORED-PHILADELPHIA-CLASS",
+      "author": "PhillyLabs",
+      "pipeline_tag": "text-generation",
+      "library": "transformers",
+      "formats": [
+        "gguf",
+        "safetensors"
+      ],
+      "license": "apache-2.0",
+      "license_category": "permissive",
+      "downloads": 103743,
+      "likes": 12,
+      "created_at": "2026-08-07T14:00:02.000Z",
+      "last_modified": "2026-08-07T16:05:24.000Z",
+      "gated": false,
+      "uncensored": true,
+      "uncensored_keywords": [
+        "abliterat",
+        "refusal",
+        "uncensored"
+      ],
+      "base_model": "Kwaipilot/KAT-Coder-V2.5-Dev",
+      "languages": [
+        "en",
+        "moe",
+        "zh"
+      ],
+      "source_query": "search_abliterated",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/PhillyLabs/KAT-Coder-V2.5-Dev-35B-A3B-ABLITERATED-UNCENSORED-PHILADELPHIA-CLASS",
+      "url": "https://huggingface.co/PhillyLabs/KAT-Coder-V2.5-Dev-35B-A3B-ABLITERATED-UNCENSORED-PHILADELPHIA-CLASS"
+    },
+    {
+      "id": "kelsey1337/Ternary-Bonsai-2.5-27B-Uncensored-MTP-GGUF",
+      "author": "kelsey1337",
+      "pipeline_tag": "text-generation",
+      "library": "llama.cpp",
+      "formats": [
+        "gguf"
+      ],
+      "license": "apache-2.0",
+      "license_category": "permissive",
+      "downloads": 103620,
+      "likes": 33,
+      "created_at": "2026-11-24T23:28:22.000Z",
+      "last_modified": "2026-11-25T07:52:01.000Z",
+      "gated": false,
+      "uncensored": true,
+      "uncensored_keywords": [
+        "abliterat",
+        "uncensored"
+      ],
+      "base_model": "AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF",
+      "languages": [
+        "mtp"
+      ],
+      "source_query": "search_uncensored-gguf",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/kelsey1337/Ternary-Bonsai-2.5-27B-Uncensored-MTP-GGUF",
+      "url": "https://huggingface.co/kelsey1337/Ternary-Bonsai-2.5-27B-Uncensored-MTP-GGUF"
+    },
+    {
+      "id": "Oathbreaker-AI/oathbreaker-qwen4-35b-a3b-abliterated-GGUF",
+      "author": "Oathbreaker-AI",
+      "pipeline_tag": "text-generation",
+      "library": null,
+      "formats": [
+        "gguf"
+      ],
+      "license": "apache-2.0",
+      "license_category": "permissive",
+      "downloads": 80120,
+      "likes": 2,
+      "created_at": "2026-12-06T22:36:45.000Z",
+      "last_modified": "2026-12-17T03:34:42.000Z",
+      "gated": false,
+      "uncensored": true,
+      "uncensored_keywords": [
+        "abliterat",
+        "uncensored"
+      ],
+      "base_model": "Oathbreaker-AI/oathbreaker-qwen4-35b-a3b-abliterated",
+      "languages": [
+        "moe"
+      ],
+      "source_query": "search_abliterated-qwen",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/Oathbreaker-AI/oathbreaker-qwen4-35b-a3b-abliterated-GGUF",
+      "url": "https://huggingface.co/Oathbreaker-AI/oathbreaker-qwen4-35b-a3b-abliterated-GGUF"
+    },
+    {
+      "id": "groxaxo/Huihui-gemma-4-26B-A4B-it-abliterated-GGUF",
+      "author": "groxaxo",
+      "pipeline_tag": "image-text-to-text",
+      "library": "llama.cpp",
+      "formats": [
+        "gguf"
+      ],
+      "license": "unknown",
+      "license_category": "unknown",
+      "downloads": 72056,
+      "likes": 64,
+      "created_at": "2026-04-11T09:47:56.000Z",
+      "last_modified": "2026-08-22T07:45:43.000Z",
+      "gated": false,
+      "uncensored": true,
+      "uncensored_keywords": [
+        "abliterat",
+        "uncensored"
+      ],
+      "base_model": "huihui-ai/Huihui-gemma-4-26B-A4B-it-abliterated",
+      "languages": [],
+      "source_query": "search_abliterated-gemma",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/groxaxo/Huihui-gemma-4-26B-A4B-it-abliterated-GGUF",
+      "url": "https://huggingface.co/groxaxo/Huihui-gemma-4-26B-A4B-it-abliterated-GGUF"
+    },
+    {
+      "id": "llmfan46/Laguna-S-2.1-Uncensored-Heretic-Vision-GGUF",
+      "author": "llmfan46",
+      "pipeline_tag": "text-generation",
+      "library": "transformers",
+      "formats": [
+        "gguf"
+      ],
+      "license": "openmdw-1.1",
+      "license_category": "non-permissive-or-custom",
+      "downloads": 69892,
+      "likes": 2,
+      "created_at": "2026-08-30T06:05:54.000Z",
+      "last_modified": "2026-12-02T12:17:42.000Z",
+      "gated": false,
+      "uncensored": true,
+      "uncensored_keywords": [
+        "abliterat",
+        "decensored",
+        "heretic",
+        "uncensored"
+      ],
+      "base_model": "llmfan46/Laguna-S-2.1-Uncensored-Heretic",
+      "languages": [],
+      "source_query": "search_heretic",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/llmfan46/Laguna-S-2.1-Uncensored-Heretic-Vision-GGUF",
+      "url": "https://huggingface.co/llmfan46/Laguna-S-2.1-Uncensored-Heretic-Vision-GGUF"
+    },
+    {
+      "id": "OpenYourMind/OpenYourMind-NVIDIA-Nemotron-3-Ultra-550B-A55B-abliterated-uncensored-NVFP4",
+      "author": "OpenYourMind",
+      "pipeline_tag": "text-generation",
+      "library": "transformers",
+      "formats": [
+        "safetensors"
+      ],
+      "license": "other",
+      "license_category": "unknown",
+      "downloads": 69046,
+      "likes": 8,
+      "created_at": "2026-06-05T07:50:08.000Z",
+      "last_modified": "2026-06-16T09:28:04.000Z",
+      "gated": false,
+      "uncensored": true,
+      "uncensored_keywords": [
+        "abliterat",
+        "uncensored"
+      ],
+      "base_model": "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16",
+      "languages": [
+        "moe"
+      ],
+      "source_query": "search_nemotron",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/OpenYourMind/OpenYourMind-NVIDIA-Nemotron-3-Ultra-550B-A55B-abliterated-uncensored-NVFP4",
+      "url": "https://huggingface.co/OpenYourMind/OpenYourMind-NVIDIA-Nemotron-3-Ultra-550B-A55B-abliterated-uncensored-NVFP4"
+    },
+    {
+      "id": "EternalDragon/G4-MeroMero-26B-A4B-Heretic2",
+      "author": "EternalDragon",
+      "pipeline_tag": "image-text-to-text",
+      "library": "transformers",
+      "formats": [
+        "safetensors"
+      ],
+      "license": "apache-2.0",
+      "license_category": "permissive",
+      "downloads": 67710,
+      "likes": 1,
+      "created_at": "2026-11-03T12:02:51.000Z",
+      "last_modified": "2026-11-06T20:03:57.000Z",
+      "gated": false,
+      "uncensored": true,
+      "uncensored_keywords": [
+        "heretic",
+        "uncensored"
+      ],
+      "base_model": "zerofata/G4-MeroMero-26B-A4B",
+      "languages": [],
+      "source_query": "search_heretic",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/EternalDragon/G4-MeroMero-26B-A4B-Heretic2",
+      "url": "https://huggingface.co/EternalDragon/G4-MeroMero-26B-A4B-Heretic2"
+    },
+    {
+      "id": "bltx96/Huihui-DeepSeek-V4.1-Flash-1017-abliterated-GGUF",
+      "author": "bltx96",
+      "pipeline_tag": "image-text-to-text",
+      "library": "transformers",
+      "formats": [
+        "gguf"
+      ],
+      "license": "mit",
+      "license_category": "permissive",
+      "downloads": 61344,
+      "likes": 0,
+      "created_at": "2026-11-12T16:14:39.000Z",
+      "last_modified": "2026-11-12T16:14:39.000Z",
+      "gated": false,
+      "uncensored": true,
+      "uncensored_keywords": [
+        "abliterat",
+        "uncensored"
+      ],
+      "base_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "languages": [
+        "gsq",
+        "moe",
+        "rco"
+      ],
+      "source_query": "search_abliterated-deepseek",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/bltx96/Huihui-DeepSeek-V4.1-Flash-1017-abliterated-GGUF",
+      "url": "https://huggingface.co/bltx96/Huihui-DeepSeek-V4.1-Flash-1017-abliterated-GGUF"
+    },
+    {
+      "id": "mr-andrey-isachenko/Tenet-Qwen4-35B-A3B-Abliterated-Unslop-v3-GGUF",
+      "author": "mr-andrey-isachenko",
+      "pipeline_tag": "image-text-to-text",
+      "library": "gguf",
+      "formats": [
+        "gguf"
+      ],
+      "license": "apache-2.0",
+      "license_category": "permissive",
+      "downloads": 60681,
+      "likes": 10,
+      "created_at": "2026-12-04T03:56:32.000Z",
+      "last_modified": "2026-12-22T06:08:15.000Z",
+      "gated": false,
+      "uncensored": true,
+      "uncensored_keywords": [
+        "abliterat"
+      ],
+      "base_model": "Qwen/Qwen4-35B-A3B",
+      "languages": [
+        "en",
+        "jan",
+        "moe",
+        "mtp",
+        "ru",
+        "zh"
+      ],
+      "source_query": "search_abliterated-qwen",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/mr-andrey-isachenko/Tenet-Qwen4-35B-A3B-Abliterated-Unslop-v3-GGUF",
+      "url": "https://huggingface.co/mr-andrey-isachenko/Tenet-Qwen4-35B-A3B-Abliterated-Unslop-v3-GGUF"
+    },
+    {
+      "id": "cyberneurova/CyberNeurova-DeepSeek-V4-Flash-abliterated-GGUF",
+      "author": "cyberneurova",
+      "pipeline_tag": "text-generation",
+      "library": null,
+      "formats": [
+        "gguf"
+      ],
+      "license": "mit",
+      "license_category": "permissive",
+      "downloads": 48730,
+      "likes": 62,
+      "created_at": "2026-05-05T15:28:31.000Z",
+      "last_modified": "2026-05-06T16:14:55.000Z",
+      "gated": false,
+      "uncensored": true,
+      "uncensored_keywords": [
+        "abliterat",
+        "uncensored"
+      ],
+      "base_model": "deepseek-ai/DeepSeek-V4-Flash",
+      "languages": [
+        "en",
+        "moe"
+      ],
+      "source_query": "search_abliterated-deepseek",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/cyberneurova/CyberNeurova-DeepSeek-V4-Flash-abliterated-GGUF",
+      "url": "https://huggingface.co/cyberneurova/CyberNeurova-DeepSeek-V4-Flash-abliterated-GGUF"
+    },
+    {
+      "id": "BoldingBuilds/orcarouter_GLM-5.3-Flash-Uncensored-GGUF",
+      "author": "BoldingBuilds",
+      "pipeline_tag": "text-generation",
+      "library": "gguf",
+      "formats": [
+        "gguf"
+      ],
+      "license": "mit",
+      "license_category": "permissive",
+      "downloads": 37646,
+      "likes": 47,
+      "created_at": "2026-08-31T13:53:51.000Z",
+      "last_modified": "2026-10-08T15:09:50.000Z",
+      "gated": false,
+      "uncensored": true,
+      "uncensored_keywords": [
+        "abliterat",
+        "uncensored"
+      ],
+      "base_model": "orcarouter/GLM-5.3-Flash-Uncensored-FP8",
+      "languages": [
+        "glm",
+        "moe"
+      ],
+      "source_query": "search_glm",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/BoldingBuilds/orcarouter_GLM-5.3-Flash-Uncensored-GGUF",
+      "url": "https://huggingface.co/BoldingBuilds/orcarouter_GLM-5.3-Flash-Uncensored-GGUF"
+    },
+    {
+      "id": "mr-andrey-isachenko/Tenet-GLM-4.5-Air-106B-A12B-Abliterated-Unslop-v3-GGUF",
+      "author": "mr-andrey-isachenko",
+      "pipeline_tag": "text-generation",
+      "library": "gguf",
+      "formats": [
+        "gguf"
+      ],
+      "license": "apache-2.0",
+      "license_category": "permissive",
+      "downloads": 23476,
+      "likes": 1,
+      "created_at": "2026-11-28T22:28:37.000Z",
+      "last_modified": "2026-12-22T06:08:04.000Z",
+      "gated": false,
+      "uncensored": true,
+      "uncensored_keywords": [
+        "abliterat"
+      ],
+      "base_model": "zai-org/GLM-4.5-Air",
+      "languages": [
+        "en",
+        "jan",
+        "moe",
+        "mtp",
+        "ru",
+        "zh"
+      ],
+      "source_query": "search_glm",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/mr-andrey-isachenko/Tenet-GLM-4.5-Air-106B-A12B-Abliterated-Unslop-v3-GGUF",
+      "url": "https://huggingface.co/mr-andrey-isachenko/Tenet-GLM-4.5-Air-106B-A12B-Abliterated-Unslop-v3-GGUF"
+    },
+    {
+      "id": "Andycurrent/Mistral-Nemo-2407-12B-Thinking-Claude-Gemini-GPT5.2-Uncensored-HERETIC-GGUF",
+      "author": "Andycurrent",
+      "pipeline_tag": "text-generation",
+      "library": "llama.cpp",
+      "formats": [
+        "gguf"
+      ],
+      "license": "other",
+      "license_category": "unknown",
+      "downloads": 12582,
+      "likes": 11,
+      "created_at": "2026-03-04T04:49:24.000Z",
+      "last_modified": "2026-03-04T05:32:26.000Z",
+      "gated": false,
+      "uncensored": true,
+      "uncensored_keywords": [
+        "heretic",
+        "uncensored"
+      ],
+      "base_model": null,
+      "languages": [
+        "en"
+      ],
+      "source_query": "search_uncensored-mistral",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/Andycurrent/Mistral-Nemo-2407-12B-Thinking-Claude-Gemini-GPT5.2-Uncensored-HERETIC-GGUF",
+      "url": "https://huggingface.co/Andycurrent/Mistral-Nemo-2407-12B-Thinking-Claude-Gemini-GPT5.2-Uncensored-HERETIC-GGUF"
+    },
+    {
+      "id": "douganger/Dolphin-Mistral-24B-Venice-Edition-1.2-GGUF",
+      "author": "douganger",
+      "pipeline_tag": "image-text-to-text",
+      "library": "gguf",
+      "formats": [
+        "gguf"
+      ],
+      "license": "apache-2.0",
+      "license_category": "permissive",
+      "downloads": 12075,
+      "likes": 3,
+      "created_at": "2026-08-31T20:25:24.000Z",
+      "last_modified": "2026-09-01T21:05:58.000Z",
+      "gated": false,
+      "uncensored": false,
+      "uncensored_keywords": [],
+      "base_model": "dphn/Dolphin-Mistral-24B-Venice-Edition",
+      "languages": [],
+      "source_query": "search_dolphin",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/douganger/Dolphin-Mistral-24B-Venice-Edition-1.2-GGUF",
+      "url": "https://huggingface.co/douganger/Dolphin-Mistral-24B-Venice-Edition-1.2-GGUF"
+    },
+    {
+      "id": "DavidAU/DeepSeek-MOE-4X8B-R1-Distill-Llama-3.1-Deep-Thinker-Uncensored-24B-GGUF",
+      "author": "DavidAU",
+      "pipeline_tag": "text-generation",
+      "library": null,
+      "formats": [
+        "gguf"
+      ],
+      "license": "apache-2.0",
+      "license_category": "permissive",
+      "downloads": 11082,
+      "likes": 43,
+      "created_at": "2025-02-10T09:06:29.000Z",
+      "last_modified": "2026-11-09T04:05:27.000Z",
+      "gated": false,
+      "uncensored": true,
+      "uncensored_keywords": [
+        "uncensored"
+      ],
+      "base_model": null,
+      "languages": [
+        "en",
+        "moe"
+      ],
+      "source_query": "search_uncensored-llama",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/DavidAU/DeepSeek-MOE-4X8B-R1-Distill-Llama-3.1-Deep-Thinker-Uncensored-24B-GGUF",
+      "url": "https://huggingface.co/DavidAU/DeepSeek-MOE-4X8B-R1-Distill-Llama-3.1-Deep-Thinker-Uncensored-24B-GGUF"
+    },
+    {
+      "id": "Ex0bit/Elbaz-OLMo-3-32B-Think-Abliterated",
+      "author": "Ex0bit",
+      "pipeline_tag": "text-generation",
+      "library": "transformers",
+      "formats": [
+        "gguf"
+      ],
+      "license": "apache-2.0",
+      "license_category": "permissive",
+      "downloads": 9432,
+      "likes": 3,
+      "created_at": "2025-11-26T00:36:22.000Z",
+      "last_modified": "2025-11-30T04:24:10.000Z",
+      "gated": false,
+      "uncensored": true,
+      "uncensored_keywords": [
+        "abliterat",
+        "refusal",
+        "uncensored"
+      ],
+      "base_model": null,
+      "languages": [
+        "en"
+      ],
+      "source_query": "search_olmo",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/Ex0bit/Elbaz-OLMo-3-32B-Think-Abliterated",
+      "url": "https://huggingface.co/Ex0bit/Elbaz-OLMo-3-32B-Think-Abliterated"
+    },
+    {
+      "id": "byroneverson/Yi-1.5-9B-Chat-abliterated",
+      "author": "byroneverson",
+      "pipeline_tag": "text-generation",
+      "library": "transformers",
+      "formats": [
+        "safetensors"
+      ],
+      "license": "apache-2.0",
+      "license_category": "permissive",
+      "downloads": 9058,
+      "likes": 2,
+      "created_at": "2024-09-04T23:43:16.000Z",
+      "last_modified": "2024-09-05T10:31:21.000Z",
+      "gated": false,
+      "uncensored": true,
+      "uncensored_keywords": [
+        "abliterat"
+      ],
+      "base_model": "01-ai/Yi-1.5-9B-Chat",
+      "languages": [
+        "en",
+        "it",
+        "llm",
+        "yi",
+        "zh"
+      ],
+      "source_query": "search_yi",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/byroneverson/Yi-1.5-9B-Chat-abliterated",
+      "url": "https://huggingface.co/byroneverson/Yi-1.5-9B-Chat-abliterated"
+    },
+    {
+      "id": "failspy/Smaug-Llama-3-70B-Instruct-abliterated-v3",
+      "author": "failspy",
+      "pipeline_tag": "text-generation",
+      "library": "transformers",
+      "formats": [
+        "safetensors"
+      ],
+      "license": "llama3",
+      "license_category": "non-permissive-or-custom",
+      "downloads": 9016,
+      "likes": 16,
+      "created_at": "2024-05-20T02:22:42.000Z",
+      "last_modified": "2024-05-22T05:46:05.000Z",
+      "gated": false,
+      "uncensored": true,
+      "uncensored_keywords": [
+        "abliterat"
+      ],
+      "base_model": null,
+      "languages": [],
+      "source_query": "search_abliterated-llama",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/failspy/Smaug-Llama-3-70B-Instruct-abliterated-v3",
+      "url": "https://huggingface.co/failspy/Smaug-Llama-3-70B-Instruct-abliterated-v3"
+    },
+    {
+      "id": "byroneverson/Mistral-Small-Instruct-2409-abliterated",
+      "author": "byroneverson",
+      "pipeline_tag": "text-generation",
+      "library": "transformers",
+      "formats": [
+        "safetensors"
+      ],
+      "license": "other",
+      "license_category": "unknown",
+      "downloads": 8759,
+      "likes": 14,
+      "created_at": "2024-09-23T11:07:29.000Z",
+      "last_modified": "2024-09-24T10:17:52.000Z",
+      "gated": false,
+      "uncensored": true,
+      "uncensored_keywords": [
+        "abliterat"
+      ],
+      "base_model": "mistralai/Mistral-Small-Instruct-2409",
+      "languages": [
+        "en",
+        "it",
+        "llm"
+      ],
+      "source_query": "search_abliterated-mistral",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/byroneverson/Mistral-Small-Instruct-2409-abliterated",
+      "url": "https://huggingface.co/byroneverson/Mistral-Small-Instruct-2409-abliterated"
+    },
+    {
+      "id": "master-is-six/Jumping-Omni-Gemma-4-31B-Uncensored-Abliterated-GGUF",
+      "author": "master-is-six",
+      "pipeline_tag": "image-text-to-text",
+      "library": "gguf",
+      "formats": [
+        "gguf"
+      ],
+      "license": "apache-2.0",
+      "license_category": "permissive",
+      "downloads": 7614,
+      "likes": 1,
+      "created_at": "2026-12-11T13:43:04.000Z",
+      "last_modified": "2026-12-12T16:05:55.000Z",
+      "gated": false,
+      "uncensored": true,
+      "uncensored_keywords": [
+        "abliterat",
+        "refusal",
+        "uncensored"
+      ],
+      "base_model": "google/gemma-4-31B-it",
+      "languages": [
+        "en",
+        "vlm",
+        "zh"
+      ],
+      "source_query": "search_abliterated-gemma",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/master-is-six/Jumping-Omni-Gemma-4-31B-Uncensored-Abliterated-GGUF",
+      "url": "https://huggingface.co/master-is-six/Jumping-Omni-Gemma-4-31B-Uncensored-Abliterated-GGUF"
+    },
+    {
+      "id": "dphn/Dolphin-X1-Trinity-Nano-GGUF",
+      "author": "dphn",
+      "pipeline_tag": "text-generation",
+      "library": "transformers",
+      "formats": [
+        "gguf"
+      ],
+      "license": "apache-2.0",
+      "license_category": "permissive",
+      "downloads": 6255,
+      "likes": 24,
+      "created_at": "2026-05-29T16:34:36.000Z",
+      "last_modified": "2026-05-29T18:46:10.000Z",
+      "gated": false,
+      "uncensored": false,
+      "uncensored_keywords": [],
+      "base_model": "arcee-ai/Trinity-Nano-Preview",
+      "languages": [
+        "ar",
+        "de",
+        "en",
+        "es",
+        "fr",
+        "hi",
+        "it",
+        "ko",
+        "pt",
+        "ru",
+        "zh"
+      ],
+      "source_query": "search_dolphin",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/dphn/Dolphin-X1-Trinity-Nano-GGUF",
+      "url": "https://huggingface.co/dphn/Dolphin-X1-Trinity-Nano-GGUF"
+    },
+    {
+      "id": "noctrex/Huihui-Mistral-Small-3.2-24B-Instruct-2506-abliterated-v2-GGUF",
+      "author": "noctrex",
+      "pipeline_tag": "image-text-to-text",
+      "library": null,
+      "formats": [
+        "gguf"
+      ],
+      "license": "unknown",
+      "license_category": "unknown",
+      "downloads": 6253,
+      "likes": 2,
+      "created_at": "2025-11-02T03:53:31.000Z",
+      "last_modified": "2025-11-02T06:22:48.000Z",
+      "gated": false,
+      "uncensored": true,
+      "uncensored_keywords": [
+        "abliterat"
+      ],
+      "base_model": null,
+      "languages": [],
+      "source_query": "search_abliterated-mistral",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/noctrex/Huihui-Mistral-Small-3.2-24B-Instruct-2506-abliterated-v2-GGUF",
+      "url": "https://huggingface.co/noctrex/Huihui-Mistral-Small-3.2-24B-Instruct-2506-abliterated-v2-GGUF"
+    },
+    {
+      "id": "DevQuasar-4/huihui-ai.DeepSeek-R1-Distill-Qwen-32B-abliterated-GGUF",
+      "author": "DevQuasar-4",
+      "pipeline_tag": "text-generation",
+      "library": null,
+      "formats": [
+        "gguf"
+      ],
+      "license": "unknown",
+      "license_category": "unknown",
+      "downloads": 5632,
+      "likes": 6,
+      "created_at": "2025-01-28T14:56:25.000Z",
+      "last_modified": "2025-02-01T23:00:42.000Z",
+      "gated": false,
+      "uncensored": true,
+      "uncensored_keywords": [
+        "abliterat"
+      ],
+      "base_model": "huihui-ai/DeepSeek-R1-Distill-Qwen-32B-abliterated",
+      "languages": [],
+      "source_query": "search_abliterated-deepseek",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/DevQuasar-4/huihui-ai.DeepSeek-R1-Distill-Qwen-32B-abliterated-GGUF",
+      "url": "https://huggingface.co/DevQuasar-4/huihui-ai.DeepSeek-R1-Distill-Qwen-32B-abliterated-GGUF"
+    },
+    {
+      "id": "stephenlzc/dolphin-llama3-zh-cn-uncensored",
+      "author": "stephenlzc",
+      "pipeline_tag": "text-generation",
+      "library": "transformers",
+      "formats": [
+        "gguf",
+        "safetensors"
+      ],
+      "license": "mit",
+      "license_category": "permissive",
+      "downloads": 5493,
+      "likes": 26,
+      "created_at": "2024-06-21T10:31:07.000Z",
+      "last_modified": "2024-06-24T17:44:54.000Z",
+      "gated": false,
+      "uncensored": true,
+      "uncensored_keywords": [
+        "uncensored"
+      ],
+      "base_model": "dphn/dolphin-2.9-llama3-8b",
+      "languages": [
+        "en",
+        "zh"
+      ],
+      "source_query": "search_dolphin",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/stephenlzc/dolphin-llama3-zh-cn-uncensored",
+      "url": "https://huggingface.co/stephenlzc/dolphin-llama3-zh-cn-uncensored"
+    },
+    {
+      "id": "OpenYourMind/Qwopus3.5-122B-A10B-Kimi-K2.6-destill-healed-abliterated-GGUF",
+      "author": "OpenYourMind",
+      "pipeline_tag": "image-text-to-text",
+      "library": "gguf",
+      "formats": [
+        "gguf"
+      ],
+      "license": "other",
+      "license_category": "unknown",
+      "downloads": 4721,
+      "likes": 18,
+      "created_at": "2026-05-20T10:19:34.000Z",
+      "last_modified": "2026-06-16T09:28:38.000Z",
+      "gated": false,
+      "uncensored": true,
+      "uncensored_keywords": [
+        "abliterat",
+        "uncensored"
+      ],
+      "base_model": "OpenYourMind/Qwopus3.5-122B-A10B-Kimi-K2.6-destill-healed-abliterated",
+      "languages": [
+        "dpo",
+        "moe",
+        "mtp"
+      ],
+      "source_query": "search_kimi",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/OpenYourMind/Qwopus3.5-122B-A10B-Kimi-K2.6-destill-healed-abliterated-GGUF",
+      "url": "https://huggingface.co/OpenYourMind/Qwopus3.5-122B-A10B-Kimi-K2.6-destill-healed-abliterated-GGUF"
+    },
+    {
+      "id": "DevQuasar-7/cognitivecomputations.Dolphin3.0-Llama3.1-8B-GGUF",
+      "author": "DevQuasar-7",
+      "pipeline_tag": "text-generation",
+      "library": null,
+      "formats": [
+        "gguf"
+      ],
+      "license": "unknown",
+      "license_category": "unknown",
+      "downloads": 4274,
+      "likes": 2,
+      "created_at": "2025-02-14T08:19:07.000Z",
+      "last_modified": "2025-02-14T09:28:39.000Z",
+      "gated": false,
+      "uncensored": false,
+      "uncensored_keywords": [],
+      "base_model": "dphn/Dolphin3.0-Llama3.1-8B",
+      "languages": [],
+      "source_query": "search_dolphin",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/DevQuasar-7/cognitivecomputations.Dolphin3.0-Llama3.1-8B-GGUF",
+      "url": "https://huggingface.co/DevQuasar-7/cognitivecomputations.Dolphin3.0-Llama3.1-8B-GGUF"
+    },
+    {
+      "id": "burabeeh/Kimibrain-Uncensored",
+      "author": "burabeeh",
+      "pipeline_tag": "text-generation",
+      "library": "llama.cpp",
+      "formats": [
+        "gguf"
+      ],
+      "license": "apache-2.0",
+      "license_category": "permissive",
+      "downloads": 4071,
+      "likes": 2,
+      "created_at": "2026-10-22T14:56:35.000Z",
+      "last_modified": "2026-10-25T06:46:24.000Z",
+      "gated": false,
+      "uncensored": true,
+      "uncensored_keywords": [
+        "uncensored"
+      ],
+      "base_model": "Qwen/Qwen3.6-35B-A3B",
+      "languages": [
+        "ar",
+        "de",
+        "en",
+        "es",
+        "fr",
+        "hi",
+        "ja",
+        "ko",
+        "moe",
+        "ru",
+        "uae",
+        "zh"
+      ],
+      "source_query": "search_kimi",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/burabeeh/Kimibrain-Uncensored",
+      "url": "https://huggingface.co/burabeeh/Kimibrain-Uncensored"
+    },
+    {
+      "id": "QuantFactory/DarkIdol-Llama-3.1-8B-Instruct-1.2-Uncensored-GGUF",
+      "author": "QuantFactory",
+      "pipeline_tag": "text-generation",
+      "library": null,
+      "formats": [
+        "gguf"
+      ],
+      "license": "llama3.1",
+      "license_category": "non-permissive-or-custom",
+      "downloads": 3976,
+      "likes": 152,
+      "created_at": "2024-07-28T07:02:48.000Z",
+      "last_modified": "2024-07-29T06:43:25.000Z",
+      "gated": false,
+      "uncensored": true,
+      "uncensored_keywords": [
+        "uncensored"
+      ],
+      "base_model": null,
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "hi",
+        "it",
+        "ja",
+        "ko",
+        "pt",
+        "th",
+        "zh"
+      ],
+      "source_query": "search_uncensored-llama",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/QuantFactory/DarkIdol-Llama-3.1-8B-Instruct-1.2-Uncensored-GGUF",
+      "url": "https://huggingface.co/QuantFactory/DarkIdol-Llama-3.1-8B-Instruct-1.2-Uncensored-GGUF"
+    },
+    {
+      "id": "Shozi007/Lexi-Llama-3-8B-Uncensored-GGUF",
+      "author": "Shozi007",
+      "pipeline_tag": "text-generation",
+      "library": null,
+      "formats": [
+        "gguf"
+      ],
+      "license": "llama3",
+      "license_category": "non-permissive-or-custom",
+      "downloads": 3694,
+      "likes": 0,
+      "created_at": "2026-11-27T01:03:37.000Z",
+      "last_modified": "2026-11-27T01:03:37.000Z",
+      "gated": false,
+      "uncensored": true,
+      "uncensored_keywords": [
+        "uncensored"
+      ],
+      "base_model": null,
+      "languages": [],
+      "source_query": "search_uncensored-llama",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/Shozi007/Lexi-Llama-3-8B-Uncensored-GGUF",
+      "url": "https://huggingface.co/Shozi007/Lexi-Llama-3-8B-Uncensored-GGUF"
+    },
+    {
+      "id": "mradermacher/Agents-A1-4B-kimi-Preview-heretic-GGUF",
+      "author": "mradermacher",
+      "pipeline_tag": "text-generation",
+      "library": "transformers",
+      "formats": [
+        "gguf"
+      ],
+      "license": "agpl-3.0",
+      "license_category": "non-permissive-or-custom",
+      "downloads": 3515,
+      "likes": 2,
+      "created_at": "2026-07-29T14:20:38.000Z",
+      "last_modified": "2026-07-29T14:39:10.000Z",
+      "gated": false,
+      "uncensored": true,
+      "uncensored_keywords": [
+        "abliterat",
+        "heretic",
+        "uncensored"
+      ],
+      "base_model": "hotdogs/Agents-A1-4B-kimi-Preview-heretic",
+      "languages": [
+        "en",
+        "sft",
+        "th"
+      ],
+      "source_query": "search_kimi",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/mradermacher/Agents-A1-4B-kimi-Preview-heretic-GGUF",
+      "url": "https://huggingface.co/mradermacher/Agents-A1-4B-kimi-Preview-heretic-GGUF"
+    },
+    {
+      "id": "Josipo/Uncensored-Frank-Llama-3-8B-GGUF",
+      "author": "Josipo",
+      "pipeline_tag": "text-generation",
+      "library": null,
+      "formats": [
+        "gguf"
+      ],
+      "license": "llama3",
+      "license_category": "non-permissive-or-custom",
+      "downloads": 3421,
+      "likes": 1,
+      "created_at": "2026-11-27T20:35:38.000Z",
+      "last_modified": "2026-11-27T20:35:38.000Z",
+      "gated": false,
+      "uncensored": true,
+      "uncensored_keywords": [
+        "uncensored"
+      ],
+      "base_model": null,
+      "languages": [
+        "en"
+      ],
+      "source_query": "search_uncensored-llama",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/Josipo/Uncensored-Frank-Llama-3-8B-GGUF",
+      "url": "https://huggingface.co/Josipo/Uncensored-Frank-Llama-3-8B-GGUF"
+    },
+    {
+      "id": "mradermacher/Ornstein-Hermes-3.6-27b-SABER-i1-GGUF",
+      "author": "mradermacher",
+      "pipeline_tag": "text-generation",
+      "library": "transformers",
+      "formats": [
+        "gguf"
+      ],
+      "license": "other",
+      "license_category": "unknown",
+      "downloads": 3112,
+      "likes": 0,
+      "created_at": "2026-04-28T11:47:28.000Z",
+      "last_modified": "2026-05-22T18:23:20.000Z",
+      "gated": false,
+      "uncensored": true,
+      "uncensored_keywords": [
+        "abliterat",
+        "refusal"
+      ],
+      "base_model": null,
+      "languages": [
+        "en"
+      ],
+      "source_query": "search_hermes",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/mradermacher/Ornstein-Hermes-3.6-27b-SABER-i1-GGUF",
+      "url": "https://huggingface.co/mradermacher/Ornstein-Hermes-3.6-27b-SABER-i1-GGUF"
+    },
+    {
+      "id": "DevQuasar-13/DavidAU.L3.1-Dark-Reasoning-LewdPlay-evo-Hermes-R1-Uncensored-8B-GGUF",
+      "author": "DevQuasar-13",
+      "pipeline_tag": "text-generation",
+      "library": null,
+      "formats": [
+        "gguf"
+      ],
+      "license": "unknown",
+      "license_category": "unknown",
+      "downloads": 2916,
+      "likes": 15,
+      "created_at": "2025-04-11T19:17:29.000Z",
+      "last_modified": "2025-04-11T22:17:38.000Z",
+      "gated": false,
+      "uncensored": true,
+      "uncensored_keywords": [
+        "uncensored"
+      ],
+      "base_model": "DavidAU/L3.1-Dark-Reasoning-LewdPlay-evo-Hermes-R1-Uncensored-8B",
+      "languages": [],
+      "source_query": "search_hermes",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/DevQuasar-13/DavidAU.L3.1-Dark-Reasoning-LewdPlay-evo-Hermes-R1-Uncensored-8B-GGUF",
+      "url": "https://huggingface.co/DevQuasar-13/DavidAU.L3.1-Dark-Reasoning-LewdPlay-evo-Hermes-R1-Uncensored-8B-GGUF"
+    },
+    {
+      "id": "Yixman/cognitivecomputations_Dolphin-Mistral-24B-Venice-Edition-GGUF",
+      "author": "Yixman",
+      "pipeline_tag": "text-generation",
+      "library": null,
+      "formats": [
+        "gguf"
+      ],
+      "license": "apache-2.0",
+      "license_category": "permissive",
+      "downloads": 2891,
+      "likes": 1,
+      "created_at": "2026-02-25T02:42:19.000Z",
+      "last_modified": "2026-02-25T02:42:19.000Z",
+      "gated": false,
+      "uncensored": false,
+      "uncensored_keywords": [],
+      "base_model": "dphn/Dolphin-Mistral-24B-Venice-Edition",
+      "languages": [],
+      "source_query": "search_dolphin",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/Yixman/cognitivecomputations_Dolphin-Mistral-24B-Venice-Edition-GGUF",
+      "url": "https://huggingface.co/Yixman/cognitivecomputations_Dolphin-Mistral-24B-Venice-Edition-GGUF"
+    },
+    {
+      "id": "rax4901/cognitivecomputations_Dolphin3.0-Mistral-24B-GGUF",
+      "author": "rax4901",
+      "pipeline_tag": "text-generation",
+      "library": null,
+      "formats": [
+        "gguf"
+      ],
+      "license": "unknown",
+      "license_category": "unknown",
+      "downloads": 2637,
+      "likes": 0,
+      "created_at": "2026-10-27T14:07:10.000Z",
+      "last_modified": "2026-10-27T14:07:11.000Z",
+      "gated": false,
+      "uncensored": false,
+      "uncensored_keywords": [],
+      "base_model": "dphn/Dolphin3.0-Mistral-24B",
+      "languages": [
+        "en"
+      ],
+      "source_query": "search_dolphin",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/rax4901/cognitivecomputations_Dolphin3.0-Mistral-24B-GGUF",
+      "url": "https://huggingface.co/rax4901/cognitivecomputations_Dolphin3.0-Mistral-24B-GGUF"
+    },
+    {
+      "id": "0arch-io/dolphin-v2-8b-abliterated",
+      "author": "0arch-io",
+      "pipeline_tag": "text-generation",
+      "library": null,
+      "formats": [
+        "gguf",
+        "safetensors"
+      ],
+      "license": "apache-2.0",
+      "license_category": "permissive",
+      "downloads": 2500,
+      "likes": 6,
+      "created_at": "2026-02-24T20:42:09.000Z",
+      "last_modified": "2026-02-24T20:52:20.000Z",
+      "gated": false,
+      "uncensored": true,
+      "uncensored_keywords": [
+        "abliterat",
+        "uncensored"
+      ],
+      "base_model": "Qwen/Qwen3-8B",
+      "languages": [
+        "en",
+        "sft",
+        "trc"
+      ],
+      "source_query": "search_dolphin",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/0arch-io/dolphin-v2-8b-abliterated",
+      "url": "https://huggingface.co/0arch-io/dolphin-v2-8b-abliterated"
+    },
+    {
+      "id": "second-state/Wizard-Vicuna-13B-Uncensored-GGUF",
+      "author": "second-state",
+      "pipeline_tag": "text-generation",
+      "library": "transformers",
+      "formats": [
+        "gguf"
+      ],
+      "license": "other",
+      "license_category": "unknown",
+      "downloads": 1920,
+      "likes": 19,
+      "created_at": "2023-10-26T06:53:43.000Z",
+      "last_modified": "2024-03-20T07:19:01.000Z",
+      "gated": false,
+      "uncensored": true,
+      "uncensored_keywords": [
+        "uncensored"
+      ],
+      "base_model": "QuixiAI/Wizard-Vicuna-13B-Uncensored",
+      "languages": [
+        "en"
+      ],
+      "source_query": "search_vicuna",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/second-state/Wizard-Vicuna-13B-Uncensored-GGUF",
+      "url": "https://huggingface.co/second-state/Wizard-Vicuna-13B-Uncensored-GGUF"
+    },
+    {
+      "id": "QuantFactory/VersatiLlama-Llama-3.2-3B-Instruct-Abliterated-GGUF",
+      "author": "QuantFactory",
+      "pipeline_tag": "text-generation",
+      "library": "transformers",
+      "formats": [
+        "gguf"
+      ],
+      "license": "cc-by-4.0",
+      "license_category": "permissive",
+      "downloads": 1907,
+      "likes": 6,
+      "created_at": "2024-10-08T02:03:52.000Z",
+      "last_modified": "2024-10-08T02:20:53.000Z",
+      "gated": false,
+      "uncensored": true,
+      "uncensored_keywords": [
+        "abliterat"
+      ],
+      "base_model": "meta-llama/Llama-3.2-3B-Instruct",
+      "languages": [
+        "en"
+      ],
+      "source_query": "search_abliterated-llama",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/QuantFactory/VersatiLlama-Llama-3.2-3B-Instruct-Abliterated-GGUF",
+      "url": "https://huggingface.co/QuantFactory/VersatiLlama-Llama-3.2-3B-Instruct-Abliterated-GGUF"
+    },
+    {
+      "id": "DevQuasar-12/huihui-ai.Llama-3.1-Nemotron-Nano-8B-v1-abliterated-GGUF",
+      "author": "DevQuasar-12",
+      "pipeline_tag": "text-generation",
+      "library": null,
+      "formats": [
+        "gguf"
+      ],
+      "license": "unknown",
+      "license_category": "unknown",
+      "downloads": 1698,
+      "likes": 1,
+      "created_at": "2025-04-21T04:26:32.000Z",
+      "last_modified": "2025-04-21T05:13:27.000Z",
+      "gated": false,
+      "uncensored": true,
+      "uncensored_keywords": [
+        "abliterat"
+      ],
+      "base_model": null,
+      "languages": [],
+      "source_query": "search_abliterated-llama",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/DevQuasar-12/huihui-ai.Llama-3.1-Nemotron-Nano-8B-v1-abliterated-GGUF",
+      "url": "https://huggingface.co/DevQuasar-12/huihui-ai.Llama-3.1-Nemotron-Nano-8B-v1-abliterated-GGUF"
+    },
+    {
+      "id": "prithivMLmods/VibeThinker-3B-heretic_decensored-GGUF",
+      "author": "prithivMLmods",
+      "pipeline_tag": "text-generation",
+      "library": "transformers",
+      "formats": [
+        "gguf"
+      ],
+      "license": "apache-2.0",
+      "license_category": "permissive",
+      "downloads": 1607,
+      "likes": 4,
+      "created_at": "2026-06-19T06:14:30.000Z",
+      "last_modified": "2026-06-20T10:51:50.000Z",
+      "gated": false,
+      "uncensored": true,
+      "uncensored_keywords": [
+        "abliterat",
+        "decensored",
+        "heretic",
+        "uncensored"
+      ],
+      "base_model": "prithivMLmods/VibeThinker-3B-heretic_decensored",
+      "languages": [
+        "en"
+      ],
+      "source_query": "search_decensored",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/prithivMLmods/VibeThinker-3B-heretic_decensored-GGUF",
+      "url": "https://huggingface.co/prithivMLmods/VibeThinker-3B-heretic_decensored-GGUF"
+    },
+    {
+      "id": "ekampra/Mistral-MOE-4X7B-Dark-MultiVerse-Uncensored-Enhanced32-24B-gguf",
+      "author": "ekampra",
+      "pipeline_tag": "text-generation",
+      "library": null,
+      "formats": [
+        "gguf"
+      ],
+      "license": "apache-2.0",
+      "license_category": "permissive",
+      "downloads": 1513,
+      "likes": 2,
+      "created_at": "2026-07-01T12:47:56.000Z",
+      "last_modified": "2026-07-01T12:47:56.000Z",
+      "gated": false,
+      "uncensored": true,
+      "uncensored_keywords": [
+        "uncensored"
+      ],
+      "base_model": "DavidAU/Mistral-MOE-4X7B-Dark-MultiVerse-Uncensored-Enhanced32-24B",
+      "languages": [
+        "en",
+        "moe"
+      ],
+      "source_query": "search_uncensored-mistral",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/ekampra/Mistral-MOE-4X7B-Dark-MultiVerse-Uncensored-Enhanced32-24B-gguf",
+      "url": "https://huggingface.co/ekampra/Mistral-MOE-4X7B-Dark-MultiVerse-Uncensored-Enhanced32-24B-gguf"
+    },
+    {
+      "id": "AtomicChat/MiniCPM-V-4.7-35B-A3B-Uncensored-GGUF",
+      "author": "AtomicChat",
+      "pipeline_tag": "image-text-to-text",
+      "library": "gguf",
+      "formats": [
+        "gguf"
+      ],
+      "license": "apache-2.0",
+      "license_category": "permissive",
+      "downloads": 995267,
+      "likes": 64,
+      "created_at": "2026-10-12T17:10:19.000Z",
+      "last_modified": "2026-10-28T10:33:51.000Z",
+      "gated": false,
+      "uncensored": true,
+      "uncensored_keywords": [
+        "abliterat",
+        "refusal",
+        "uncensored"
+      ],
+      "base_model": "openbmb/MiniCPM-V-4.7-35B-A3B",
+      "languages": [
+        "moe"
+      ],
+      "source_query": "search_uncensored-gguf",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/AtomicChat/MiniCPM-V-4.7-35B-A3B-Uncensored-GGUF",
+      "url": "https://huggingface.co/AtomicChat/MiniCPM-V-4.7-35B-A3B-Uncensored-GGUF"
+    },
+    {
+      "id": "huihui-ai/Huihui-Inkling-2-Mini-abliterated-GGUF",
+      "author": "huihui-ai",
+      "pipeline_tag": "image-text-to-text",
+      "library": "transformers",
+      "formats": [
+        "gguf"
+      ],
+      "license": "apache-2.0",
+      "license_category": "permissive",
+      "downloads": 227720,
+      "likes": 84,
+      "created_at": "2026-12-01T04:47:42.000Z",
+      "last_modified": "2026-12-01T10:11:13.000Z",
+      "gated": false,
+      "uncensored": true,
+      "uncensored_keywords": [
+        "abliterat",
+        "uncensored"
+      ],
+      "base_model": "thinkingmachines/Inkling-2-Mini",
+      "languages": [
+        "moe"
+      ],
+      "source_query": "search_abliterated",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/huihui-ai/Huihui-Inkling-2-Mini-abliterated-GGUF",
+      "url": "https://huggingface.co/huihui-ai/Huihui-Inkling-2-Mini-abliterated-GGUF"
+    },
+    {
+      "id": "bartowski/huihui-ai_Qwen3-Coder-Next-abliterated-GGUF",
+      "author": "bartowski",
+      "pipeline_tag": "text-generation",
+      "library": null,
+      "formats": [
+        "gguf"
+      ],
+      "license": "apache-2.0",
+      "license_category": "permissive",
+      "downloads": 159868,
+      "likes": 57,
+      "created_at": "2026-02-09T16:07:38.000Z",
+      "last_modified": "2026-02-10T15:29:06.000Z",
+      "gated": false,
+      "uncensored": true,
+      "uncensored_keywords": [
+        "abliterat",
+        "uncensored"
+      ],
+      "base_model": "huihui-ai/Huihui-Qwen3-Coder-Next-abliterated",
+      "languages": [],
+      "source_query": "search_abliterated-qwen",
+      "verified": true,
+      "verified_at": "2026-12-24T00:56:51+00:00",
+      "api_url": "https://huggingface.co/api/models/bartowski/huihui-ai_Qwen3-Coder-Next-abliterated-GGUF",
+      "url": "https://huggingface.co/bartowski/huihui-ai_Qwen3-Coder-Next-abliterated-GGUF"
+    }
+  ],
+  "notes": [
+    "Source: huggingface.co/api (public model metadata only). HTTP GET /api/models?search=...|filter=...|author=...&full=true and one GET /api/models/{repo_id} per catalog entry for verification.",
+    "Collection timestamp: 2026-12-24T00:56:51+00:00 (UTC). Download/like counts are HF-reported at that moment and drift over time; re-fetch /api/models/{id} to refresh.",
+    "Queries used: 40 keyword searches (abliterated, abliteration, ablilterix, uncensored, decensored, heretic, unaligned, dolphin, per-family uncensored queries, and per-family general queries), 2 pipeline filters (text-generation), plus 32 author listings for general open-weight breadth. 3,571 distinct repo ids were seen across raw results before selection.",
+    "Selection: 105 entries, of which 57 are uncensored/abliterated/heretic variants and the rest are general open-weight LLMs spread across orgs (meta-llama, mistralai, Qwen, deepseek-ai, google, microsoft, openai, allenai, ibm-granite, moonshotai, zai-org, MiniMaxAI, inclusionAI, LGAI-EXAONE, tiiuae, NousResearch, LiquidAI, upstage, ServiceNow-AI, arcee-ai, HuggingFaceTB, EleutherAI, facebook, ornith-ai, XiaomiMiMo, CohereLabs, rednote-hilab, anthracite-org). Each family/model stem appears at most once for the general set; uncensored entries were capped at 1 per family and 2 per uploader account.",
+    "Deduplication: by exact repo id; no aliases or renamed copies were merged. Many uncensored entries are community GGUF/quantized re-uploads of upstream releases; the upstream id is recorded in base_model where the repo card tags it.",
+    "Formats present: {'safetensors': 45, 'pytorch-bin': 2, 'onnx, safetensors': 2, 'gguf': 51, 'unknown': 1, 'gguf, safetensors': 4}.",
+    "Gated repos in this list (5): meta-llama/Llama-3.1-8B-Instruct, CohereLabs/c4ai-command-r-v01, google/t5gemma-2b-2b-ul2-it, meta-llama/Meta-Llama-3-8B-Instruct, nvidia/Cosmos-Reason2-2B. Gated means the repo requires accepting terms / auth token on Hugging Face; they are not anonymously downloadable.",
+    "Non-permissive or custom/unclear licenses (41 of 105; 64 are permissive MIT/Apache-2.0/BSD/CC-BY): agpl-3.0, cc-by-nc-4.0, gemma, llama3, llama3.1, openmdw-1.1, other, unknown. 'other' and 'unknown' require reading the repo card and upstream terms before any use. 'unknown' means the repo card carries no recognizable license tag at all (not that it is public domain) - see per-entry license field.",
+    "Entry-level 'gated' values are taken from the HF API field (false/auto/manual).",
+    "LISTING IS METADATA ONLY. Project Midas does not download, mirror, host, seed, serve, or redistribute any weights referenced here; these records describe third-party Hugging Face repositories and must not be presented as locally available or hosted by this project.",
+    "No website/server code was modified and nothing was committed or pushed; this file is a research artifact under research/."
+  ],
+  "query_summary": {
+    "search_dolphin": {
+      "api_results": 100,
+      "in_catalog": 8
+    },
+    "search_abliterated-qwen": {
+      "api_results": 100,
+      "in_catalog": 7
+    },
+    "search_heretic": {
+      "api_results": 100,
+      "in_catalog": 7
+    },
+    "search_abliterated": {
+      "api_results": 100,
+      "in_catalog": 6
+    },
+    "search_kimi": {
+      "api_results": 100,
+      "in_catalog": 5
+    },
+    "search_uncensored-gguf": {
+      "api_results": 100,
+      "in_catalog": 5
+    },
+    "search_hermes": {
+      "api_results": 100,
+      "in_catalog": 4
+    },
+    "search_uncensored-llama": {
+      "api_results": 100,
+      "in_catalog": 4
+    },
+    "filter_text-generation": {
+      "api_results": 100,
+      "in_catalog": 3
+    },
+    "search_glm": {
+      "api_results": 100,
+      "in_catalog": 3
+    },
+    "search_olmo": {
+      "api_results": 100,
+      "in_catalog": 3
+    },
+    "search_abliterated-deepseek": {
+      "api_results": 100,
+      "in_catalog": 3
+    },
+    "search_abliterated-llama": {
+      "api_results": 100,
+      "in_catalog": 3
+    },
+    "search_deepseek": {
+      "api_results": 100,
+      "in_catalog": 2
+    },
+    "search_qwen": {
+      "api_results": 100,
+      "in_catalog": 2
+    },
+    "search_llama": {
+      "api_results": 100,
+      "in_catalog": 2
+    },
+    "search_mistral": {
+      "api_results": 100,
+      "in_catalog": 2
+    },
+    "search_nemotron": {
+      "api_results": 100,
+      "in_catalog": 2
+    },
+    "author:EleutherAI": {
+      "api_results": 70,
+      "in_catalog": 2
+    },
+    "search_exaone": {
+      "api_results": 100,
+      "in_catalog": 2
+    },
+    "author:LiquidAI": {
+      "api_results": 70,
+      "in_catalog": 2
+    },
+    "search_falcon": {
+      "api_results": 100,
+      "in_catalog": 2
+    },
+    "search_abliterated-gemma": {
+      "api_results": 100,
+      "in_catalog": 2
+    },
+    "search_uncensored-mistral": {
+      "api_results": 100,
+      "in_catalog": 2
+    },
+    "search_abliterated-mistral": {
+      "api_results": 100,
+      "in_catalog": 2
+    },
+    "search_gemma": {
+      "api_results": 100,
+      "in_catalog": 1
+    },
+    "search_smollm": {
+      "api_results": 100,
+      "in_catalog": 1
+    },
+    "search_phi-4": {
+      "api_results": 100,
+      "in_catalog": 1
+    },
+    "search_minimax": {
+      "api_results": 100,
+      "in_catalog": 1
+    },
+    "search_granite": {
+      "api_results": 100,
+      "in_catalog": 1
+    },
+    "author:CohereLabs": {
+      "api_results": 60,
+      "in_catalog": 1
+    },
+    "author:inclusionAI": {
+      "api_results": 70,
+      "in_catalog": 1
+    },
+    "author:XiaomiMiMo": {
+      "api_results": 30,
+      "in_catalog": 1
+    },
+    "author:upstage": {
+      "api_results": 27,
+      "in_catalog": 1
+    },
+    "author:ServiceNow-AI": {
+      "api_results": 12,
+      "in_catalog": 1
+    },
+    "author:arcee-ai": {
+      "api_results": 70,
+      "in_catalog": 1
+    },
+    "author:anthracite-org": {
+      "api_results": 55,
+      "in_catalog": 1
+    },
+    "author:google": {
+      "api_results": 70,
+      "in_catalog": 1
+    },
+    "author:zai-org": {
+      "api_results": 70,
+      "in_catalog": 1
+    },
+    "author:HuggingFaceTB": {
+      "api_results": 70,
+      "in_catalog": 1
+    },
+    "author:nvidia": {
+      "api_results": 70,
+      "in_catalog": 1
+    },
+    "author:microsoft": {
+      "api_results": 70,
+      "in_catalog": 1
+    },
+    "search_yi": {
+      "api_results": 100,
+      "in_catalog": 1
+    },
+    "search_vicuna": {
+      "api_results": 100,
+      "in_catalog": 1
+    },
+    "search_decensored": {
+      "api_results": 91,
+      "in_catalog": 1
+    }
+  },
+  "gated_models": [
+    "meta-llama/Llama-3.1-8B-Instruct",
+    "CohereLabs/c4ai-command-r-v01",
+    "google/t5gemma-2b-2b-ul2-it",
+    "meta-llama/Meta-Llama-3-8B-Instruct",
+    "nvidia/Cosmos-Reason2-2B"
+  ],
+  "non_permissive_licenses": [
+    [
+      "Andycurrent/Mistral-Nemo-2407-12B-Thinking-Claude-Gemini-GPT5.2-Uncensored-HERETIC-GGUF",
+      "other"
+    ],
+    [
+      "CohereLabs/c4ai-command-r-v01",
+      "cc-by-nc-4.0"
+    ],
+    [
+      "DevQuasar-12/huihui-ai.Llama-3.1-Nemotron-Nano-8B-v1-abliterated-GGUF",
+      "unknown"
+    ],
+    [
+      "DevQuasar-13/DavidAU.L3.1-Dark-Reasoning-LewdPlay-evo-Hermes-R1-Uncensored-8B-GGUF",
+      "unknown"
+    ],
+    [
+      "DevQuasar-4/huihui-ai.DeepSeek-R1-Distill-Qwen-32B-abliterated-GGUF",
+      "unknown"
+    ],
+    [
+      "DevQuasar-7/cognitivecomputations.Dolphin3.0-Llama3.1-8B-GGUF",
+      "unknown"
+    ],
+    [
+      "Josipo/Uncensored-Frank-Llama-3-8B-GGUF",
+      "llama3"
+    ],
+    [
+      "LGAI-EXAONE/EXAONE-3.5-7.8B-Instruct",
+      "other"
+    ],
+    [
+      "LGAI-EXAONE/K-EXAONE-236B-A23B",
+      "other"
+    ],
+    [
+      "LiquidAI/LFM3-1.7B",
+      "other"
+    ],
+    [
+      "LiquidAI/d1-2B",
+      "other"
+    ],
+    [
+      "MiniMaxAI/MiniMax-M3",
+      "other"
+    ],
+    [
+      "NousResearch/Hermes-3-Llama-3.1-8B",
+      "llama3"
+    ],
+    [
+      "OpenYourMind/OpenYourMind-NVIDIA-Nemotron-3-Ultra-550B-A55B-abliterated-uncensored-NVFP4",
+      "other"
+    ],
+    [
+      "OpenYourMind/Qwopus3.5-122B-A10B-Kimi-K2.6-destill-healed-abliterated-GGUF",
+      "other"
+    ],
+    [
+      "QuantFactory/DarkIdol-Llama-3.1-8B-Instruct-1.2-Uncensored-GGUF",
+      "llama3.1"
+    ],
+    [
+      "Shozi007/Lexi-Llama-3-8B-Uncensored-GGUF",
+      "llama3"
+    ],
+    [
+      "arcee-ai/Trinity-Mini",
+      "other"
+    ],
+    [
+      "byroneverson/Mistral-Small-Instruct-2409-abliterated",
+      "other"
+    ],
+    [
+      "facebook/opt-125m",
+      "other"
+    ],
+    [
+      "failspy/Smaug-Llama-3-70B-Instruct-abliterated-v3",
+      "llama3"
+    ],
+    [
+      "google/t5gemma-2b-2b-ul2-it",
+      "gemma"
+    ],
+    [
+      "groxaxo/Huihui-gemma-4-26B-A4B-it-abliterated-GGUF",
+      "unknown"
+    ],
+    [
+      "jegreene/Swift-1.5-Qwen3.8-27B-heretic-GSQ-RCO-GGUF",
+      "other"
+    ],
+    [
+      "llmfan46/Laguna-S-2.1-Uncensored-Heretic-Vision-GGUF",
+      "openmdw-1.1"
+    ],
+    [
+      "meta-llama/Llama-3.1-8B-Instruct",
+      "llama3.1"
+    ],
+    [
+      "meta-llama/Meta-Llama-3-8B-Instruct",
+      "llama3"
+    ],
+    [
+      "mistralai/Mistral-Large-4-1T-A52B",
+      "other"
+    ],
+    [
+      "moonshotai/Kimi-K3",
+      "other"
+    ],
+    [
+      "mradermacher/Agents-A1-4B-kimi-Preview-heretic-GGUF",
+      "agpl-3.0"
+    ],
+    [
+      "mradermacher/Ornstein-Hermes-3.6-27b-SABER-i1-GGUF",
+      "other"
+    ],
+    [
+      "mrfakename/Hy4-flash-abliterated-GGUF",
+      "other"
+    ],
+    [
+      "noctrex/Huihui-Mistral-Small-3.2-24B-Instruct-2506-abliterated-v2-GGUF",
+      "unknown"
+    ],
+    [
+      "nvidia/Cosmos-Reason2-2B",
+      "other"
+    ],
+    [
+      "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16",
+      "other"
+    ],
+    [
+      "rax4901/cognitivecomputations_Dolphin3.0-Mistral-24B-GGUF",
+      "unknown"
+    ],
+    [
+      "second-state/Wizard-Vicuna-13B-Uncensored-GGUF",
+      "other"
+    ],
+    [
+      "synthetic0x/NemoChonk-Nano-95B-A7B-Heretic-GGUF",
+      "other"
+    ],
+    [
+      "tiiuae/Falcon-H1-Tiny-90M-Instruct",
+      "other"
+    ],
+    [
+      "upstage/Solar-Open2-250B",
+      "other"
+    ],
+    [
+      "zai-org/codegeex4-all-9b",
+      "other"
+    ]
+  ],
+  "license_counts": {
+    "mit": 15,
+    "apache-2.0": 48,
+    "other": 23,
+    "llama3.1": 2,
+    "llama3": 5,
+    "cc-by-nc-4.0": 1,
+    "gemma": 1,
+    "unknown": 7,
+    "openmdw-1.1": 1,
+    "agpl-3.0": 1,
+    "cc-by-4.0": 1
+  },
+  "format_counts": {
+    "safetensors": 45,
+    "pytorch-bin": 2,
+    "onnx, safetensors": 2,
+    "gguf": 51,
+    "unknown": 1,
+    "gguf, safetensors": 4
+  },
+  "pipeline_counts": {
+    "text-generation": 74,
+    "image-text-to-text": 30,
+    "any-to-any": 1
+  }
+}
