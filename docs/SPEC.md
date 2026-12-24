@@ -1,10 +1,6 @@
 # Project Midas — Functional Specification
 
-**Snapshot:** working tree at 2026-12-24T01:10Z, commit `147416e` plus uncommitted changes made by
-concurrent work on `server.py`, `swarm.py`, `web/` and `tests/smoke_test.py`. The repository was being
-edited while this document was written — the smoke suite grew from 13 to 31 tests during the session.
-Statements below were read from the files at the snapshot and, where noted, exercised against a
-running process. Re-verify before relying on a line that matters.
+**Snapshot:** final working tree at commit `d86889c` (2026-12-24). Verified with `python3 tests/smoke_test.py` (31 tests, OK), `SWARM_PYTHON=<libtorrent python> python3 tests/swarm_e2e.py` (18 checks, PASS), `py_compile`, `node --check`, `javac`, and `cargo build`. Statements below were read from the files and exercised against running processes; re-verify after any change to `server.py`, `swarm.py`, or `web/`.
 
 Companion documents: `docs/AUDIT.md` (defects and verification evidence) and
 `docs/PRIORITY-100.md` (ranked backlog).

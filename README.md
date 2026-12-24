@@ -91,3 +91,25 @@ See `docs/RESEARCH-BRIEF.md` (BEP 3/5/14/29/37/52, libtorrent, WalletConnect, se
 ## Research catalog
 
 `research/hf_models_100.json` holds 105 verified Hugging Face model metadata records (uncensored/abliterated prioritized), served at `/research.html` and copied to `web/data/hf_models.json`. The catalog ingests them as metadata-only entries (`Public upstream · metadata only`); no weights are downloaded, mirrored, hosted, seeded, or redistributed.
+
+
+## Current state (2026-12-24)
+
+- 31/31 smoke tests pass; 18-check swarm e2e passes (seed -> leech, all files match SHA-256).
+- BitTorrent v1, v2 (BEP 52), and hybrid metainfo generation (`MIDAS_TORRENT_MODE=v1|v2|hybrid`, default `v1`).
+- Swarm control on `127.0.0.1:8790` (libtorrent); the web server proxies `/api/swarm`, including stop/delete.
+- 105 Hugging Face research models at `/research.html`; catalog holds 109 entries (3 demo + 105 metadata-only research records).
+- Not built: public hosting, on-chain minting, WalletConnect, file encryption, VPN/anonymity.
+
+## Run
+
+Windows PowerShell: `.\run.ps1` (starts the web console and the libtorrent swarm service).
+Manual:
+
+```
+python3 server.py                                   # web on 127.0.0.1:8787
+& "$env:LOCALAPPDATA\hermes\cache\scratch\bt313\Scripts\python.exe" swarm.py   # swarm on 127.0.0.1:8790
+```
+
+Useful env: `MIDAS_PORT`, `MIDAS_SWARM_URL`, `MIDAS_ADMIN_TOKEN`, `MIDAS_TORRENT_MODE`,
+`MIDAS_MAX_UPLOAD_GB`, `MIDAS_UPLOAD_PER_HOUR`.
