@@ -1,0 +1,75 @@
+{
+  "name": "midas-mesh-desktop",
+  "productName": "Midas Mesh",
+  "version": "1.2.0",
+  "description": "Midas Mesh desktop server and catalog for Windows x64",
+  "author": "Midas Mesh",
+  "private": true,
+  "main": "src/main.cjs",
+  "scripts": {
+    "test": "node --test test/",
+    "start": "electron .",
+    "dist": "node scripts/prepare-runtime.mjs && electron-builder --win --x64"
+  },
+  "devDependencies": {
+    "electron": "^38.8.6",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "win.midasmesh.desktop",
+    "productName": "Midas Mesh",
+    "directories": {
+      "output": "/workspace/midas-mesh-release/desktop/build",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**",
+      "ui/**",
+      "build/icon.png",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "runtime-win",
+        "to": "runtime",
+        "filter": [
+          "**/*",
+          "!ollama/**"
+        ]
+      }
+    ],
+    "asar": true,
+    "compression": "maximum",
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "MidasMesh-Desktop-${version}-${os}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Midas Mesh",
+      "artifactName": "MidasMesh-Desktop-Setup-${version}-x64.${ext}",
+      "deleteAppDataOnUninstall": false
+    },
+    "portable": {
+      "artifactName": "MidasMesh-Desktop-Portable-${version}-x64.${ext}"
+    }
+  }
+}
