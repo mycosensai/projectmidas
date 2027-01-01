@@ -1,10 +1,9 @@
 node_modules/
-.env
-.env.*
-!.env.example
-.DS_Store
+data/
+.wrangler/
+worker/.wrangler/
+worker/node_modules/
+android/build-work/
+artifacts/
 *.log
-# Local catalog data, model files and generated torrents are not source-control content.
-data/midas.json
-data/models/
-data/*.torrent
+.DS_Store
