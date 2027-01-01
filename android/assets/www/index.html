@@ -312,9 +312,9 @@ tbody tr:hover { background: rgba(212,175,55,0.05); }
 <div class="toast" id="toast"></div>
 
 <script>
-const DEFAULT_API = "http://cyberdash.tailc1349b.ts.net:8787";
+const DEFAULT_API = "http://cyberdash.tailc1349b.ts.net:8790";
 let API_BASE = (() => {
-  try { const s = localStorage.getItem("midas_api"); if (s) return s.replace(/\/+$/, ""); } catch {}
+  try { let s = localStorage.getItem("midas_api"); if (s && s.replace(/\/+$/, "") === "http://cyberdash.tailc1349b.ts.net:8787") { s = DEFAULT_API; localStorage.setItem("midas_api", s); } if (s) return s.replace(/\/+$/, ""); } catch {}
   if (location.protocol === "http:" || location.protocol === "https:") return location.origin;
   return DEFAULT_API;
 })();

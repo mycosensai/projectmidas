@@ -13,6 +13,8 @@ const { EventEmitter } = require("node:events");
 const IS_WIN = process.platform === "win32";
 const MODEL_EXTS = new Set([".gguf", ".safetensors", ".onnx", ".bin", ".pt", ".pth", ".ckpt", ".mlmodel", ".tflite", ".h5", ".keras", ".msgpack", ".ot"]);
 const DEFAULT_TAILNET_HOST = "cyberdash.tailc1349b.ts.net";
+const DEFAULT_MIDAS_PORT = 8790; // 8787 belongs to Agorasgard Office on cyberdash
+const RESERVED_PORTS = new Set([6881, 6882, 11434]);
 
 function defaultDataDir() {
   if (process.env.MIDAS_DATA_DIR) return process.env.MIDAS_DATA_DIR;
@@ -135,7 +137,7 @@ class StackManager extends EventEmitter {
   ports() {
     const c = this.config();
     return {
-      port: Number(c.MIDAS_PORT || 8787),
+      port: Number(c.MIDAS_PORT || DEFAULT_MIDAS_PORT),
       bt: Number(c.MIDAS_TORRENT_PORT || 6881),
       webseed: Number(c.MIDAS_WEBSEED_PORT || 6882),
     };
@@ -177,8 +179,47 @@ class StackManager extends EventEmitter {
     return child;
   }
 
+  savePorts(patch) {
+    const c = this.config();
+    Object.assign(c, patch);
+    if (patch.MIDAS_PORT) c.MIDAS_URL = "http://127.0.0.1:" + patch.MIDAS_PORT;
+    writeEnvFile(this.configPath, c);
+  }
+
+  // Picks a port: keep it if free or already served by Midas Mesh, otherwise the next free port. Never stops other programs.
+  async choosePorts() {
+    const c = this.config();
+    let { port, bt, webseed } = this.ports();
+    const patch = {};
+    if (String(c.MIDAS_PORT || "") === "8787" && process.env.MIDAS_PORT !== "8787") {
+      this.log("app", "saved port 8787 is now used by another service; moving Midas Mesh to " + DEFAULT_MIDAS_PORT);
+      port = DEFAULT_MIDAS_PORT;
+    }
+    const free = async p => !(await portOpen(p));
+    let p = port;
+    for (let n = 0; n < 200; n++, p++) {
+      if (RESERVED_PORTS.has(p)) continue;
+      if (await free(p)) break;
+      const h = await fetchJson("http://127.0.0.1:" + p + "/api/health");
+      if (h.ok && h.body && h.body.name === "Midas Mesh") break;
+    }
+    if (p !== port) this.log("app", "port " + port + " is used by another program; using MIDAS_PORT=" + p + " instead (not stopping the other program)");
+    if (String(c.MIDAS_PORT || "") !== String(p)) patch.MIDAS_PORT = String(p);
+    const seederOk = async q => { const h = await fetchJson("http://127.0.0.1:" + q + "/health", 1500); return !!(h.ok && h.body && h.body.published !== undefined); };
+    let w = webseed;
+    for (let n = 0; n < 200; n++, w++) { if (w === p) continue; if ((await free(w)) || (await seederOk(w))) break; }
+    if (w !== webseed) this.log("app", "web seed port " + webseed + " is used by another program; using MIDAS_WEBSEED_PORT=" + w + " instead");
+    if (String(c.MIDAS_WEBSEED_PORT || "") !== String(w) && w !== webseed) patch.MIDAS_WEBSEED_PORT = String(w);
+    let b = bt;
+    for (let n = 0; n < 200; n++, b++) { if (b === p || b === w) continue; if (await free(b)) break; if (b === bt && (await seederOk(w)) && w === webseed) break; }
+    if (b !== bt) { this.log("app", "BitTorrent port " + bt + " is used by another program; using MIDAS_TORRENT_PORT=" + b + " instead"); patch.MIDAS_TORRENT_PORT = String(b); }
+    if (Object.keys(patch).length) this.savePorts(patch);
+    this.log("app", "Midas Mesh port: " + p + " (BitTorrent " + b + ", web seed " + w + ")");
+  }
+
   async startWorker() {
     if (this.procs.worker) return;
+    await this.choosePorts();
     const { port } = this.ports();
     if (await portOpen(port)) {
       const h = await fetchJson("http://127.0.0.1:" + port + "/api/health");
@@ -344,4 +385,4 @@ function findD1(stateDir) {
   return best;
 }
 
-module.exports = { StackManager, LogRing, hashAdminPassword, readEnvFile, writeEnvFile, defaultDataDir, lanAddresses, tailnetAddresses, portOpen, fetchJson, killTree, hex, findD1, MODEL_EXTS, IS_WIN };
+module.exports = { StackManager, LogRing, hashAdminPassword, readEnvFile, writeEnvFile, defaultDataDir, lanAddresses, tailnetAddresses, portOpen, fetchJson, killTree, hex, findD1, MODEL_EXTS, IS_WIN, DEFAULT_MIDAS_PORT };

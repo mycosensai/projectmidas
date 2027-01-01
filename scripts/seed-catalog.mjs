@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Seeds 20 publicly posted AI models into a running Midas Mesh v1.1 instance (authenticates via local account)
-const BASE_URL = (process.env.MIDAS_URL || "http://127.0.0.1:8787").replace(/\/+$/, "");
+const BASE_URL = (process.env.MIDAS_URL || "http://127.0.0.1:8790").replace(/\/+$/, "");
 const SEED_USER = process.env.MIDAS_SEED_USER || "midas_seeder";
 const SEED_EMAIL = process.env.MIDAS_SEED_EMAIL || "seeder@midasmesh.local";
 const SEED_PASS = process.env.MIDAS_SEED_PASS || "MidasSeedPass123!";

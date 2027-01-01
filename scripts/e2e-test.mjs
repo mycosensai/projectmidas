@@ -4,7 +4,7 @@ import crypto from "node:crypto";
 import http from "node:http";
 import net from "node:net";
 
-const BASE_URL = (process.env.MIDAS_URL || "http://127.0.0.1:8787").replace(/\/+$/, "");
+const BASE_URL = (process.env.MIDAS_URL || "http://127.0.0.1:8790").replace(/\/+$/, "");
 
 function assert(cond, msg) {
   if (!cond) throw new Error("ASSERTION FAILED: " + msg);

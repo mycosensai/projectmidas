@@ -6,7 +6,7 @@ import java.io.File;
 
 /** Process-wide engine and settings shared by the activities, service and boot receiver. */
 public final class EngineHolder {
-    public static final String DEFAULT_SERVER = "http://cyberdash.tailc1349b.ts.net:8787";
+    public static final String DEFAULT_SERVER = "http://cyberdash.tailc1349b.ts.net:8790";
     private static MidasTorrentEngine engine;
 
     private EngineHolder() {}
@@ -40,6 +40,11 @@ public final class EngineHolder {
 
     public static String server(Context c) {
         String s = prefs(c).getString("server", DEFAULT_SERVER);
+        if (s != null && s.trim().replaceAll("/+$", "").equals("http://cyberdash.tailc1349b.ts.net:8787")) {
+            // Old default; 8787 on cyberdash is now Agorasgard Office. Other saved URLs are kept.
+            s = DEFAULT_SERVER;
+            prefs(c).edit().putString("server", DEFAULT_SERVER).apply();
+        }
         return s == null || s.trim().isEmpty() ? DEFAULT_SERVER : s.trim().replaceAll("/+$", "");
     }
 }

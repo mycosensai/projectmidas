@@ -18,5 +18,5 @@ CF/Workers WebCrypto can reject PBKDF2 iterations above 100,000. The Worker fall
 
 - node scripts/admin-secret.mjs local writes only the hash to worker/.dev.vars, which is gitignored.
 - Start wrangler dev --local in worker/.
-- MIDAS_URL=http://127.0.0.1:8787 node scripts/admin-test.mjs
+- MIDAS_URL=http://127.0.0.1:8790 node scripts/admin-test.mjs
 - The final lockout test locks admin login for 15 minutes.

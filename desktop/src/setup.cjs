@@ -39,7 +39,9 @@ function ensureConfig(dataDir, repo) {
   if (!cfg.SESSION_SECRET) cfg.SESSION_SECRET = hex(32);
   cfg.MIDAS_REPO_DIR = repo;
   cfg.MIDAS_DATA_DIR = dataDir;
-  cfg.MIDAS_PORT = process.env.MIDAS_PORT || cfg.MIDAS_PORT || "8787";
+  let savedPort = process.env.MIDAS_PORT || cfg.MIDAS_PORT || "8790";
+  if (savedPort === "8787" && process.env.MIDAS_PORT !== "8787") savedPort = "8790"; // old default; 8787 is Agorasgard Office on cyberdash
+  cfg.MIDAS_PORT = savedPort;
   cfg.MIDAS_TORRENT_PORT = cfg.MIDAS_TORRENT_PORT || "6881";
   cfg.MIDAS_WEBSEED_PORT = cfg.MIDAS_WEBSEED_PORT || "6882";
   cfg.MIDAS_MODELS_DIR = cfg.MIDAS_MODELS_DIR || path.join(dataDir, "models");
@@ -101,7 +103,7 @@ async function seedCatalog({ node, repo, dataDir }, log = () => {}) {
   if (!fs.existsSync(script)) { log("seed-catalog.mjs not found; skipping"); return false; }
   const r = await runNode(node, [script], {
     cwd: repo,
-    env: { ...process.env, MIDAS_URL: "http://127.0.0.1:" + (cfg.MIDAS_PORT || "8787"), MIDAS_SEED_USER: cfg.MIDAS_SEED_USER || "cyberdash_seeder", MIDAS_SEED_PASS: cfg.MIDAS_SEED_PASS || "" },
+    env: { ...process.env, MIDAS_URL: "http://127.0.0.1:" + (cfg.MIDAS_PORT || "8790"), MIDAS_SEED_USER: cfg.MIDAS_SEED_USER || "cyberdash_seeder", MIDAS_SEED_PASS: cfg.MIDAS_SEED_PASS || "" },
   }, log);
   if (r.code !== 0) { log("Catalog seed did not finish (offline?). You can rerun it from Settings."); return false; }
   return true;

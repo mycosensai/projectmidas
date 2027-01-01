@@ -8,7 +8,7 @@
 #   --skip-ollama        do not install/configure Ollama
 #   --skip-seed          do not seed the starter catalog
 #   --no-services        do not install/start systemd services (start manually)
-#   --tailscale-serve    also enable tailscale serve (HTTPS on the tailnet) for port 8787
+#   --tailscale-serve    also enable tailscale serve (HTTPS on the tailnet) for the MIDAS_PORT port
 #   --reset-admin        prompt for a new admin password even if one is configured
 #   --admin-password-file PATH   read the admin password from a file (non-interactive)
 #   --repo-dir PATH      use an existing checkout instead of cloning
@@ -40,7 +40,7 @@ REPO_URL="${MIDAS_REPO_URL:-https://github.com/mycosensai/projectmidas.git}"
 BRANCH="${MIDAS_BRANCH:-feat/midas-mesh-v1}"
 INSTALL_DIR="${MIDAS_INSTALL_DIR:-/opt/midas-mesh}"
 DATA_DIR="${MIDAS_DATA_DIR:-/var/lib/midas-mesh}"
-PORT="${MIDAS_PORT:-8787}"
+PORT="${MIDAS_PORT:-}"   # empty: saved config, else default 8790
 BT_PORT="${MIDAS_TORRENT_PORT:-6881}"
 WEBSEED_PORT="${MIDAS_WEBSEED_PORT:-6882}"
 OLLAMA_MODELS="${MIDAS_OLLAMA_MODELS:-}"
@@ -53,6 +53,37 @@ ask_yes() { # ask_yes "question" default(y/n)
   if [ ! -t 0 ]; then [ "$d" = y ]; return; fi
   read -r -p "$q [$( [ "$d" = y ] && echo Y/n || echo y/N )] " a || true
   a="${a:-$d}"; [[ "$a" =~ ^[Yy] ]]
+}
+
+
+# ---------- port selection (never kills other programs) ----------
+DEFAULT_MIDAS_PORT=8790
+port_busy() { # true if something listens on TCP port $1
+  if command -v ss >/dev/null 2>&1; then ss -ltnH 2>/dev/null | awk '{print $4}' | grep -Eq "[:.]$1\$"; return; fi
+  (exec 3<>/dev/tcp/127.0.0.1/$1) 2>/dev/null
+}
+is_midas_worker() { curl -fsS -m 3 "http://127.0.0.1:$1/api/health" 2>/dev/null | grep -q '"name":"Midas Mesh"'; }
+is_midas_seeder() {
+  curl -fsS -m 3 "http://127.0.0.1:$1/health" 2>/dev/null | grep -q '"published"' && return 0
+  # BitTorrent port has no HTTP: ours if the listener's command line is our seeder.mjs
+  local pid
+  for pid in $(ss -ltnpH 2>/dev/null | awk -v p="$1" '$4 ~ "[:.]"p"$"' | grep -o 'pid=[0-9]*' | cut -d= -f2 | sort -u); do
+    tr '\0' ' ' < "/proc/$pid/cmdline" 2>/dev/null | grep -q 'seeder\.mjs' && return 0
+  done
+  return 1
+}
+# pick_port START KIND(worker|seeder) -> prints a port that is free or already served by Midas Mesh
+pick_port() {
+  local p="$1" kind="$2" n=0
+  while [ $n -lt 200 ]; do
+    case "$p" in 6881|6882|11434) if [ "$kind" = worker ]; then p=$((p+1)); continue; fi ;; esac
+    if [ "$kind" = seeder ] && [ "$p" = "$PORT" ]; then p=$((p+1)); continue; fi
+    if ! port_busy "$p"; then echo "$p"; return; fi
+    if [ "$kind" = worker ] && is_midas_worker "$p"; then echo "$p"; return; fi
+    if [ "$kind" = seeder ] && is_midas_seeder "$p"; then echo "$p"; return; fi
+    p=$((p+1)); n=$((n+1))
+  done
+  echo "No free port found near $1" >&2; exit 1
 }
 
 say "Midas Mesh self-host setup (Linux)"
@@ -124,6 +155,22 @@ cfg_set() { # key value
 }
 [ -n "$(cfg_get MIDAS_SEED_PASS)" ] || cfg_set MIDAS_SEED_PASS "$(openssl rand -hex 24)"
 [ -n "$(cfg_get SESSION_SECRET)" ] || cfg_set SESSION_SECRET "$(openssl rand -hex 32)"
+# Port: MIDAS_PORT env > saved config (old default 8787 moves to 8790) > 8790. Busy non-Midas port -> next free.
+if [ -z "$PORT" ]; then
+  PORT="$(cfg_get MIDAS_PORT)"
+  if [ "$PORT" = "8787" ]; then echo "Saved MIDAS_PORT 8787 is now used by another service; moving Midas Mesh to $DEFAULT_MIDAS_PORT."; PORT="$DEFAULT_MIDAS_PORT"; fi
+  [ -n "$PORT" ] || PORT="$DEFAULT_MIDAS_PORT"
+fi
+[ -n "${MIDAS_TORRENT_PORT:-}" ] || BT_PORT="$(cfg_get MIDAS_TORRENT_PORT)"; BT_PORT="${BT_PORT:-6881}"
+[ -n "${MIDAS_WEBSEED_PORT:-}" ] || WEBSEED_PORT="$(cfg_get MIDAS_WEBSEED_PORT)"; WEBSEED_PORT="${WEBSEED_PORT:-6882}"
+WANT_PORT="$PORT"
+PORT="$(pick_port "$PORT" worker)"
+[ "$PORT" = "$WANT_PORT" ] || echo "Port $WANT_PORT is used by another program; using MIDAS_PORT=$PORT instead (not stopping the other program)."
+WANT_BT="$BT_PORT"; BT_PORT="$(pick_port "$BT_PORT" seeder)"
+[ "$BT_PORT" = "$WANT_BT" ] || echo "BitTorrent port $WANT_BT is used by another program; using MIDAS_TORRENT_PORT=$BT_PORT instead."
+WANT_WS="$WEBSEED_PORT"; WEBSEED_PORT="$(pick_port "$WEBSEED_PORT" seeder)"
+[ "$WEBSEED_PORT" = "$WANT_WS" ] || echo "Web seed port $WANT_WS is used by another program; using MIDAS_WEBSEED_PORT=$WEBSEED_PORT instead."
+echo "Midas Mesh port: $PORT (BitTorrent $BT_PORT, web seed $WEBSEED_PORT)"
 cfg_set MIDAS_REPO_DIR "$REPO_DIR"
 cfg_set MIDAS_DATA_DIR "$DATA_DIR"
 cfg_set MIDAS_PORT "$PORT"
@@ -257,7 +304,7 @@ if [ "$SKIP_OLLAMA" -eq 0 ]; then
     printf '[Service]\nEnvironment="OLLAMA_HOST=0.0.0.0:11434"\n' > /etc/systemd/system/ollama.service.d/midas-mesh.conf
     systemctl daemon-reload
     systemctl enable ollama >/dev/null 2>&1 || true
-    systemctl restart ollama || true
+    if curl -fsS -m 3 http://127.0.0.1:11434/api/tags >/dev/null 2>&1; then echo "Ollama already running; reusing it."; else systemctl start ollama || true; fi
   else
     pgrep -x ollama >/dev/null 2>&1 || (OLLAMA_HOST=0.0.0.0:11434 setsid nohup ollama serve > "$DATA_DIR/logs/ollama.log" 2>&1 &)
   fi

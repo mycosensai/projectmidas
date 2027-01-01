@@ -9,7 +9,7 @@
 .PARAMETER SkipOllama      Do not install/configure Ollama.
 .PARAMETER SkipSeed        Do not seed the starter catalog.
 .PARAMETER NoServices      Do not register auto-start scheduled tasks.
-.PARAMETER TailscaleServe  Also enable tailscale serve (HTTPS on the tailnet) for port 8787.
+.PARAMETER TailscaleServe  Also enable tailscale serve (HTTPS on the tailnet) for the MIDAS_PORT port.
 .PARAMETER ResetAdmin      Prompt for a new admin password even if one is configured.
 .PARAMETER AdminPasswordFile  Read the admin password from a file (non-interactive).
 .PARAMETER RepoDir         Use an existing checkout instead of cloning.
@@ -32,10 +32,40 @@ param(
 )
 $ErrorActionPreference = "Stop"
 
+# Port helpers. Never stop a process that is not verifiably Midas Mesh.
+function Test-PortBusy([int]$p) {
+  return [bool](Get-NetTCPConnection -LocalPort $p -State Listen -ErrorAction SilentlyContinue)
+}
+function Test-MidasWorker([int]$p) {
+  try { $h = Invoke-RestMethod "http://127.0.0.1:$p/api/health" -TimeoutSec 3; return ($h.name -eq "Midas Mesh") } catch { return $false }
+}
+function Test-MidasSeeder([int]$p) {
+  try { $h = Invoke-RestMethod "http://127.0.0.1:$p/health" -TimeoutSec 3; if ($null -ne $h.published) { return $true } } catch {}
+  foreach ($c in (Get-NetTCPConnection -LocalPort $p -State Listen -ErrorAction SilentlyContinue)) {
+    $proc = Get-CimInstance Win32_Process -Filter "ProcessId = $($c.OwningProcess)" -ErrorAction SilentlyContinue
+    if ($proc -and $proc.CommandLine -and $proc.CommandLine -like "*seeder.mjs*") { return $true }
+  }
+  return $false
+}
+function Select-FreePort([int]$start, [string]$kind) {
+  $p = $start
+  for ($n = 0; $n -lt 200; $n++) {
+    if ($kind -eq "worker" -and ($p -eq 6881 -or $p -eq 6882 -or $p -eq 11434)) { $p++; continue }
+    if ($kind -eq "seeder" -and $p -eq $Port) { $p++; continue }
+    if (-not (Test-PortBusy $p)) { return $p }
+    if ($kind -eq "worker" -and (Test-MidasWorker $p)) { return $p }
+    if ($kind -eq "seeder" -and (Test-MidasSeeder $p)) { return $p }
+    $p++
+  }
+  throw "No free port found near $start"
+}
+
+
 $RepoUrl = if ($env:MIDAS_REPO_URL) { $env:MIDAS_REPO_URL } else { "https://github.com/mycosensai/projectmidas.git" }
 $Branch = if ($env:MIDAS_BRANCH) { $env:MIDAS_BRANCH } else { "feat/midas-mesh-v1" }
 $DataDir = if ($env:MIDAS_DATA_DIR) { $env:MIDAS_DATA_DIR } else { Join-Path $env:ProgramData "MidasMesh" }
-$Port = if ($env:MIDAS_PORT) { [int]$env:MIDAS_PORT } else { 8787 }
+$DefaultPort = 8790
+$Port = if ($env:MIDAS_PORT) { [int]$env:MIDAS_PORT } else { 0 }   # 0: saved config, else 8790
 $BtPort = if ($env:MIDAS_TORRENT_PORT) { [int]$env:MIDAS_TORRENT_PORT } else { 6881 }
 $WebseedPort = if ($env:MIDAS_WEBSEED_PORT) { [int]$env:MIDAS_WEBSEED_PORT } else { 6882 }
 $Config = Join-Path $DataDir "config.env"
@@ -176,6 +206,14 @@ function New-Hex([int]$bytes) {
 }
 if (-not $cfg["MIDAS_SEED_PASS"]) { $cfg["MIDAS_SEED_PASS"] = New-Hex 24 }
 if (-not $cfg["SESSION_SECRET"]) { $cfg["SESSION_SECRET"] = New-Hex 32 }
+# Port: MIDAS_PORT env > saved config (old default 8787 moves to 8790) > 8790. Busy non-Midas port -> next free.
+if ($Port -eq 0) {
+  if ($cfg["MIDAS_PORT"]) { $Port = [int]$cfg["MIDAS_PORT"] }
+  if ($Port -eq 8787) { Write-Host "Saved MIDAS_PORT 8787 is now used by another service; moving Midas Mesh to $DefaultPort."; $Port = $DefaultPort }
+  if ($Port -eq 0) { $Port = $DefaultPort }
+}
+if (-not $env:MIDAS_TORRENT_PORT -and $cfg["MIDAS_TORRENT_PORT"]) { $BtPort = [int]$cfg["MIDAS_TORRENT_PORT"] }
+if (-not $env:MIDAS_WEBSEED_PORT -and $cfg["MIDAS_WEBSEED_PORT"]) { $WebseedPort = [int]$cfg["MIDAS_WEBSEED_PORT"] }
 $cfg["MIDAS_REPO_DIR"] = $Repo
 $cfg["MIDAS_DATA_DIR"] = $DataDir
 $cfg["MIDAS_PORT"] = "$Port"
@@ -245,6 +283,19 @@ try {
   if ($LASTEXITCODE -ne 0) { throw "Local migrations failed." }
 } finally { Pop-Location }
 
+# Stop only our own scheduled tasks, then pick ports. Never kill whatever owns a port.
+foreach ($t in @("MidasMesh Worker", "MidasMesh Seeder")) { Stop-ScheduledTask -TaskName $t -ErrorAction SilentlyContinue }
+Start-Sleep 1
+$want = $Port; $Port = Select-FreePort $Port "worker"
+if ($Port -ne $want) { Write-Host "Port $want is used by another program; using MIDAS_PORT=$Port instead (not stopping the other program)." }
+$want = $BtPort; $BtPort = Select-FreePort $BtPort "seeder"
+if ($BtPort -ne $want) { Write-Host "BitTorrent port $want is used by another program; using MIDAS_TORRENT_PORT=$BtPort instead." }
+$want = $WebseedPort; $WebseedPort = Select-FreePort $WebseedPort "seeder"
+if ($WebseedPort -ne $want) { Write-Host "Web seed port $want is used by another program; using MIDAS_WEBSEED_PORT=$WebseedPort instead." }
+$cfg["MIDAS_PORT"] = "$Port"; $cfg["MIDAS_TORRENT_PORT"] = "$BtPort"; $cfg["MIDAS_WEBSEED_PORT"] = "$WebseedPort"; $cfg["MIDAS_URL"] = "http://127.0.0.1:$Port"
+Save-Config
+Write-Host "Midas Mesh port: $Port (BitTorrent $BtPort, web seed $WebseedPort)"
+
 # ---------- 5. services (scheduled tasks at startup) ----------
 $NodeExe = (Get-Command node).Source
 $runner = Join-Path $DataDir "run-worker.cmd"
@@ -272,21 +323,14 @@ function Register-StartupTask($name, $cmd) {
   $settings = New-ScheduledTaskSettingsSet -RestartCount 999 -RestartInterval (New-TimeSpan -Minutes 1) -ExecutionTimeLimit ([TimeSpan]::Zero) -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries
   Register-ScheduledTask -TaskName $name -Action $action -Trigger $trigger -Principal $principal -Settings $settings -Force | Out-Null
 }
-function Stop-Port([int]$p) {
-  Get-NetTCPConnection -LocalPort $p -State Listen -ErrorAction SilentlyContinue | ForEach-Object {
-    Stop-Process -Id $_.OwningProcess -Force -ErrorAction SilentlyContinue
-  }
-}
 
 if (-not $NoServices) {
   Say "Registering auto-start scheduled tasks (run as SYSTEM at startup)"
   Register-StartupTask "MidasMesh Worker" $runner
   Stop-ScheduledTask -TaskName "MidasMesh Worker" -ErrorAction SilentlyContinue
-  Stop-Port $Port
   Start-ScheduledTask -TaskName "MidasMesh Worker"
 } else {
   Say "Skipping services; starting worker in background"
-  Stop-Port $Port
   Start-Process -FilePath "cmd.exe" -ArgumentList "/c `"$runner`"" -WindowStyle Hidden
 }
 
@@ -338,8 +382,8 @@ if (-not $SkipOllama) {
     }
   }
   [Environment]::SetEnvironmentVariable("OLLAMA_HOST", "0.0.0.0:11434", "Machine")
-  Get-Process -Name "ollama*" -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
-  Start-Sleep 2
+  $ollamaRunning = $false
+  try { Invoke-RestMethod "http://127.0.0.1:11434/api/tags" -TimeoutSec 3 | Out-Null; $ollamaRunning = $true; Write-Host "Ollama already running; reusing it." } catch {}
   $ollamaExe = (Get-Command ollama -ErrorAction SilentlyContinue).Source
   if (-not $ollamaExe) { $ollamaExe = Join-Path $env:LOCALAPPDATA "Programs\Ollama\ollama.exe" }
   if (-not (Test-Path $ollamaExe)) { Write-Warning "ollama.exe not found; skipping Ollama service" }
@@ -365,11 +409,15 @@ if (-not $SkipOllama) {
     $ollamaRunner = Join-Path $DataDir "run-ollama.cmd"
     [IO.File]::WriteAllLines($ollamaRunner, [string[]]@("@echo off", "set OLLAMA_HOST=0.0.0.0:11434", "set `"OLLAMA_MODELS=$OllamaModelsDir`"", "`"$ollamaExe`" serve >> `"$DataDir\logs\ollama.log`" 2>&1"))
     Register-StartupTask "MidasMesh Ollama" $ollamaRunner
-    Stop-ScheduledTask -TaskName "MidasMesh Ollama" -ErrorAction SilentlyContinue
-    Start-ScheduledTask -TaskName "MidasMesh Ollama"
+    if (-not $ollamaRunning) {
+      Stop-ScheduledTask -TaskName "MidasMesh Ollama" -ErrorAction SilentlyContinue
+      Start-ScheduledTask -TaskName "MidasMesh Ollama"
+    }
   } else {
-    $env:OLLAMA_HOST = "0.0.0.0:11434"
-    Start-Process -FilePath $ollamaExe -ArgumentList "serve" -WindowStyle Hidden
+    if (-not $ollamaRunning) {
+      $env:OLLAMA_HOST = "0.0.0.0:11434"
+      Start-Process -FilePath $ollamaExe -ArgumentList "serve" -WindowStyle Hidden
+    }
   }
   for ($i = 0; $i -lt 30; $i++) { try { Invoke-RestMethod "http://127.0.0.1:11434/api/tags" -TimeoutSec 3 | Out-Null; break } catch { Start-Sleep 2 } }
   $models = $cfg["MIDAS_OLLAMA_MODELS"]
@@ -385,7 +433,6 @@ Write-Runners
 if (-not $NoServices) {
   Register-StartupTask "MidasMesh Seeder" $seedRunner
   Stop-ScheduledTask -TaskName "MidasMesh Seeder" -ErrorAction SilentlyContinue
-  Stop-Port $WebseedPort
   Start-ScheduledTask -TaskName "MidasMesh Seeder"
 } else {
   Start-Process -FilePath "cmd.exe" -ArgumentList "/c `"$seedRunner`"" -WindowStyle Hidden

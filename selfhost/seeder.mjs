@@ -16,7 +16,7 @@ import crypto from "node:crypto";
 import { spawnSync } from "node:child_process";
 
 const env = process.env;
-const BASE = (env.MIDAS_URL || "http://127.0.0.1:8787").replace(/\/+$/, "");
+const BASE = (env.MIDAS_URL || "http://127.0.0.1:8790").replace(/\/+$/, "");
 const MODELS_DIR = env.MIDAS_MODELS_DIR || path.resolve("models");
 const STATE_FILE = env.MIDAS_SEEDER_STATE || path.join(MODELS_DIR, ".seeder-state.json");
 const ADVERTISE = (env.MIDAS_ADVERTISE_HOST || "127.0.0.1").replace(/^https?:\/\//, "").replace(/\/+$/, "");

@@ -21,7 +21,7 @@ Open AI Model BitTorrent Network: a Pirate Bay style index and peer-to-peer dist
 ```bash
 cd worker
 npx wrangler d1 migrations apply midas-mesh-db --local
-npx wrangler dev --port 8787 --local
+npx wrangler dev --port 8790 --local
 # In another shell:
 node ../scripts/seed-catalog.mjs
 node ../scripts/e2e-test.mjs

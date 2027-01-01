@@ -3,7 +3,7 @@
 import fs from "node:fs";
 import crypto from "node:crypto";
 
-const BASE = (process.env.MIDAS_URL || "http://127.0.0.1:8787").replace(/\/+$/, "");
+const BASE = (process.env.MIDAS_URL || "http://127.0.0.1:8790").replace(/\/+$/, "");
 if (!/^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(BASE)) throw new Error("Admin tests must run against a local server");
 const password = fs.readFileSync(process.env.MIDAS_ADMIN_PASSWORD_FILE || "/home/box/secrets/midas-mesh-admin.txt", "utf8").replace(/\r?\n$/, "");
 const suffix = crypto.randomBytes(3).toString("hex");

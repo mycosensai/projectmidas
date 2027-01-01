@@ -4,7 +4,7 @@ Runs the whole Midas Mesh stack on your own PC: the Worker (website, catalog, ac
 
 | Port | Service |
 |---|---|
-| 8787 | Midas Mesh website, API, admin panel, tracker (/announce, /scrape, /ws) |
+| 8790 | Midas Mesh website, API, admin panel, tracker (/announce, /scrape, /ws) |
 | 6881 | BitTorrent TCP seed for local model files |
 | 6882 | HTTP web seed for local model files (the Android app downloads through web seeds) |
 | 11434 | Ollama API |
@@ -59,7 +59,7 @@ Data lives in /var/lib/midas-mesh, the checkout in /opt/midas-mesh. Services: mi
 3. Creates the data folders, including local R2 storage, and config.env with randomly generated seeder credentials and a session secret.
 4. Prompts for the admin password and stores only the PBKDF2 hash as ADMIN_PASSWORD_HASH in worker/.dev.vars (mode 600, gitignored).
 5. Applies all local D1 migrations with wrangler d1 migrations apply --local --persist-to.
-6. Starts wrangler dev --ip 0.0.0.0 --port 8787 --local --persist-to as an auto-start service.
+6. Starts wrangler dev --ip 0.0.0.0 --port 8790 --local --persist-to as an auto-start service.
 7. Seeds the starter catalog.
 8. Installs Ollama, sets OLLAMA_HOST=0.0.0.0:11434, pulls the chosen models.
 9. Starts the seeder, which publishes model files from the models folder, serves them over web seed and BitTorrent, announces to the tracker, and imports .gguf files into Ollama.
@@ -78,8 +78,8 @@ Catalog entries imported from Hugging Face keep Hugging Face as their web seed. 
 
 ## Use it remotely
 
-- LAN: http://<LAN IP>:8787/
-- Tailnet: http://100.116.214.10:8787/ or http://cyberdash.tailc1349b.ts.net:8787/
+- LAN: http://<LAN IP>:8790/
+- Tailnet: http://100.116.214.10:8790/ or http://cyberdash.tailc1349b.ts.net:8790/
 - HTTPS on the tailnet (optional): rerun setup with -TailscaleServe or --tailscale-serve, then use the https://cyberdash.tailc1349b.ts.net URL it prints.
 - Ollama: http://cyberdash.tailc1349b.ts.net:11434
 
@@ -87,7 +87,7 @@ The health check prints the LAN and tailnet URLs.
 
 ## Android app
 
-The app already has a server URL setting. Open "Active Swarms & Settings", set "Registry & Tracker API URL" to http://cyberdash.tailc1349b.ts.net:8787 (or the LAN URL), and tap "Save Engine Settings". Create an account or sign in. No app rebuild is needed.
+The app already has a server URL setting. Open "Active Swarms & Settings", set "Registry & Tracker API URL" to http://cyberdash.tailc1349b.ts.net:8790 (or the LAN URL), and tap "Save Engine Settings". Create an account or sign in. No app rebuild is needed.
 
 ## Admin
 
@@ -101,3 +101,11 @@ Click the small Admin link in the website footer and enter the admin password. T
 ## Windows x64 bundle
 
 MidasMesh-Windows-x64.zip contains the repo snapshot, portable Node.js LTS win-x64, wrangler with win32-x64 binaries, and OllamaSetup.exe. Extract it and double-click Install-MidasMesh.cmd. It self-elevates and runs setup-windows.ps1 -Offline -BundleDir, using the bundled Node instead of winget and falling back to downloads if a bundled part is missing. Start-MidasMesh.cmd, Stop-MidasMesh.cmd and Health-MidasMesh.cmd control and check the stack. The launcher scripts are kept in selfhost/windows-bundle/.
+
+## Port 8790 (changed from 8787)
+
+The default `MIDAS_PORT` is now **8790**, because port 8787 on cyberdash is used by Agorasgard Office. Set `MIDAS_PORT` to choose another port. An existing `config.env` that still says `MIDAS_PORT=8787` is moved to 8790 automatically.
+
+If the chosen port is used by another program, setup and start pick the next free port, save it to `config.env` as `MIDAS_PORT`, and print it. Midas Mesh never stops a process just because it owns a port. Stop only stops the Midas Mesh scheduled tasks/services and processes started from the Midas Mesh data folder. An Ollama that is already running is reused and never stopped by setup.
+
+Android app v1.3.1 defaults to http://cyberdash.tailc1349b.ts.net:8790. An app that saved the old default http://cyberdash.tailc1349b.ts.net:8787 switches to the new default on upgrade; any other saved URL is kept.

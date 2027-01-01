@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "wrangler dev --port 8787 --local",
+    "dev": "wrangler dev --port 8790 --local",
     "db:migrate:local": "wrangler d1 migrations apply midas-mesh-db --local",
     "typecheck": "tsc --noEmit"
   },

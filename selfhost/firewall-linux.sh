@@ -6,7 +6,7 @@ set -euo pipefail
 DATA_DIR="${MIDAS_DATA_DIR:-/var/lib/midas-mesh}"
 CONFIG="$DATA_DIR/config.env"
 get() { grep -E "^$1=" "$CONFIG" 2>/dev/null | tail -n1 | cut -d= -f2- || true; }
-PORT="$(get MIDAS_PORT)"; PORT="${PORT:-8787}"
+PORT="$(get MIDAS_PORT)"; PORT="${PORT:-8790}"
 BT_PORT="$(get MIDAS_TORRENT_PORT)"; BT_PORT="${BT_PORT:-6881}"
 WEBSEED_PORT="$(get MIDAS_WEBSEED_PORT)"; WEBSEED_PORT="${WEBSEED_PORT:-6882}"
 PORTS="$PORT 11434 $BT_PORT $WEBSEED_PORT 22"

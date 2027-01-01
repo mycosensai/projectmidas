@@ -5,7 +5,7 @@ const crypto = require('node:crypto');
 const { URL } = require('node:url');
 
 const ROOT = __dirname, DATA = path.join(ROOT, 'data'), MODEL_ROOT = path.join(DATA, 'models'), DB = path.join(DATA, 'midas.json');
-const PORT = Number(process.env.PORT || 8787), HOST = process.env.HOST || '127.0.0.1';
+const PORT = Number(process.env.PORT || process.env.MIDAS_PORT || 8790), HOST = process.env.HOST || '127.0.0.1';
 fs.mkdirSync(DATA, { recursive: true }); fs.mkdirSync(MODEL_ROOT, { recursive: true });
 const initial = {
   settings: { seedingOptIn: false, publicListing: false, maxSeedGB: 0, seedDays: 0 },

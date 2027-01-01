@@ -5,7 +5,7 @@ $DataDir = if ($env:MIDAS_DATA_DIR) { $env:MIDAS_DATA_DIR } else { Join-Path $en
 $cfg = @{}
 $Config = Join-Path $DataDir "config.env"
 if (Test-Path $Config) { foreach ($line in Get-Content $Config) { if ($line -match "^([A-Z0-9_]+)=(.*)$") { $cfg[$Matches[1]] = $Matches[2] } } }
-$Port = if ($cfg["MIDAS_PORT"]) { $cfg["MIDAS_PORT"] } else { "8787" }
+$Port = if ($cfg["MIDAS_PORT"]) { $cfg["MIDAS_PORT"] } else { "8790" }
 $BtPort = if ($cfg["MIDAS_TORRENT_PORT"]) { $cfg["MIDAS_TORRENT_PORT"] } else { "6881" }
 $WebseedPort = if ($cfg["MIDAS_WEBSEED_PORT"]) { $cfg["MIDAS_WEBSEED_PORT"] } else { "6882" }
 

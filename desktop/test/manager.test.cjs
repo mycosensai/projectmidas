@@ -69,7 +69,7 @@ test("LogRing splits chunks into lines per source", () => {
 });
 
 test("firewall script limits sources to tailnet and LAN", () => {
-  const s = S.firewallScript(["8787", "11434", "6881", "6882"]);
+  const s = S.firewallScript(["8790", "11434", "6881", "6882"]);
   assert.match(s, /100\.64\.0\.0\/10/);
   assert.match(s, /-RemoteAddress \$sources/);
   assert.doesNotMatch(s, /0\.0\.0\.0\/0/);
@@ -122,4 +122,34 @@ test("models folder picker config is read by the manager", () => {
   M.writeEnvFile(path.join(dir, "config.env"), { MIDAS_MODELS_DIR: "/data/my models" });
   const mgr = new M.StackManager({ node: process.execPath, wrangler: "x", repo: dir, selfhost: dir, dataDir: dir });
   assert.equal(mgr.modelsDir(), "/data/my models");
+});
+
+test("busy non-Midas port moves to next free port and is saved; nothing is killed", async () => {
+  const net = require("node:net");
+  const dir = tmp();
+  const fs = require("node:fs");
+  const blocker = net.createServer(c => { c.on("error", () => {}); c.destroy(); }); blocker.on("error", () => {});
+  await new Promise(r => blocker.listen(0, "127.0.0.1", r));
+  const busy = blocker.address().port;
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(dir + "/config.env", "MIDAS_PORT=" + busy + "\nMIDAS_TORRENT_PORT=6881\nMIDAS_WEBSEED_PORT=6882\n");
+  const m = new M.StackManager({ node: process.execPath, wrangler: "", repo: dir, selfhost: dir, dataDir: dir });
+  await m.choosePorts();
+  const chosen = m.ports().port;
+  assert.notEqual(chosen, busy);
+  assert.ok(chosen > busy);
+  assert.equal(M.readEnvFile(dir + "/config.env").MIDAS_PORT, String(chosen));
+  assert.equal(blocker.listening, true);
+  await new Promise(r => blocker.close(r));
+});
+
+test("saved old default 8787 migrates to 8790", async () => {
+  const fs = require("node:fs");
+  const dir = tmp();
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(dir + "/config.env", "MIDAS_PORT=8787\n");
+  const m = new M.StackManager({ node: process.execPath, wrangler: "", repo: dir, selfhost: dir, dataDir: dir });
+  await m.choosePorts();
+  assert.notEqual(m.ports().port, 8787);
+  assert.ok(m.ports().port >= 8790);
 });
