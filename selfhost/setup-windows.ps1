@@ -13,6 +13,8 @@
 .PARAMETER ResetAdmin      Prompt for a new admin password even if one is configured.
 .PARAMETER AdminPasswordFile  Read the admin password from a file (non-interactive).
 .PARAMETER RepoDir         Use an existing checkout instead of cloning.
+.PARAMETER Offline         Bundled mode: use the portable Node, preinstalled wrangler and Ollama installer from the bundle.
+.PARAMETER BundleDir       Root of the extracted MidasMesh-Windows-x64 bundle (auto-detected).
 #>
 [CmdletBinding()]
 param(
@@ -24,7 +26,9 @@ param(
   [switch]$TailscaleServe,
   [switch]$ResetAdmin,
   [string]$AdminPasswordFile = "",
-  [string]$RepoDir = ""
+  [string]$RepoDir = "",
+  [switch]$Offline,
+  [string]$BundleDir = ""
 )
 $ErrorActionPreference = "Stop"
 
@@ -37,6 +41,11 @@ $WebseedPort = if ($env:MIDAS_WEBSEED_PORT) { [int]$env:MIDAS_WEBSEED_PORT } els
 $Config = Join-Path $DataDir "config.env"
 $Tools = Join-Path $DataDir "tools"
 $ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
+if (-not $BundleDir) {
+  $cand = Split-Path -Parent (Split-Path -Parent $ScriptDir)
+  if ($cand -and (Test-Path (Join-Path $cand "runtime\node\node.exe"))) { $BundleDir = $cand }
+}
+if ($BundleDir) { $Offline = $true; Write-Host "Bundle: $BundleDir" }
 
 function Say($m) { Write-Host ""; Write-Host "== $m" -ForegroundColor Yellow }
 function Have($c) { return [bool](Get-Command $c -ErrorAction SilentlyContinue) }
@@ -58,22 +67,70 @@ Write-Host "Data dir: $DataDir"
 
 # ---------- 1. dependencies ----------
 Say "Installing dependencies (Git, Node.js LTS)"
-if (-not (Have git)) { Winget-Install "Git.Git" }
-$nodeOk = $false
-if (Have node) { $nodeOk = ([int]((node -v).TrimStart("v").Split(".")[0]) -ge 20) }
-if (-not $nodeOk) { Winget-Install "OpenJS.NodeJS.LTS" }
-if (-not (Have node)) { throw "Node.js not found after install. Open a new elevated PowerShell and rerun." }
-Write-Host "Node $(node -v), npm $(npm -v)"
+$BundledNode = if ($BundleDir) { Join-Path $BundleDir "runtime\node" } else { "" }
+if ($BundledNode -and (Test-Path (Join-Path $BundledNode "node.exe"))) {
+  $NodeHome = Join-Path $DataDir "node"
+  New-Item -ItemType Directory -Force -Path $DataDir | Out-Null
+  if ((Test-Path (Join-Path $NodeHome "node.exe")) -and ((Get-Item (Join-Path $NodeHome "node.exe")).Length -eq (Get-Item (Join-Path $BundledNode "node.exe")).Length)) {
+    Write-Host "Portable Node already installed in $NodeHome"
+  } else {
+    Write-Host "Installing portable Node from the bundle to $NodeHome"
+    if (Test-Path $NodeHome) { Remove-Item -Recurse -Force $NodeHome }
+    Copy-Item -Recurse -Force $BundledNode $NodeHome
+  }
+  $env:Path = "$NodeHome;" + $env:Path
+} else {
+  if (-not (Have git)) { try { Winget-Install "Git.Git" } catch { Write-Warning "Git not installed (only needed to clone the repo)." } }
+  $nodeOk = $false
+  if (Have node) { try { $nodeOk = ([int]((node -v).TrimStart("v").Split(".")[0]) -ge 22) } catch {} }
+  if (-not $nodeOk) {
+    $installed = $false
+    if (Have winget) { try { Winget-Install "OpenJS.NodeJS.LTS"; $installed = $true } catch { Write-Warning $_.Exception.Message } }
+    if (-not (Have node)) {
+      # Fallback: download the official portable Node.js LTS zip
+      Write-Host "Downloading portable Node.js LTS"
+      [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+      $idx = Invoke-RestMethod "https://nodejs.org/dist/index.json"
+      $lts = $idx | Where-Object { $_.lts } | Select-Object -First 1
+      $zipName = "node-$($lts.version)-win-x64.zip"
+      $tmp = Join-Path $env:TEMP $zipName
+      Invoke-WebRequest "https://nodejs.org/dist/$($lts.version)/$zipName" -OutFile $tmp -UseBasicParsing
+      $sums = (Invoke-WebRequest "https://nodejs.org/dist/$($lts.version)/SHASUMS256.txt" -UseBasicParsing).Content
+      if ($sums -is [byte[]]) { $sums = [Text.Encoding]::ASCII.GetString($sums) }
+      $want = (($sums -split "`n") | Where-Object { $_ -match [regex]::Escape($zipName) } | Select-Object -First 1).Split(" ")[0].Trim().ToLower()
+      $got = (Get-FileHash -Algorithm SHA256 $tmp).Hash.ToLower()
+      if (-not $want -or $want -ne $got) { throw "Node.js download checksum mismatch" }
+      $NodeHome = Join-Path $DataDir "node"
+      $ex = Join-Path $env:TEMP "midas-node-extract"
+      if (Test-Path $ex) { Remove-Item -Recurse -Force $ex }
+      Expand-Archive -Path $tmp -DestinationPath $ex -Force
+      if (Test-Path $NodeHome) { Remove-Item -Recurse -Force $NodeHome }
+      New-Item -ItemType Directory -Force -Path $DataDir | Out-Null
+      Move-Item (Join-Path $ex "node-$($lts.version)-win-x64") $NodeHome
+      $env:Path = "$NodeHome;" + $env:Path
+    }
+  }
+}
+if (-not (Have node)) { throw "Node.js not found. Open a new elevated PowerShell and rerun." }
+Write-Host "Node $(node -v) at $((Get-Command node).Source)"
 
 # ---------- 2. repo ----------
 Say "Getting the Midas Mesh source ($Branch)"
 $parentRepo = Split-Path -Parent $ScriptDir
 if ($RepoDir) { $Repo = (Resolve-Path $RepoDir).Path }
+elseif ($BundleDir -and ((Split-Path -Parent $ScriptDir) -eq (Join-Path $BundleDir "repo"))) { $Repo = Join-Path $DataDir "repo" }
 elseif ((Test-Path (Join-Path $parentRepo "worker\wrangler.toml")) -and ($ScriptDir -ne (Join-Path $DataDir "repo\selfhost"))) { $Repo = $parentRepo }
 else { $Repo = Join-Path $DataDir "repo" }
 
 New-Item -ItemType Directory -Force -Path $DataDir | Out-Null
-if (-not (Test-Path (Join-Path $Repo "worker\wrangler.toml"))) {
+$BundledRepo = if ($BundleDir) { Join-Path $BundleDir "repo" } else { "" }
+if ($BundledRepo -and (Test-Path (Join-Path $BundledRepo "worker\wrangler.toml")) -and -not $RepoDir -and ($Repo -ne $BundledRepo)) {
+  $Repo = Join-Path $DataDir "repo"
+  Write-Host "Copying bundled source to $Repo (keeping worker\.dev.vars)"
+  New-Item -ItemType Directory -Force -Path $Repo | Out-Null
+  & robocopy $BundledRepo $Repo /E /NFL /NDL /NJH /NJS /NP | Out-Null
+  if ($LASTEXITCODE -ge 8) { throw "Copying bundled source failed (robocopy $LASTEXITCODE)" }
+} elseif (-not (Test-Path (Join-Path $Repo "worker\wrangler.toml"))) {
   & git clone --branch $Branch $RepoUrl $Repo
   if ($LASTEXITCODE -ne 0) {
     Write-Host "git clone failed (private repo?). Trying GitHub CLI..."
@@ -95,7 +152,13 @@ if (-not (Test-Path (Join-Path $Self "seeder.mjs"))) { $Self = $ScriptDir }
 Say "Installing wrangler (local npm prefix)"
 New-Item -ItemType Directory -Force -Path $Tools | Out-Null
 $Wrangler = Join-Path $Tools "node_modules\wrangler\bin\wrangler.js"
-if (-not (Test-Path $Wrangler)) { & npm install --prefix $Tools --no-audit --no-fund wrangler@4 | Out-Null }
+$BundledTools = if ($BundleDir) { Join-Path $BundleDir "runtime\tools" } else { "" }
+if ($BundledTools -and (Test-Path (Join-Path $BundledTools "node_modules\@cloudflare\workerd-windows-64\bin\workerd.exe"))) {
+  Write-Host "Copying preinstalled wrangler (win32-x64) from the bundle"
+  if (Test-Path (Join-Path $Tools "node_modules")) { Remove-Item -Recurse -Force (Join-Path $Tools "node_modules") }
+  Copy-Item -Recurse -Force (Join-Path $BundledTools "node_modules") (Join-Path $Tools "node_modules")
+} elseif (-not (Test-Path $Wrangler)) { & npm install --prefix $Tools --no-audit --no-fund wrangler@4 | Out-Null }
+if (-not (Test-Path $Wrangler)) { throw "wrangler is not installed in $Tools" }
 & node $Wrangler --version
 
 # ---------- 3. data dirs, config ----------
@@ -254,15 +317,53 @@ if (-not $SkipSeed) {
 # ---------- 7. Ollama ----------
 if (-not $SkipOllama) {
   Say "Installing and configuring Ollama"
-  if (-not (Have ollama)) { Winget-Install "Ollama.Ollama" }
+  $BundledOllama = if ($BundleDir) { Join-Path $BundleDir "runtime\ollama\OllamaSetup.exe" } else { "" }
+  $ollamaFound = (Have ollama) -or (Test-Path (Join-Path $env:LOCALAPPDATA "Programs\Ollama\ollama.exe"))
+  if (-not $ollamaFound -and $BundledOllama -and (Test-Path $BundledOllama)) {
+    Write-Host "Installing Ollama from the bundled installer"
+    $sumsFile = Join-Path $BundleDir "runtime\SHA256SUMS.txt"
+    if (Test-Path $sumsFile) {
+      $line = Get-Content $sumsFile | Where-Object { $_ -match "OllamaSetup\.exe$" } | Select-Object -First 1
+      if ($line -and ($line.Split(" ")[0].ToLower() -ne (Get-FileHash -Algorithm SHA256 $BundledOllama).Hash.ToLower())) { throw "Bundled OllamaSetup.exe checksum mismatch" }
+    }
+    Start-Process -FilePath $BundledOllama -ArgumentList "/VERYSILENT /NORESTART /SUPPRESSMSGBOXES" -Wait
+  } elseif (-not $ollamaFound) {
+    if (Have winget) { try { Winget-Install "Ollama.Ollama" } catch { Write-Warning $_.Exception.Message } }
+    if (-not (Have ollama) -and -not (Test-Path (Join-Path $env:LOCALAPPDATA "Programs\Ollama\ollama.exe"))) {
+      Write-Host "Downloading OllamaSetup.exe"
+      [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+      $dl = Join-Path $env:TEMP "OllamaSetup.exe"
+      Invoke-WebRequest "https://ollama.com/download/OllamaSetup.exe" -OutFile $dl -UseBasicParsing
+      Start-Process -FilePath $dl -ArgumentList "/VERYSILENT /NORESTART /SUPPRESSMSGBOXES" -Wait
+    }
+  }
   [Environment]::SetEnvironmentVariable("OLLAMA_HOST", "0.0.0.0:11434", "Machine")
   Get-Process -Name "ollama*" -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
   Start-Sleep 2
   $ollamaExe = (Get-Command ollama -ErrorAction SilentlyContinue).Source
   if (-not $ollamaExe) { $ollamaExe = Join-Path $env:LOCALAPPDATA "Programs\Ollama\ollama.exe" }
-  if (-not $NoServices) {
+  if (-not (Test-Path $ollamaExe)) { Write-Warning "ollama.exe not found; skipping Ollama service" }
+  else {
+    # Copy Ollama under ProgramData so the SYSTEM scheduled task can read it (per-user install dir is not readable by SYSTEM reliably)
+    $OllamaHome = Join-Path $DataDir "ollama"
+    $srcDir = Split-Path -Parent $ollamaExe
+    if ($srcDir -ne $OllamaHome) {
+      New-Item -ItemType Directory -Force -Path $OllamaHome | Out-Null
+      & robocopy $srcDir $OllamaHome /E /NFL /NDL /NJH /NJS /NP | Out-Null
+      if ($LASTEXITCODE -ge 8) { Write-Warning "Copying Ollama failed (robocopy $LASTEXITCODE)" }
+    }
+    if (Test-Path (Join-Path $OllamaHome "ollama.exe")) { $ollamaExe = Join-Path $OllamaHome "ollama.exe" }
+  }
+  $OllamaModelsDir = Join-Path $DataDir "ollama-models"
+  New-Item -ItemType Directory -Force -Path $OllamaModelsDir | Out-Null
+  [Environment]::SetEnvironmentVariable("OLLAMA_MODELS", $OllamaModelsDir, "Machine")
+  $cfg["OLLAMA_BIN"] = $ollamaExe
+  Save-Config
+  if (-not (Test-Path $ollamaExe)) {
+    Write-Warning "Ollama is not available; continuing without it."
+  } elseif (-not $NoServices) {
     $ollamaRunner = Join-Path $DataDir "run-ollama.cmd"
-    [IO.File]::WriteAllLines($ollamaRunner, [string[]]@("@echo off", "set OLLAMA_HOST=0.0.0.0:11434", "`"$ollamaExe`" serve >> `"$DataDir\logs\ollama.log`" 2>&1"))
+    [IO.File]::WriteAllLines($ollamaRunner, [string[]]@("@echo off", "set OLLAMA_HOST=0.0.0.0:11434", "set `"OLLAMA_MODELS=$OllamaModelsDir`"", "`"$ollamaExe`" serve >> `"$DataDir\logs\ollama.log`" 2>&1"))
     Register-StartupTask "MidasMesh Ollama" $ollamaRunner
     Stop-ScheduledTask -TaskName "MidasMesh Ollama" -ErrorAction SilentlyContinue
     Start-ScheduledTask -TaskName "MidasMesh Ollama"
@@ -275,7 +376,8 @@ if (-not $SkipOllama) {
   $answer = Read-Host "Ollama models to pull (space separated) [$models]"
   if ($answer) { $models = $answer; $cfg["MIDAS_OLLAMA_MODELS"] = $models; Save-Config }
   $env:OLLAMA_HOST = "127.0.0.1:11434"
-  foreach ($m in ($models -split "\s+" | Where-Object { $_ })) { Write-Host "ollama pull $m"; & $ollamaExe pull $m }
+  $env:OLLAMA_MODELS = $OllamaModelsDir
+  if (Test-Path $ollamaExe) { foreach ($m in ($models -split "\s+" | Where-Object { $_ })) { Write-Host "ollama pull $m"; & $ollamaExe pull $m } }
 } else { Say "Skipping Ollama" }
 
 # seeder (after Ollama so GGUF import works)

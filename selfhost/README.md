@@ -97,3 +97,7 @@ Click the small Admin link in the website footer and enter the admin password. T
 
 - wrangler dev is Cloudflare's local development runtime. It is fine for personal LAN and tailnet use, but it is not hardened for public internet exposure. Keep the firewall rules in place.
 - Secrets stay on the machine: worker/.dev.vars and config.env. Never commit them.
+
+## Windows x64 bundle
+
+MidasMesh-Windows-x64.zip contains the repo snapshot, portable Node.js LTS win-x64, wrangler with win32-x64 binaries, and OllamaSetup.exe. Extract it and double-click Install-MidasMesh.cmd. It self-elevates and runs setup-windows.ps1 -Offline -BundleDir, using the bundled Node instead of winget and falling back to downloads if a bundled part is missing. Start-MidasMesh.cmd, Stop-MidasMesh.cmd and Health-MidasMesh.cmd control and check the stack. The launcher scripts are kept in selfhost/windows-bundle/.
