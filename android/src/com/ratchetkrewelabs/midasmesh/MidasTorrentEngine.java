@@ -42,6 +42,8 @@ public class MidasTorrentEngine {
     private volatile int maxUlKbps = 0;
     private volatile double targetSeedRatio = 2.0;
     private volatile boolean autoSeed = true;
+    private volatile String authToken = "";
+    public void setAuthToken(String t) { this.authToken = t == null ? "" : t; }
     private ServerSocket seederSocket;
 
     public MidasTorrentEngine(File modelsDir) {
@@ -283,10 +285,11 @@ public class MidasTorrentEngine {
         return sb.toString();
     }
 
-    private static byte[] httpGetBytes(String urlStr) throws IOException {
+    private byte[] httpGetBytes(String urlStr) throws IOException {
         HttpURLConnection conn = (HttpURLConnection) new URL(urlStr).openConnection();
         conn.setConnectTimeout(15000);
         conn.setReadTimeout(20000);
+        if (authToken != null && !authToken.isEmpty() && urlStr.contains("/api/")) conn.setRequestProperty("Authorization", "Bearer " + authToken);
         try (InputStream in = conn.getInputStream(); ByteArrayOutputStream out = new ByteArrayOutputStream()) {
             byte[] buf = new byte[8192];
             int n;

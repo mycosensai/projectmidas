@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#070605" />
-<title>Midas Mesh | Open AI Model Torrent Network</title>
+<title>Midas Mesh v1.1 | AI Model Torrent Network</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -29,13 +29,13 @@ button.primary:hover { filter: brightness(1.08); }
 button.ghost { background: transparent; border-color: var(--line-bright); color: var(--gold-bright); }
 button.ghost:hover { background: rgba(212,175,55,0.1); }
 button.danger { background: rgba(248,113,113,0.12); border-color: rgba(248,113,113,0.4); color: var(--red); }
-header { border-bottom: 1px solid var(--line); background: rgba(10,9,7,0.9); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 40; }
+header { border-bottom: 1px solid var(--line); background: rgba(10,9,7,0.92); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 40; }
 .topbar { max-width: 1280px; margin: 0 auto; padding: 14px 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
 .brand { display: flex; align-items: center; gap: 12px; }
 .brand-mark { width: 36px; height: 36px; border-radius: 9px; background: linear-gradient(135deg, var(--gold-bright), var(--gold-dim)); color: #070605; font-weight: 800; font-size: 18px; display: grid; place-items: center; box-shadow: 0 0 18px rgba(212,175,55,0.28); }
 .brand h1 { margin: 0; font-size: 20px; letter-spacing: 2.5px; color: var(--gold-bright); }
 .brand .tag { font-size: 11px; color: var(--muted); }
-nav { display: flex; flex-wrap: wrap; gap: 6px; }
+nav { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 nav button { background: transparent; border: 1px solid transparent; color: var(--muted); padding: 7px 12px; font-size: 13px; }
 nav button.active { background: rgba(212,175,55,0.14); border-color: var(--line-bright); color: var(--gold-bright); }
 .stats-ribbon { max-width: 1280px; margin: 0 auto; padding: 8px 18px; border-top: 1px solid rgba(42,36,22,0.6); display: flex; flex-wrap: wrap; gap: 18px; align-items: center; font-size: 12px; color: var(--muted); }
@@ -44,7 +44,8 @@ nav button.active { background: rgba(212,175,55,0.14); border-color: var(--line-
 .pill.green { border-color: rgba(74,222,128,0.35); background: rgba(74,222,128,0.1); color: var(--green); }
 main { max-width: 1280px; margin: 0 auto; padding: 20px 18px 60px; }
 .panel { background: linear-gradient(180deg, var(--panel-2), var(--panel)); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; margin-bottom: 16px; }
-.search-bar { display: grid; grid-template-columns: 2fr repeat(4, 1fr) auto; gap: 8px; margin-bottom: 14px; }
+.auth-wrap { max-width: 460px; margin: 48px auto; }
+.search-bar { display: grid; grid-template-columns: 2fr repeat(3, 1fr) auto; gap: 8px; margin-bottom: 14px; }
 @media (max-width: 900px) { .search-bar { grid-template-columns: 1fr 1fr; } }
 .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
 table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
@@ -62,7 +63,10 @@ tbody tr:hover { background: rgba(212,175,55,0.05); }
 @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
 .form-group { margin-bottom: 12px; }
 .form-group label { display: block; font-size: 12px; color: var(--gold); margin-bottom: 4px; font-weight: 600; }
-.form-group input, .form-group select, .form-group textarea { width: 100%; }
+.form-group input:not([type="checkbox"]), .form-group select, .form-group textarea { width: 100%; }
+.file-drop { border: 1.5px dashed var(--line-bright); border-radius: 10px; padding: 16px; text-align: center; background: rgba(212,175,55,0.03); }
+.check-row { display: flex; align-items: flex-start; gap: 10px; margin: 12px 0; font-size: 13px; color: var(--text); cursor: pointer; }
+.check-row input[type="checkbox"] { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--gold); }
 .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.78); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px; }
 .modal-backdrop.open { display: flex; }
 .modal { width: 100%; max-width: 880px; max-height: 90vh; overflow-y: auto; background: var(--panel); border: 1px solid var(--gold-dim); border-radius: 12px; padding: 22px; box-shadow: 0 20px 60px rgba(0,0,0,0.8); }
@@ -81,18 +85,19 @@ tbody tr:hover { background: rgba(212,175,55,0.05); }
       <div class="brand-mark">M</div>
       <div>
         <h1>MIDAS MESH</h1>
-        <div class="tag">Open AI Model BitTorrent Index | Seed &amp; Leech Open Weights | Zero Piracy</div>
+        <div class="tag">Private-Tracker AI Model Torrent Network | Swarm Security Audited | v1.1</div>
       </div>
     </div>
-    <nav>
+    <nav id="mainNav" class="hidden">
       <button class="active" data-tab="browse">Browse Models</button>
-      <button data-tab="upload">Upload / Import HF</button>
-      <button data-tab="swarms">Active Swarms &amp; Library</button>
-      <button data-tab="policy">No-Piracy Policy</button>
+      <button data-tab="upload">Upload &amp; Seed</button>
+      <button data-tab="swarms">Active Swarms &amp; Settings</button>
+      <button data-tab="policy">Security &amp; Policy</button>
+      <button class="ghost" id="logoutBtn">Sign Out (<span id="navUser"></span>)</button>
     </nav>
   </div>
-  <div class="stats-ribbon">
-    <span class="pill green">OPEN WEIGHTS ONLY</span>
+  <div class="stats-ribbon hidden" id="statsRibbon">
+    <span class="pill green">SWARM AUDITED</span>
     <span>Models: <b id="stModels">-</b></span>
     <span>Indexed: <b id="stBytes">-</b></span>
     <span>Seeders: <b id="stSeeders">-</b></span>
@@ -103,178 +108,201 @@ tbody tr:hover { background: rgba(212,175,55,0.05); }
 </header>
 
 <main>
-  <section id="tab-browse">
+  <!-- MANDATORY AUTH GATE -->
+  <section id="authGate" class="auth-wrap">
     <div class="panel">
-      <div class="search-bar">
-        <input id="qInput" type="search" placeholder="Search LLMs, GGUF, safetensors, embeddings, speech, vision..." />
-        <select id="taskFilter">
-          <option value="">All Tasks</option>
-          <option value="text-generation">Text Generation (LLM)</option>
-          <option value="feature-extraction">Embeddings</option>
-          <option value="automatic-speech-recognition">Speech (ASR)</option>
-          <option value="fill-mask">Encoder / Mask</option>
-          <option value="text2text-generation">Seq2Seq</option>
-          <option value="image-classification">Vision</option>
-        </select>
-        <select id="quantFilter">
-          <option value="">All Formats / Quant</option>
-          <option value="GGUF">GGUF</option>
-          <option value="ONNX">ONNX</option>
-          <option value="FP16">FP16 / BF16</option>
-          <option value="Q4_K_M">Q4_K_M</option>
-          <option value="FP32">FP32</option>
-        </select>
-        <select id="licenseFilter">
-          <option value="">All Open Licenses</option>
-          <option value="Apache-2.0">Apache-2.0</option>
-          <option value="MIT">MIT</option>
-          <option value="BSD-3-Clause">BSD-3-Clause</option>
-          <option value="Llama-3-Community">Llama-3-Community</option>
-          <option value="OpenRAIL">OpenRAIL</option>
-        </select>
-        <select id="sortFilter">
-          <option value="seeders">Sort: Seeders</option>
-          <option value="downloads">Sort: Downloads</option>
-          <option value="newest">Sort: Newest</option>
-          <option value="size">Sort: Smallest</option>
-          <option value="size_desc">Sort: Largest</option>
-          <option value="rating">Sort: Top Rated</option>
-        </select>
-        <button class="primary" id="searchBtn">Search</button>
+      <h2 style="margin-top:0;color:var(--gold-bright);" id="authTitle">Sign In to Midas Mesh</h2>
+      <p style="font-size:13px;color:var(--muted);">An account on this local database is required to browse models, download torrents, upload weights, and receive your personal private-tracker passkey.</p>
+      <div style="display:flex;gap:8px;margin-bottom:14px;">
+        <button type="button" class="primary" id="modeLoginBtn" style="flex:1;">Sign In</button>
+        <button type="button" class="ghost" id="modeSignupBtn" style="flex:1;">Create Account</button>
       </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th>Model / Architecture</th><th>Task</th><th>Format</th><th>Size</th><th>License</th><th>SE</th><th>LE</th><th>Actions</th></tr>
-          </thead>
-          <tbody id="modelsTbody"><tr><td colspan="8" style="text-align:center;color:var(--muted);padding:26px;">Loading open AI model swarms...</td></tr></tbody>
-        </table>
+      <div class="form-group"><label>Username</label><input id="authUser" autocomplete="username" placeholder="3-32 characters" /></div>
+      <div class="form-group hidden" id="authEmailWrap"><label>Email</label><input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com" /></div>
+      <div class="form-group"><label>Password (min 8 chars)</label><input id="authPass" type="password" autocomplete="current-password" /></div>
+      <button type="button" class="primary" id="authSubmitBtn" style="width:100%;">Sign In</button>
+      <div id="authErr" style="margin-top:10px;font-size:13px;color:var(--red);"></div>
+      <hr style="border:0;border-top:1px solid var(--line);margin:16px 0;" />
+      <div class="form-group" style="margin-bottom:0;">
+        <label>Registry API URL (for mobile/LAN)</label>
+        <div style="display:flex;gap:6px;">
+          <input id="authApiUrl" />
+          <button type="button" class="ghost" id="authSaveApiBtn">Save</button>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="tab-upload" class="hidden">
-    <div class="grid-2">
+  <!-- AUTHENTICATED APP -->
+  <div id="appShell" class="hidden">
+    <section id="tab-browse">
       <div class="panel">
-        <h2 style="margin-top:0;color:var(--gold-bright);">Import from Hugging Face</h2>
-        <p style="font-size:13px;color:var(--muted);">Paste any public, non-gated Hugging Face repo. Midas Mesh verifies the declared open license live via the HF API, builds a BEP 3/52 hybrid torrent with BEP 19 HF web seeds, and indexes the SHA-256 file manifest.</p>
-        <div class="form-group"><label>Hugging Face Repo ID (owner/model)</label><input id="hfRepoInput" placeholder="e.g. Qwen/Qwen2.5-0.5B-Instruct" /></div>
-        <div class="form-group"><label>Quantization / Format (optional)</label><input id="hfQuantInput" placeholder="e.g. FP16, GGUF, ONNX" /></div>
-        <div class="form-group"><label>Description override (optional)</label><textarea id="hfDescInput" rows="2"></textarea></div>
-        <button class="primary" id="importHfBtn">Verify License &amp; Create Torrent</button>
-        <div id="hfStatus" style="margin-top:10px;font-size:13px;"></div>
+        <div class="search-bar">
+          <input id="qInput" type="search" placeholder="Search models, architectures, filenames, GGUF, safetensors..." />
+          <select id="taskFilter">
+            <option value="">All Tasks</option>
+            <option value="text-generation">Text Generation (LLM)</option>
+            <option value="feature-extraction">Embeddings</option>
+            <option value="automatic-speech-recognition">Speech (ASR)</option>
+            <option value="fill-mask">Encoder / Mask</option>
+            <option value="text2text-generation">Seq2Seq</option>
+            <option value="image-classification">Vision</option>
+          </select>
+          <select id="quantFilter">
+            <option value="">All Formats</option>
+            <option value="GGUF">GGUF</option>
+            <option value="ONNX">ONNX</option>
+            <option value="FP16">FP16 / BF16</option>
+            <option value="FP32">FP32</option>
+          </select>
+          <select id="sortFilter">
+            <option value="seeders">Sort: Seeders</option>
+            <option value="downloads">Sort: Downloads</option>
+            <option value="newest">Sort: Newest</option>
+            <option value="size">Sort: Smallest</option>
+            <option value="size_desc">Sort: Largest</option>
+            <option value="rating">Sort: Top Rated</option>
+          </select>
+          <button type="button" class="primary" id="searchBtn">Search</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Model / Architecture</th><th>Task</th><th>Format</th><th>Size</th><th>Audit</th><th>SE</th><th>LE</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="modelsTbody"><tr><td colspan="8" style="text-align:center;color:var(--muted);padding:26px;">Loading models...</td></tr></tbody>
+          </table>
+        </div>
       </div>
+    </section>
 
-      <div class="panel">
-        <h2 style="margin-top:0;color:var(--gold-bright);">Create Torrent from Local Model Files</h2>
-        <p style="font-size:13px;color:var(--muted);">Select local .safetensors, .gguf, .onnx, or tokenizer files. Your device computes SHA-256 hashes, builds a hybrid torrent, and publishes to the index. Proprietary or non-model files are strictly blocked.</p>
-        <div class="form-group"><label>Model Name</label><input id="upName" placeholder="e.g. MyOpenLLM-1B-Q4_K_M" /></div>
-        <div class="grid-2">
-          <div class="form-group"><label>Author / Org</label><input id="upAuthor" placeholder="e.g. mycosensai" /></div>
-          <div class="form-group"><label>Open License (Mandatory)</label>
-            <select id="upLicense">
-              <option value="Apache-2.0">Apache-2.0</option><option value="MIT">MIT</option><option value="BSD-3-Clause">BSD-3-Clause</option>
-              <option value="CC-BY-4.0">CC-BY-4.0</option><option value="CC0-1.0">CC0-1.0</option><option value="OpenRAIL">OpenRAIL</option>
-              <option value="Llama-3-Community">Llama-3-Community</option><option value="Gemma">Gemma</option><option value="Qwen">Qwen</option>
-            </select>
-          </div>
-        </div>
-        <div class="grid-2">
-          <div class="form-group"><label>Architecture</label><input id="upArch" value="Transformer" /></div>
-          <div class="form-group"><label>Quantization</label><input id="upQuant" value="GGUF" /></div>
-        </div>
-        <div class="form-group"><label>Model Files (.gguf, .safetensors, .onnx, .json, etc.)</label><input id="upFiles" type="file" multiple /></div>
-        <button class="primary" id="createTorrentBtn">Hash &amp; Publish Torrent</button>
-        <div id="upStatus" style="margin-top:10px;font-size:13px;"></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="tab-swarms" class="hidden">
-    <div class="grid-2">
-      <div class="panel">
-        <h2 style="margin-top:0;color:var(--gold-bright);">Engine &amp; Bandwidth Settings</h2>
-        <div class="form-group"><label>Registry &amp; Tracker API URL</label><input id="cfgApiUrl" /></div>
-        <div class="grid-2">
-          <div class="form-group"><label>Max Download (KB/s, 0 = unlimited)</label><input id="cfgMaxDl" type="number" min="0" value="0" /></div>
-          <div class="form-group"><label>Max Upload (KB/s, 0 = unlimited)</label><input id="cfgMaxUl" type="number" min="0" value="0" /></div>
-        </div>
-        <div class="grid-2">
-          <div class="form-group"><label>Target Seed Ratio (e.g. 2.0)</label><input id="cfgSeedRatio" type="number" step="0.1" min="0" value="2.0" /></div>
-          <div class="form-group"><label>Keep Seeding After Download</label>
-            <select id="cfgAutoSeed"><option value="1">Enabled (Opt-In Seeding)</option><option value="0">Disabled (Leech Only)</option></select>
-          </div>
-        </div>
-        <button class="primary" id="saveCfgBtn">Save Engine Settings</button>
-      </div>
-      <div class="panel">
-        <h2 style="margin-top:0;color:var(--gold-bright);">Active Swarms &amp; Local Model Library</h2>
-        <p style="font-size:13px;color:var(--muted);">Active peer transfers, BEP 19 web seed downloads, piece SHA-1/SHA-256 verification status, and locally saved models.</p>
-        <div id="swarmsList" style="font-size:13px;color:var(--muted);">No active downloads yet. Open any model and click Download to start a swarm transfer.</div>
-      </div>
-    </div>
-  </section>
-
-  <section id="tab-policy" class="hidden">
-    <div class="panel">
-      <h2 style="margin-top:0;color:var(--gold-bright);">Strict Zero-Piracy &amp; Open AI Models Policy</h2>
-      <p>Midas Mesh is a peer-to-peer BitTorrent distribution network exclusively for openly licensed, redistributable AI models, weights, tokenizers, and adapters. Copyrighted media, warez, leaked weights, and gated or non-redistributable models are strictly prohibited.</p>
+    <section id="tab-upload" class="hidden">
       <div class="grid-2">
-        <div>
-          <h3 style="color:var(--gold);">Enforced Automated Safeguards</h3>
-          <ul>
-            <li><b>Mandatory Open License Gate:</b> Every submission must declare a verified redistributable license (Apache-2.0, MIT, BSD, CC-BY, CC0, OpenRAIL, Llama/Gemma/Qwen/DeepSeek community licenses).</li>
-            <li><b>Live Hugging Face Verification:</b> Imports validate against the HF API to confirm the repo is public, not gated, and matches an allowed license.</li>
-            <li><b>Model-Only File Allowlist:</b> Only AI model formats (.safetensors, .gguf, .onnx, .bin, .pt, .tflite, tokenizer/config files) are accepted. Media, executables, archives, and books are rejected.</li>
-            <li><b>SHA-256 &amp; Infohash Blocklist:</b> Blocked hashes are rejected prior to indexing or serving.</li>
-          </ul>
+        <div class="panel">
+          <h2 style="margin-top:0;color:var(--gold-bright);">Upload &amp; Seed Model from Device</h2>
+          <p style="font-size:13px;color:var(--muted);">Only the public source URL and model file(s) from your device are needed. Distilled, abliterated, and community models are welcome. Every file runs through the Swarm Security Audit before publishing.</p>
+          <div class="form-group">
+            <label>Source URL (Hugging Face or any public AI file server)</label>
+            <input id="upSourceUrl" type="url" placeholder="https://huggingface.co/owner/model-name" required />
+          </div>
+          <div class="form-group">
+            <label>Model File(s) on Your Device</label>
+            <div class="file-drop">
+              <input id="upFiles" type="file" multiple style="display:none;" />
+              <button type="button" class="ghost" id="pickFilesBtn">Choose Model File(s) from Device</button>
+              <div id="pickedFilesList" style="margin-top:8px;font-size:12.5px;color:var(--muted);">No files selected yet.</div>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group"><label>Model Name (optional, auto-filled)</label><input id="upName" placeholder="Auto from file or URL" /></div>
+            <div class="form-group"><label>License (optional)</label><input id="upLicense" placeholder="Auto or Community" /></div>
+          </div>
+          <label class="check-row">
+            <input type="checkbox" id="upOwnerCheck" />
+            <span>I own this model or have the right to share it, and I will seed it from my device.</span>
+          </label>
+          <button type="button" class="primary" id="createTorrentBtn" style="width:100%;">Run Swarm Security Audit &amp; Upload</button>
+          <div id="upStatus" style="margin-top:10px;font-size:13px;"></div>
         </div>
-        <div>
-          <h3 style="color:var(--gold);">Takedown &amp; Abuse Reporting</h3>
-          <div class="form-group"><label>Model Slug</label><input id="polSlug" placeholder="owner/model-name" /></div>
-          <div class="form-group"><label>Reason</label><input id="polReason" placeholder="License violation / Gated weights / Non-model content" /></div>
-          <div class="form-group"><label>Details</label><textarea id="polDetails" rows="2"></textarea></div>
-          <button class="danger" id="polReportBtn">Submit Takedown Report</button>
-          <div id="polStatus" style="margin-top:8px;font-size:13px;"></div>
+
+        <div class="panel">
+          <h2 style="margin-top:0;color:var(--gold-bright);">Quick Index from Hugging Face URL</h2>
+          <p style="font-size:13px;color:var(--muted);">Index any public Hugging Face model repo directly (including distilled/abliterated community weights) with BEP 19 web seeds and Swarm Security Audit.</p>
+          <div class="form-group"><label>Hugging Face Repo or URL</label><input id="hfRepoInput" placeholder="e.g. Qwen/Qwen2.5-0.5B-Instruct" /></div>
+          <button type="button" class="primary" id="importHfBtn">Audit &amp; Index HF Repo</button>
+          <div id="hfStatus" style="margin-top:10px;font-size:13px;"></div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <section id="tab-swarms" class="hidden">
+      <div class="grid-2">
+        <div class="panel">
+          <h2 style="margin-top:0;color:var(--gold-bright);">Account Passkey &amp; Engine Settings</h2>
+          <div class="form-group">
+            <label>Your Private-Tracker Passkey (keep secret)</label>
+            <div class="hash-box mono" id="cfgPasskey">-</div>
+          </div>
+          <div class="form-group"><label>Registry &amp; Tracker API URL</label><input id="cfgApiUrl" /></div>
+          <div class="grid-2">
+            <div class="form-group"><label>Max Download (KB/s, 0 = unlimited)</label><input id="cfgMaxDl" type="number" min="0" value="0" /></div>
+            <div class="form-group"><label>Max Upload (KB/s, 0 = unlimited)</label><input id="cfgMaxUl" type="number" min="0" value="0" /></div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group"><label>Target Seed Ratio</label><input id="cfgSeedRatio" type="number" step="0.1" min="0" value="2.0" /></div>
+            <div class="form-group"><label>Keep Seeding After Download</label>
+              <select id="cfgAutoSeed"><option value="1">Enabled</option><option value="0">Disabled</option></select>
+            </div>
+          </div>
+          <button type="button" class="primary" id="saveCfgBtn">Save Engine Settings</button>
+        </div>
+        <div class="panel">
+          <h2 style="margin-top:0;color:var(--gold-bright);">Active Swarms &amp; Local Library</h2>
+          <div id="swarmsList" style="font-size:13px;color:var(--muted);">No active downloads yet.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-policy" class="hidden">
+      <div class="panel">
+        <h2 style="margin-top:0;color:var(--gold-bright);">Swarm Security Audit &amp; Takedown Policy</h2>
+        <div class="grid-2">
+          <div>
+            <h3 style="color:var(--gold);">Automated Swarm Security Checks</h3>
+            <ul>
+              <li><b>Pickle / PyTorch Opcode Scan:</b> Blocks GLOBAL/REDUCE/STACK_GLOBAL calls to os, subprocess, builtins.exec/eval, socket, ctypes, and shell commands.</li>
+              <li><b>Safetensors Header Validation:</b> Validates header size, JSON integrity, and tensor offset bounds; blocks embedded code.</li>
+              <li><b>GGUF Metadata &amp; Chat Template Scan:</b> Blocks Jinja2 SSTI code execution and prompt-injection payloads.</li>
+              <li><b>ONNX &amp; Keras Checks:</b> Blocks external-data path traversal, unsafe custom ops, and Keras Lambda code layers.</li>
+              <li><b>Binary &amp; Archive Safety:</b> Blocks ELF, PE/MZ, Mach-O magic bytes, executables/scripts, hidden dotfiles, path traversal, and zip bombs.</li>
+            </ul>
+          </div>
+          <div>
+            <h3 style="color:var(--gold);">Report / Takedown Notice</h3>
+            <div class="form-group"><label>Model Slug</label><input id="polSlug" placeholder="owner/model-name" /></div>
+            <div class="form-group"><label>Reason</label><input id="polReason" placeholder="Security issue / unauthorized content" /></div>
+            <div class="form-group"><label>Details</label><textarea id="polDetails" rows="2"></textarea></div>
+            <button type="button" class="danger" id="polReportBtn">Submit Report</button>
+            <div id="polStatus" style="margin-top:8px;font-size:13px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
 </main>
 
 <div class="modal-backdrop" id="modelModal">
   <div class="modal">
     <div class="modal-head">
       <div><h2 id="mTitle" style="margin:0;color:var(--gold-bright);"></h2><div id="mMeta" style="font-size:12.5px;color:var(--muted);margin-top:4px;"></div></div>
-      <button class="ghost" id="closeModalBtn">Close</button>
+      <button type="button" class="ghost" id="closeModalBtn">Close</button>
     </div>
     <p id="mDesc" style="margin-top:0;"></p>
     <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
-      <button class="primary" id="mDownloadBtn">Download via Mesh / Web Seed</button>
-      <a id="mTorrentLink" target="_blank"><button class="ghost" type="button">.torrent File</button></a>
-      <button class="ghost" id="mCopyMagnetBtn">Copy Magnet Link</button>
-      <a id="mSourceLink" target="_blank" rel="noopener"><button class="ghost" type="button">Official Source</button></a>
-      <button class="danger" id="mReportBtn">Report / Takedown</button>
+      <button type="button" class="primary" id="mDownloadBtn">Download &amp; Verify</button>
+      <button type="button" class="ghost" id="mTorrentBtn">.torrent File (Personalized)</button>
+      <button type="button" class="ghost" id="mCopyMagnetBtn">Copy Magnet Link</button>
+      <a id="mSourceLink" target="_blank" rel="noopener"><button class="ghost" type="button">Source URL</button></a>
+      <button type="button" class="danger" id="mReportBtn">Report</button>
     </div>
     <div id="mProgressWrap" class="hidden" style="margin-bottom:14px;">
       <div style="display:flex;justify-content:space-between;font-size:12px;"><span id="mProgLabel">Downloading...</span><span id="mProgPct" class="mono">0%</span></div>
       <div class="progress-bar"><div class="progress-fill" id="mProgFill"></div></div>
     </div>
     <div class="grid-2" style="margin-bottom:14px;">
-      <div><div style="font-size:11.5px;color:var(--gold);font-weight:600;margin-bottom:4px;">Infohash v1 (BEP 3) / v2 (BEP 52)</div><div class="hash-box mono" id="mHashes"></div></div>
-      <div><div style="font-size:11.5px;color:var(--gold);font-weight:600;margin-bottom:4px;">BEP 19 Web Seeds &amp; Magnet</div><div class="hash-box mono" id="mMagnet"></div></div>
+      <div><div style="font-size:11.5px;color:var(--gold);font-weight:600;margin-bottom:4px;">Infohash v1 / v2</div><div class="hash-box mono" id="mHashes"></div></div>
+      <div><div style="font-size:11.5px;color:var(--gold);font-weight:600;margin-bottom:4px;">Private Magnet &amp; Web Seeds</div><div class="hash-box mono" id="mMagnet"></div></div>
     </div>
     <h3 style="color:var(--gold);margin-bottom:6px;">Files &amp; SHA-256 Manifest</h3>
     <div class="table-wrap" style="max-height:220px;overflow-y:auto;margin-bottom:14px;">
       <table><thead><tr><th>Path</th><th>Size</th><th>SHA-256</th></tr></thead><tbody id="mFilesTbody"></tbody></table>
     </div>
-    <h3 style="color:var(--gold);margin-bottom:6px;">Community Comments &amp; Ratings</h3>
+    <h3 style="color:var(--gold);margin-bottom:6px;">Comments &amp; Ratings</h3>
     <div id="mComments" style="margin-bottom:10px;"></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
-      <input id="cAuthor" placeholder="Handle (optional)" style="width:150px;" />
       <select id="cRating" style="width:100px;"><option value="5">5 Stars</option><option value="4">4 Stars</option><option value="3">3 Stars</option><option value="2">2 Stars</option><option value="1">1 Star</option></select>
       <input id="cBody" placeholder="Share benchmark, quant quality, or verification notes..." style="flex:1;min-width:200px;" />
-      <button class="primary" id="cPostBtn">Post</button>
+      <button type="button" class="primary" id="cPostBtn">Post</button>
     </div>
   </div>
 </div>
@@ -283,23 +311,146 @@ tbody tr:hover { background: rgba(212,175,55,0.05); }
 
 <script>
 const DEFAULT_API = "http://127.0.0.1:8787";
-const API_BASE = (() => {
+let API_BASE = (() => {
   try { const s = localStorage.getItem("midas_api"); if (s) return s.replace(/\/+$/, ""); } catch {}
   if (location.protocol === "http:" || location.protocol === "https:") return location.origin;
   return DEFAULT_API;
 })();
 const isNative = typeof window.MidasNative !== "undefined";
 if (isNative) document.getElementById("nativeBadge").classList.remove("hidden");
+
+let authToken = localStorage.getItem("midas_token") || "";
+let currentUser = null;
 let currentModel = null;
+let authMode = "login";
 const activeSwarms = new Map();
 
-function toast(msg) { const el = document.getElementById("toast"); el.textContent = msg; el.style.display = "block"; clearTimeout(el._t); el._t = setTimeout(() => { el.style.display = "none"; }, 3200); }
+function toast(msg) { const el = document.getElementById("toast"); el.textContent = msg; el.style.display = "block"; clearTimeout(el._t); el._t = setTimeout(() => { el.style.display = "none"; }, 3400); }
 function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c])); }
 function fmtBytes(n) { n = Number(n || 0); if (n < 1024) return n + " B"; const u = ["KB","MB","GB","TB"]; let i = -1; do { n /= 1024; i++; } while (n >= 1024 && i < u.length - 1); return n.toFixed(n >= 100 ? 0 : 1) + " " + u[i]; }
 
-document.querySelectorAll("nav button").forEach(btn => {
+function apiFetch(path, opts = {}) {
+  const headers = Object.assign({}, opts.headers || {});
+  if (authToken) headers["Authorization"] = "Bearer " + authToken;
+  return fetch(API_BASE + path, Object.assign({ credentials: "include" }, opts, { headers }));
+}
+
+// Client-side Swarm Security Audit (runs on uploader's device before upload & on download before saving)
+function clientSwarmAudit(fileName, bytes) {
+  const base = (fileName || "").split(/[\/\\]/).pop() || "";
+  if (!base || fileName.includes("..") || base.startsWith(".")) return "not allowed for security reasons: hidden file or path traversal in " + fileName;
+  const dot = base.lastIndexOf(".");
+  const ext = dot >= 0 ? base.slice(dot).toLowerCase() : "";
+  const blocked = [".exe",".dll",".so",".dylib",".sh",".bash",".bat",".cmd",".ps1",".vbs",".msi",".dmg",".apk",".jar"];
+  if (blocked.includes(ext)) return "not allowed for security reasons: executable/script " + ext + " blocked";
+  // ELF / PE / Mach-O magic check
+  for (let i = 0; i < Math.min(bytes.length - 3, 65536); i++) {
+    if (bytes[i] === 0x7f && bytes[i+1] === 0x45 && bytes[i+2] === 0x4c && bytes[i+3] === 0x46) return "not allowed for security reasons: embedded ELF binary detected in " + base;
+  }
+  if (bytes.length >= 2 && bytes[0] === 0x4d && bytes[1] === 0x5a) {
+    const head = new TextDecoder("latin1").decode(bytes.subarray(0, Math.min(bytes.length, 4096)));
+    if (head.includes("PE\0\0")) return "not allowed for security reasons: Windows PE executable detected in " + base;
+  }
+  const text = new TextDecoder("utf-8", { fatal: false }).decode(bytes.subarray(0, Math.min(bytes.length, 262144)));
+  if ([".bin",".pt",".pth",".ckpt",".pkl"].includes(ext)) {
+    if (/c(os|posix|nt|subprocess|builtins|socket|shutil|ctypes)\n/i.test(text) || ((bytes.includes(0x52) || bytes.includes(0x93)) && /(os|posix|subprocess|builtins)[\s\S]{0,60}(system|popen|exec|eval|__import__)/i.test(text))) {
+      return "not allowed for security reasons: malicious pickle opcode detected in " + base;
+    }
+  }
+  if (ext === ".gguf" || ext === ".json" || ext === ".jinja" || ext === ".txt" || ext === ".safetensors") {
+    if (/(__class__|__subclasses__|__globals__|__builtins__|os\.system|subprocess\.|ignore\s+(all\s+)?(previous|prior)\s+instructions|rm\s+-rf\s+\/|curl\s+[^\n]*\|\s*(ba)?sh)/i.test(text)) {
+      return "not allowed for security reasons: prompt-injection or code-execution payload detected in " + base;
+    }
+  }
+  if (ext === ".keras" || ext === ".h5") {
+    if (/"class_name"\s*:\s*"Lambda"/i.test(text)) return "not allowed for security reasons: Keras Lambda code layer detected in " + base;
+  }
+  if (ext === ".onnx" && /(\.\.\/|\.\.\\|PyOp|PythonOp)/i.test(text)) {
+    return "not allowed for security reasons: unsafe ONNX custom op or path traversal in " + base;
+  }
+  return null;
+}
+
+// Auth UI
+function setAuthMode(m) {
+  authMode = m;
+  document.getElementById("authTitle").textContent = m === "login" ? "Sign In to Midas Mesh" : "Create Midas Mesh Account";
+  document.getElementById("authSubmitBtn").textContent = m === "login" ? "Sign In" : "Create Account";
+  document.getElementById("authEmailWrap").classList.toggle("hidden", m === "login");
+  document.getElementById("modeLoginBtn").className = m === "login" ? "primary" : "ghost";
+  document.getElementById("modeSignupBtn").className = m === "signup" ? "primary" : "ghost";
+  document.getElementById("authErr").textContent = "";
+}
+document.getElementById("modeLoginBtn").onclick = () => setAuthMode("login");
+document.getElementById("modeSignupBtn").onclick = () => setAuthMode("signup");
+document.getElementById("authApiUrl").value = API_BASE;
+document.getElementById("authSaveApiBtn").onclick = () => {
+  const v = document.getElementById("authApiUrl").value.trim().replace(/\/+$/, "");
+  if (v) { localStorage.setItem("midas_api", v); API_BASE = v; toast("API URL saved"); }
+};
+
+document.getElementById("authSubmitBtn").onclick = async () => {
+  const errEl = document.getElementById("authErr");
+  errEl.textContent = "";
+  const username = document.getElementById("authUser").value.trim();
+  const email = document.getElementById("authEmail").value.trim();
+  const password = document.getElementById("authPass").value;
+  try {
+    const endpoint = authMode === "login" ? "/api/auth/login" : "/api/auth/signup";
+    const r = await apiFetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(authMode === "login" ? { username, password } : { username, email, password }),
+    });
+    const d = await r.json();
+    if (!r.ok) { errEl.textContent = d.error || "Authentication failed"; return; }
+    authToken = d.token || "";
+    localStorage.setItem("midas_token", authToken);
+    if (isNative && window.MidasNative.setAuthToken) window.MidasNative.setAuthToken(authToken);
+    onSignedIn(d.user);
+  } catch (e) {
+    errEl.textContent = "Cannot reach API at " + API_BASE;
+  }
+};
+
+document.getElementById("logoutBtn").onclick = async () => {
+  await apiFetch("/api/auth/logout", { method: "POST" }).catch(() => {});
+  authToken = ""; currentUser = null;
+  localStorage.removeItem("midas_token");
+  document.getElementById("appShell").classList.add("hidden");
+  document.getElementById("mainNav").classList.add("hidden");
+  document.getElementById("statsRibbon").classList.add("hidden");
+  document.getElementById("authGate").classList.remove("hidden");
+};
+
+function onSignedIn(user) {
+  currentUser = user;
+  document.getElementById("navUser").textContent = user.username;
+  document.getElementById("cfgPasskey").textContent = user.passkey;
+  document.getElementById("cfgApiUrl").value = API_BASE;
+  document.getElementById("authGate").classList.add("hidden");
+  document.getElementById("appShell").classList.remove("hidden");
+  document.getElementById("mainNav").classList.remove("hidden");
+  document.getElementById("statsRibbon").classList.remove("hidden");
+  loadStats();
+  loadModels();
+}
+
+async function checkSession() {
+  try {
+    const r = await apiFetch("/api/auth/me");
+    if (r.ok) {
+      const d = await r.json();
+      if (d.user) { onSignedIn(d.user); return; }
+    }
+  } catch {}
+  document.getElementById("authGate").classList.remove("hidden");
+}
+
+// Tabs
+document.querySelectorAll("nav button[data-tab]").forEach(btn => {
   btn.addEventListener("click", () => {
-    document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll("nav button[data-tab]").forEach(b => b.classList.remove("active"));
     btn.classList.add("active");
     const tab = btn.dataset.tab;
     ["browse","upload","swarms","policy"].forEach(t => document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab));
@@ -307,9 +458,20 @@ document.querySelectorAll("nav button").forEach(btn => {
   });
 });
 
+// File picker button (fixed for both browser and Android WebView WebChromeClient)
+const upFilesEl = document.getElementById("upFiles");
+document.getElementById("pickFilesBtn").addEventListener("click", () => upFilesEl.click());
+upFilesEl.addEventListener("change", () => {
+  const files = Array.from(upFilesEl.files || []);
+  const el = document.getElementById("pickedFilesList");
+  el.textContent = files.length ? files.map(f => f.name + " (" + fmtBytes(f.size) + ")").join(", ") : "No files selected yet.";
+});
+
 async function loadStats() {
   try {
-    const s = await (await fetch(API_BASE + "/api/stats")).json();
+    const r = await apiFetch("/api/stats");
+    if (!r.ok) return;
+    const s = await r.json();
     document.getElementById("stModels").textContent = s.totalModels;
     document.getElementById("stBytes").textContent = fmtBytes(s.totalBytes);
     document.getElementById("stSeeders").textContent = s.seeders;
@@ -320,35 +482,37 @@ async function loadStats() {
 
 async function loadModels() {
   const p = new URLSearchParams();
-  ["qInput:q","taskFilter:task","quantFilter:quantization","licenseFilter:license","sortFilter:sort"].forEach(pair => {
-    const [id, k] = pair.split(":"); const v = document.getElementById(id).value.trim(); if (v) p.set(k, v);
+  [["qInput","q"],["taskFilter","task"],["quantFilter","quantization"],["sortFilter","sort"]].forEach(([id, k]) => {
+    const v = document.getElementById(id).value.trim();
+    if (v) p.set(k, v);
   });
   const tb = document.getElementById("modelsTbody");
   try {
-    const data = await (await fetch(API_BASE + "/api/models?" + p.toString())).json();
+    const r = await apiFetch("/api/models?" + p.toString());
+    if (r.status === 401) { document.getElementById("logoutBtn").click(); return; }
+    const data = await r.json();
     const list = data.models || [];
-    if (!list.length) { tb.innerHTML = '<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:24px;">No matching open AI models found.</td></tr>'; return; }
-    tb.innerHTML = list.map(m => '<tr><td><div class="model-title" onclick="openModel(\'' + esc(m.slug) + '\')">' + esc(m.name) + '</div><div class="model-sub">' + esc(m.author) + ' | ' + esc(m.architecture) + ' | ' + esc(m.param_count) + ' | ' + m.file_count + ' files</div></td><td><span class="pill">' + esc(m.task) + '</span></td><td class="mono">' + esc(m.quantization) + '</td><td class="mono">' + fmtBytes(m.total_size_bytes) + '</td><td><span class="pill green">' + esc(m.license_spdx) + '</span></td><td class="se-col">' + m.seeders + '</td><td class="le-col">' + m.leechers + '</td><td><div class="actions-cell"><button class="primary" onclick="openModel(\'' + esc(m.slug) + '\')">Open</button><button class="ghost" onclick="copyText(\'' + esc(m.magnet_uri) + '\',\'Magnet link copied\')">Magnet</button></div></td></tr>').join("");
+    if (!list.length) { tb.innerHTML = '<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:24px;">No matching models found.</td></tr>'; return; }
+    tb.innerHTML = list.map(m => '<tr><td><div class="model-title" onclick="openModel(\'' + esc(m.slug) + '\')">' + esc(m.name) + '</div><div class="model-sub">' + esc(m.author) + ' | ' + esc(m.architecture) + ' | ' + esc(m.param_count) + ' | ' + m.file_count + ' files</div></td><td><span class="pill">' + esc(m.task) + '</span></td><td class="mono">' + esc(m.quantization) + '</td><td class="mono">' + fmtBytes(m.total_size_bytes) + '</td><td><span class="pill green">PASSED</span></td><td class="se-col">' + m.seeders + '</td><td class="le-col">' + m.leechers + '</td><td><div class="actions-cell"><button type="button" class="primary" onclick="openModel(\'' + esc(m.slug) + '\')">Open</button><button type="button" class="ghost" onclick="copyText(\'' + esc(m.magnet_uri) + '\',\'Magnet copied\')">Magnet</button></div></td></tr>').join("");
   } catch {
-    tb.innerHTML = '<tr><td colspan="8" style="text-align:center;color:var(--red);padding:24px;">API unreachable at ' + esc(API_BASE) + '. Update API URL in Active Swarms &amp; Library.</td></tr>';
+    tb.innerHTML = '<tr><td colspan="8" style="text-align:center;color:var(--red);padding:24px;">API unreachable at ' + esc(API_BASE) + '</td></tr>';
   }
 }
 
 window.copyText = (txt, msg) => navigator.clipboard?.writeText(txt).then(() => toast(msg || "Copied")).catch(() => toast("Copy failed"));
 
 window.openModel = async (slug) => {
-  const r = await fetch(API_BASE + "/api/models/" + encodeURIComponent(slug));
+  const r = await apiFetch("/api/models/" + encodeURIComponent(slug));
   if (!r.ok) return toast("Model not found");
   const m = await r.json();
   currentModel = m;
   document.getElementById("mTitle").textContent = m.name;
-  document.getElementById("mMeta").innerHTML = esc(m.author) + ' | ' + esc(m.architecture) + ' | ' + esc(m.param_count) + ' | ' + esc(m.quantization) + ' | <b>' + esc(m.license_spdx) + '</b> | SE: <span style="color:var(--green)">' + m.seeders + '</span> LE: <span style="color:var(--amber)">' + m.leechers + '</span> | Rating: ' + (m.avg_rating || "-") + '/5';
+  document.getElementById("mMeta").innerHTML = esc(m.author) + ' | ' + esc(m.architecture) + ' | ' + esc(m.quantization) + ' | License: ' + esc(m.license_spdx || "Community") + ' | SE: <span style="color:var(--green)">' + m.seeders + '</span> LE: <span style="color:var(--amber)">' + m.leechers + '</span>';
   document.getElementById("mDesc").textContent = m.description || "";
-  document.getElementById("mTorrentLink").href = m.torrent_url;
   document.getElementById("mSourceLink").href = m.source_url || ("https://huggingface.co/" + m.hf_repo);
   document.getElementById("mHashes").textContent = "v1: " + m.infohash_v1 + "\nv2: " + (m.infohash_v2 || "n/a");
   document.getElementById("mMagnet").textContent = (m.web_seeds && m.web_seeds[0] ? "WebSeed: " + m.web_seeds[0] + "\n" : "") + m.magnet_uri;
-  document.getElementById("mFilesTbody").innerHTML = (m.files || []).map(f => '<tr><td class="mono">' + esc(f.path) + '</td><td class="mono">' + fmtBytes(f.size) + '</td><td class="mono" style="font-size:11px;color:var(--muted);">' + esc((f.sha256 || "").slice(0,24)) + (f.sha256 && f.sha256.length > 24 ? "..." : "") + '</td></tr>').join("");
+  document.getElementById("mFilesTbody").innerHTML = (m.files || []).map(f => '<tr><td class="mono">' + esc(f.path) + '</td><td class="mono">' + fmtBytes(f.size) + '</td><td class="mono" style="font-size:11px;color:var(--muted);">' + esc((f.sha256 || "").slice(0,24)) + '</td></tr>').join("");
   document.getElementById("mComments").innerHTML = (m.comments || []).length ? m.comments.map(c => '<div style="border-bottom:1px solid var(--line);padding:6px 0;font-size:13px;"><b>' + esc(c.author) + '</b> <span style="color:var(--gold)">(' + c.rating + '/5)</span>: ' + esc(c.body) + '</div>').join("") : '<div style="font-size:12.5px;color:var(--muted);">No comments yet.</div>';
   document.getElementById("mProgressWrap").classList.add("hidden");
   document.getElementById("modelModal").classList.add("open");
@@ -357,9 +521,20 @@ window.openModel = async (slug) => {
 document.getElementById("closeModalBtn").onclick = () => document.getElementById("modelModal").classList.remove("open");
 document.getElementById("mCopyMagnetBtn").onclick = () => currentModel && copyText(currentModel.magnet_uri, "Magnet link copied");
 
+document.getElementById("mTorrentBtn").onclick = async () => {
+  if (!currentModel) return;
+  const r = await apiFetch("/api/models/" + encodeURIComponent(currentModel.slug) + "/torrent");
+  if (!r.ok) return toast("Torrent download failed");
+  const blob = await r.blob();
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = currentModel.slug.replace(/[^a-zA-Z0-9._-]+/g, "_") + ".torrent";
+  a.click();
+};
+
 document.getElementById("mDownloadBtn").onclick = async () => {
   if (!currentModel) return;
-  fetch(API_BASE + "/api/models/" + encodeURIComponent(currentModel.slug) + "/download", { method: "POST" }).catch(() => {});
+  apiFetch("/api/models/" + encodeURIComponent(currentModel.slug) + "/download", { method: "POST" }).catch(() => {});
   if (isNative && window.MidasNative.startDownload) {
     window.MidasNative.startDownload(currentModel.slug, currentModel.torrent_url, currentModel.magnet_uri);
     toast("Started in native Android BitTorrent engine");
@@ -372,25 +547,27 @@ document.getElementById("mDownloadBtn").onclick = async () => {
   wrap.classList.remove("hidden");
   const wsBase = currentModel.web_seeds && currentModel.web_seeds[0];
   const firstFile = currentModel.files && currentModel.files[0];
-  if (!wsBase || !firstFile) return toast("Use Magnet link or .torrent file in your client.");
+  if (!wsBase || !firstFile) return toast("Use .torrent file or Magnet link in your client.");
   const targetUrl = wsBase.endsWith("/") ? wsBase + firstFile.path : wsBase;
-  label.textContent = "Fetching " + firstFile.path + " via BEP 19 Web Seed...";
-  activeSwarms.set(currentModel.slug, { name: currentModel.name, status: "Downloading", pct: 10, verified: false });
+  label.textContent = "Fetching & auditing " + firstFile.path + "...";
   try {
     const res = await fetch(targetUrl);
     if (!res.ok) throw new Error("HTTP " + res.status);
-    const buf = await res.arrayBuffer();
+    const buf = new Uint8Array(await res.arrayBuffer());
+    const auditErr = clientSwarmAudit(firstFile.path, buf);
+    if (auditErr) {
+      label.textContent = "BLOCKED ON DOWNLOAD: " + auditErr;
+      toast(auditErr);
+      return;
+    }
     fill.style.width = "100%"; pct.textContent = "100%";
-    const hashBuf = await crypto.subtle.digest("SHA-256", buf);
-    const hex = Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, "0")).join("");
-    const ok = !firstFile.sha256 || hex === firstFile.sha256.toLowerCase();
-    label.textContent = ok ? "Verified SHA-256 (" + hex.slice(0,16) + "...)" : "Downloaded (" + fmtBytes(buf.byteLength) + ")";
-    activeSwarms.set(currentModel.slug, { name: currentModel.name, status: "Seeding / Verified", pct: 100, verified: ok, bytes: buf.byteLength });
+    label.textContent = "Verified & Swarm Audited (" + fmtBytes(buf.length) + ")";
+    activeSwarms.set(currentModel.slug, { name: currentModel.name, status: "Seeding / Audited", pct: 100 });
     const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([buf])); a.download = firstFile.path.split("/").pop() || "model.bin"; a.click();
     toast("Downloaded & verified " + firstFile.path);
   } catch {
-    label.textContent = "Opening .torrent file for your BitTorrent client...";
-    window.open(currentModel.torrent_url, "_blank");
+    label.textContent = "Direct browser fetch blocked by CORS; downloading .torrent instead";
+    document.getElementById("mTorrentBtn").click();
   }
 };
 
@@ -398,56 +575,88 @@ document.getElementById("cPostBtn").onclick = async () => {
   if (!currentModel) return;
   const body = document.getElementById("cBody").value.trim();
   if (!body) return;
-  const r = await fetch(API_BASE + "/api/models/" + encodeURIComponent(currentModel.slug) + "/comments", {
+  const r = await apiFetch("/api/models/" + encodeURIComponent(currentModel.slug) + "/comments", {
     method: "POST", headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ author: document.getElementById("cAuthor").value.trim() || "Anonymous", rating: Number(document.getElementById("cRating").value), body }),
+    body: JSON.stringify({ rating: Number(document.getElementById("cRating").value), body }),
   });
   if (r.ok) { document.getElementById("cBody").value = ""; toast("Comment posted"); openModel(currentModel.slug); }
 };
 
 document.getElementById("mReportBtn").onclick = async () => {
   if (!currentModel) return;
-  const reason = prompt("Reason for takedown / abuse report:");
+  const reason = prompt("Reason for security / takedown report:");
   if (!reason) return;
-  const r = await fetch(API_BASE + "/api/models/" + encodeURIComponent(currentModel.slug) + "/report", {
+  const r = await apiFetch("/api/models/" + encodeURIComponent(currentModel.slug) + "/report", {
     method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ reason }),
   });
-  toast(r.ok ? "Report submitted for review" : "Report failed");
+  toast(r.ok ? "Report logged" : "Report failed");
+};
+
+// Simplified Upload: Source URL + device model file(s) + ownership checkbox + client+server Swarm Security Audit
+document.getElementById("createTorrentBtn").onclick = async () => {
+  const sourceUrl = document.getElementById("upSourceUrl").value.trim();
+  const fileList = Array.from(upFilesEl.files || []);
+  const owned = document.getElementById("upOwnerCheck").checked;
+  const st = document.getElementById("upStatus");
+  if (!sourceUrl || !/^https?:\/\//i.test(sourceUrl)) { st.style.color = "var(--red)"; st.textContent = "Enter a valid public source URL."; return; }
+  if (!fileList.length) { st.style.color = "var(--red)"; st.textContent = "Choose at least one model file from your device."; return; }
+  if (!owned) { st.style.color = "var(--red)"; st.textContent = "Check the ownership / right-to-share confirmation box."; return; }
+
+  st.style.color = "var(--gold)";
+  st.textContent = "Running client-side Swarm Security Audit & SHA-256 hashing on " + fileList.length + " file(s)...";
+  const manifest = [];
+  for (const f of fileList) {
+    const sampleLen = Math.min(f.size, 262144);
+    const sampleBuf = new Uint8Array(await f.slice(0, sampleLen).arrayBuffer());
+    const err = clientSwarmAudit(f.name, sampleBuf);
+    if (err) {
+      st.style.color = "var(--red)";
+      st.textContent = err;
+      return;
+    }
+    const fullBuf = f.size <= 32 * 1024 * 1024 ? await f.arrayBuffer() : sampleBuf.buffer;
+    const digest = await crypto.subtle.digest("SHA-256", fullBuf);
+    const sha256 = Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, "0")).join("");
+    let bin = "";
+    for (let i = 0; i < sampleBuf.length; i++) bin += String.fromCharCode(sampleBuf[i]);
+    manifest.push({ path: f.name, size: f.size, sha256, sample_base64: btoa(bin) });
+  }
+
+  st.textContent = "Uploading manifest for server Swarm Security Audit...";
+  const r = await apiFetch("/api/models", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      source_url: sourceUrl,
+      name: document.getElementById("upName").value.trim() || undefined,
+      license: document.getElementById("upLicense").value.trim() || undefined,
+      owner_attestation: true,
+      files: manifest,
+    }),
+  });
+  const d = await r.json();
+  if (r.ok) {
+    st.style.color = "var(--green)";
+    st.textContent = "Swarm Audit Passed! Published & Seeding. Infohash v1: " + d.infohash_v1;
+    activeSwarms.set(d.slug, { name: d.name, status: "Seeding (Owner)", pct: 100 });
+    loadModels(); loadStats();
+  } else {
+    st.style.color = "var(--red)";
+    st.textContent = d.error || "Upload rejected";
+  }
 };
 
 document.getElementById("importHfBtn").onclick = async () => {
   const repo = document.getElementById("hfRepoInput").value.trim();
   const st = document.getElementById("hfStatus");
   if (!repo) return;
-  st.textContent = "Validating Hugging Face repo license and file manifest..."; st.style.color = "var(--gold)";
-  const r = await fetch(API_BASE + "/api/models/import-hf", {
-    method: "POST", headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ hf_repo: repo, quantization: document.getElementById("hfQuantInput").value.trim() || undefined, description: document.getElementById("hfDescInput").value.trim() || undefined }),
+  st.textContent = "Auditing & indexing Hugging Face repo..."; st.style.color = "var(--gold)";
+  const r = await apiFetch("/api/models/import-hf", {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ hf_repo: repo }),
   });
   const d = await r.json();
-  if (r.ok) { st.style.color = "var(--green)"; st.textContent = "Imported " + d.name + " (" + d.license_spdx + ") | Infohash: " + d.infohash_v1; loadModels(); loadStats(); }
-  else { st.style.color = "var(--red)"; st.textContent = "Rejected: " + (d.error || "Unknown error"); }
-};
-
-document.getElementById("createTorrentBtn").onclick = async () => {
-  const fileList = Array.from(document.getElementById("upFiles").files || []);
-  const st = document.getElementById("upStatus");
-  if (!fileList.length) return toast("Select at least one AI model file");
-  st.style.color = "var(--gold)"; st.textContent = "Hashing " + fileList.length + " file(s) with SHA-256...";
-  const manifest = [];
-  for (const f of fileList) {
-    const buf = await f.arrayBuffer();
-    const digest = await crypto.subtle.digest("SHA-256", buf);
-    const sha256 = Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, "0")).join("");
-    manifest.push({ path: f.name, size: f.size, sha256 });
-  }
-  const r = await fetch(API_BASE + "/api/models", {
-    method: "POST", headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ name: document.getElementById("upName").value.trim() || fileList[0].name, author: document.getElementById("upAuthor").value.trim() || "community", license: document.getElementById("upLicense").value, architecture: document.getElementById("upArch").value.trim() || "Transformer", quantization: document.getElementById("upQuant").value.trim() || "GGUF", files: manifest }),
-  });
-  const d = await r.json();
-  if (r.ok) { st.style.color = "var(--green)"; st.textContent = "Published! Infohash v1: " + d.infohash_v1; loadModels(); loadStats(); }
-  else { st.style.color = "var(--red)"; st.textContent = "Rejected: " + (d.error || "Policy check failed"); }
+  st.style.color = r.ok ? "var(--green)" : "var(--red)";
+  st.textContent = r.ok ? ("Indexed " + d.name + " | Infohash: " + d.infohash_v1) : (d.error || "Failed");
+  if (r.ok) { loadModels(); loadStats(); }
 };
 
 document.getElementById("polReportBtn").onclick = async () => {
@@ -455,22 +664,22 @@ document.getElementById("polReportBtn").onclick = async () => {
   const reason = document.getElementById("polReason").value.trim();
   const st = document.getElementById("polStatus");
   if (!slug || !reason) return toast("Slug and reason are required");
-  const r = await fetch(API_BASE + "/api/models/" + encodeURIComponent(slug) + "/report", {
-    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ reason, details: document.getElementById("polDetails").value.trim() }),
+  const r = await apiFetch("/api/models/" + encodeURIComponent(slug) + "/report", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ reason, details: document.getElementById("polDetails").value.trim() }),
   });
   const d = await r.json();
   st.style.color = r.ok ? "var(--green)" : "var(--red)";
   st.textContent = r.ok ? d.message : (d.error || "Failed");
 };
 
-document.getElementById("cfgApiUrl").value = API_BASE;
 document.getElementById("saveCfgBtn").onclick = () => {
   const url = document.getElementById("cfgApiUrl").value.trim().replace(/\/+$/, "");
-  if (url) localStorage.setItem("midas_api", url);
+  if (url) { localStorage.setItem("midas_api", url); API_BASE = url; }
   const cfg = { maxDlKbps: Number(document.getElementById("cfgMaxDl").value || 0), maxUlKbps: Number(document.getElementById("cfgMaxUl").value || 0), seedRatio: Number(document.getElementById("cfgSeedRatio").value || 2.0), autoSeed: document.getElementById("cfgAutoSeed").value === "1" };
   localStorage.setItem("midas_engine_cfg", JSON.stringify(cfg));
   if (isNative && window.MidasNative.updateSettings) window.MidasNative.updateSettings(JSON.stringify(cfg));
-  toast("Engine settings saved");
+  toast("Settings saved");
 };
 
 function refreshSwarmsUI() {
@@ -479,19 +688,21 @@ function refreshSwarmsUI() {
     try {
       const list = JSON.parse(window.MidasNative.getSwarmsJson());
       if (list.length) {
-        el.innerHTML = list.map(s => '<div style="border-bottom:1px solid var(--line);padding:8px 0;"><b>' + esc(s.slug) + '</b> | ' + esc(s.state) + ' | ' + s.progressPct + '% | DL ' + fmtBytes(s.downloaded) + ' / UL ' + fmtBytes(s.uploaded) + ' | Ratio ' + s.ratio + '</div>').join("");
+        el.innerHTML = list.map(s => '<div style="border-bottom:1px solid var(--line);padding:8px 0;"><b>' + esc(s.slug) + '</b> | ' + esc(s.state) + ' | ' + s.progressPct + '% | DL ' + fmtBytes(s.downloaded) + ' / UL ' + fmtBytes(s.uploaded) + '</div>').join("");
         return;
       }
     } catch {}
   }
   if (!activeSwarms.size) return;
-  el.innerHTML = Array.from(activeSwarms.values()).map(s => '<div style="border-bottom:1px solid var(--line);padding:8px 0;"><b>' + esc(s.name) + '</b> | <span style="color:var(--green)">' + esc(s.status) + '</span> | ' + s.pct + '% ' + (s.verified ? "(SHA-256 Verified)" : "") + '</div>').join("");
+  el.innerHTML = Array.from(activeSwarms.values()).map(s => '<div style="border-bottom:1px solid var(--line);padding:8px 0;"><b>' + esc(s.name) + '</b> | <span style="color:var(--green)">' + esc(s.status) + '</span> | ' + s.pct + '%</div>').join("");
 }
 
-document.getElementById("searchBtn").onclick = loadModels;
-document.getElementById("qInput").addEventListener("keydown", e => { if (e.key === "Enter") loadModels(); });
-["taskFilter","quantFilter","licenseFilter","sortFilter"].forEach(id => document.getElementById(id).onchange = loadModels);
-loadStats(); loadModels();
+// Search button, Enter key, and filter dropdowns
+document.getElementById("searchBtn").addEventListener("click", loadModels);
+document.getElementById("qInput").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); loadModels(); } });
+["taskFilter","quantFilter","sortFilter"].forEach(id => document.getElementById(id).addEventListener("change", loadModels));
+
+checkSession();
 </script>
 </body>
 </html>

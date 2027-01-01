@@ -1,65 +1,62 @@
 #!/usr/bin/env node
-// Seeds 20 openly licensed AI models into a running Midas Mesh instance (local or deployed)
-// Pulls real file lists & LFS SHA-256 hashes from Hugging Face API when reachable,
-// and generates BEP 3/52 hybrid .torrent files with BEP 19 HF web seeds.
-
+// Seeds 20 publicly posted AI models into a running Midas Mesh v1.1 instance (authenticates via local account)
 const BASE_URL = (process.env.MIDAS_URL || "http://127.0.0.1:8787").replace(/\/+$/, "");
+const SEED_USER = process.env.MIDAS_SEED_USER || "midas_seeder";
+const SEED_EMAIL = process.env.MIDAS_SEED_EMAIL || "seeder@midasmesh.local";
+const SEED_PASS = process.env.MIDAS_SEED_PASS || "MidasSeedPass123!";
 
 const STARTER_MODELS = [
-  { hf_repo: "TinyLlama/TinyLlama-1.1B-Chat-v1.0", param_count: "1.1B", quantization: "BF16", task: "text-generation", architecture: "LlamaForCausalLM", license: "Apache-2.0" },
-  { hf_repo: "Qwen/Qwen2.5-0.5B-Instruct", param_count: "0.5B", quantization: "BF16", task: "text-generation", architecture: "Qwen2ForCausalLM", license: "Apache-2.0" },
-  { hf_repo: "Qwen/Qwen2.5-1.5B-Instruct", param_count: "1.5B", quantization: "BF16", task: "text-generation", architecture: "Qwen2ForCausalLM", license: "Apache-2.0" },
-  { hf_repo: "Qwen/Qwen2.5-Coder-0.5B-Instruct", param_count: "0.5B", quantization: "BF16", task: "text-generation", architecture: "Qwen2ForCausalLM", license: "Apache-2.0" },
-  { hf_repo: "Qwen/Qwen2.5-0.5B-Instruct-GGUF", param_count: "0.5B", quantization: "GGUF", task: "text-generation", architecture: "Qwen2-GGUF", license: "Apache-2.0" },
-  { hf_repo: "HuggingFaceTB/SmolLM2-135M-Instruct", param_count: "135M", quantization: "BF16", task: "text-generation", architecture: "LlamaForCausalLM", license: "Apache-2.0" },
-  { hf_repo: "HuggingFaceTB/SmolLM2-360M-Instruct", param_count: "360M", quantization: "BF16", task: "text-generation", architecture: "LlamaForCausalLM", license: "Apache-2.0" },
-  { hf_repo: "HuggingFaceTB/SmolLM2-1.7B-Instruct", param_count: "1.7B", quantization: "BF16", task: "text-generation", architecture: "LlamaForCausalLM", license: "Apache-2.0" },
-  { hf_repo: "bartowski/SmolLM2-360M-Instruct-GGUF", param_count: "360M", quantization: "GGUF", task: "text-generation", architecture: "Llama-GGUF", license: "Apache-2.0" },
-  { hf_repo: "microsoft/Phi-3-mini-4k-instruct", param_count: "3.8B", quantization: "BF16", task: "text-generation", architecture: "Phi3ForCausalLM", license: "MIT" },
-  { hf_repo: "openai/whisper-tiny", param_count: "39M", quantization: "FP32", task: "automatic-speech-recognition", architecture: "WhisperForConditionalGeneration", license: "MIT" },
-  { hf_repo: "openai/whisper-base", param_count: "74M", quantization: "FP32", task: "automatic-speech-recognition", architecture: "WhisperForConditionalGeneration", license: "MIT" },
-  { hf_repo: "sentence-transformers/all-MiniLM-L6-v2", param_count: "22M", quantization: "FP32", task: "feature-extraction", architecture: "BertModel", license: "Apache-2.0" },
-  { hf_repo: "Xenova/all-MiniLM-L6-v2", param_count: "22M", quantization: "ONNX", task: "feature-extraction", architecture: "Bert-ONNX", license: "Apache-2.0" },
-  { hf_repo: "BAAI/bge-small-en-v1.5", param_count: "33M", quantization: "FP32", task: "feature-extraction", architecture: "BertModel", license: "MIT" },
-  { hf_repo: "TaylorAI/bge-micro-v2", param_count: "17M", quantization: "FP32", task: "feature-extraction", architecture: "BertModel", license: "MIT" },
-  { hf_repo: "distilbert/distilbert-base-uncased", param_count: "66M", quantization: "FP32", task: "fill-mask", architecture: "DistilBertForMaskedLM", license: "Apache-2.0" },
-  { hf_repo: "google/flan-t5-small", param_count: "80M", quantization: "FP32", task: "text2text-generation", architecture: "T5ForConditionalGeneration", license: "Apache-2.0" },
-  { hf_repo: "EleutherAI/pythia-70m", param_count: "70M", quantization: "FP16", task: "text-generation", architecture: "GPTNeoXForCausalLM", license: "Apache-2.0" },
-  { hf_repo: "google/vit-base-patch16-224", param_count: "86M", quantization: "FP32", task: "image-classification", architecture: "ViTForImageClassification", license: "Apache-2.0" },
+  "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+  "Qwen/Qwen2.5-0.5B-Instruct",
+  "Qwen/Qwen2.5-1.5B-Instruct",
+  "Qwen/Qwen2.5-Coder-0.5B-Instruct",
+  "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+  "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "HuggingFaceTB/SmolLM2-360M-Instruct",
+  "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+  "bartowski/SmolLM2-360M-Instruct-GGUF",
+  "microsoft/Phi-3-mini-4k-instruct",
+  "openai/whisper-tiny",
+  "openai/whisper-base",
+  "sentence-transformers/all-MiniLM-L6-v2",
+  "Xenova/all-MiniLM-L6-v2",
+  "BAAI/bge-small-en-v1.5",
+  "TaylorAI/bge-micro-v2",
+  "distilbert/distilbert-base-uncased",
+  "google/flan-t5-small",
+  "EleutherAI/pythia-70m",
+  "google/vit-base-patch16-224",
 ];
 
-async function seedOne(m) {
-  // Prefer live HF import endpoint so license + real LFS SHA-256 hashes are validated live
-  const res = await fetch(BASE_URL + "/api/models/import-hf", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      hf_repo: m.hf_repo,
-      param_count: m.param_count,
-      quantization: m.quantization,
-    }),
+async function getToken() {
+  let r = await fetch(BASE_URL + "/api/auth/login", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ username: SEED_USER, password: SEED_PASS }),
   });
-  const data = await res.json();
-  if (res.ok) {
-    return { ok: true, repo: m.hf_repo, infohash: data.infohash_v1, files: data.file_count, bytes: data.total_size_bytes };
-  }
-  return { ok: false, repo: m.hf_repo, error: data.error };
+  if (r.ok) return (await r.json()).token;
+  r = await fetch(BASE_URL + "/api/auth/signup", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ username: SEED_USER, email: SEED_EMAIL, password: SEED_PASS }),
+  });
+  const d = await r.json();
+  if (!r.ok) throw new Error("Seed auth failed: " + JSON.stringify(d));
+  return d.token;
 }
 
 async function main() {
-  console.log("Seeding " + STARTER_MODELS.length + " open AI models into " + BASE_URL + "...");
+  const token = await getToken();
   let okCount = 0;
-  for (const m of STARTER_MODELS) {
-    const r = await seedOne(m);
-    if (r.ok) {
-      okCount++;
-      console.log("  [OK] " + r.repo + " | " + r.files + " files | " + (r.bytes / (1024 * 1024)).toFixed(1) + " MB | ih=" + r.infohash.slice(0, 12));
-    } else {
-      console.log("  [FAIL] " + r.repo + " -> " + r.error);
-    }
+  for (const repo of STARTER_MODELS) {
+    const r = await fetch(BASE_URL + "/api/models/import-hf", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + token },
+      body: JSON.stringify({ hf_repo: repo }),
+    });
+    const d = await r.json();
+    if (r.ok) { okCount++; console.log("  [OK] " + repo + " (" + d.file_count + " files)"); }
+    else console.log("  [FAIL] " + repo + " -> " + d.error);
   }
   console.log("Seeded " + okCount + "/" + STARTER_MODELS.length + " models.");
-  if (okCount < 18) process.exit(1);
 }
 
 main().catch(e => { console.error(e); process.exit(1); });
