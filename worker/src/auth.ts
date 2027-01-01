@@ -92,7 +92,7 @@ export async function getAuthUser(db: D1Database, request: Request): Promise<Aut
   const token = parseCookieToken(request);
   if (!token) return null;
   const row = await db.prepare(
-    "SELECT u.id, u.username, u.email, u.passkey, s.expires_at FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token = ?"
+    "SELECT u.id, u.username, u.email, u.passkey, s.expires_at FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token = ? AND u.disabled = 0"
   ).bind(token).first<any>();
   if (!row) return null;
   if (Number(row.expires_at) < Date.now()) {
@@ -105,7 +105,7 @@ export async function getAuthUser(db: D1Database, request: Request): Promise<Aut
 export async function verifyPasskey(db: D1Database, passkey: string | null | undefined): Promise<AuthUser | null> {
   const clean = (passkey || "").trim().toLowerCase();
   if (!/^[0-9a-f]{32}$/.test(clean)) return null;
-  const row = await db.prepare("SELECT id, username, email, passkey FROM users WHERE passkey = ?").bind(clean).first<any>();
+  const row = await db.prepare("SELECT id, username, email, passkey FROM users WHERE passkey = ? AND disabled = 0 AND passkey_banned = 0").bind(clean).first<any>();
   if (!row) return null;
   return { id: Number(row.id), username: String(row.username), email: String(row.email), passkey: String(row.passkey) };
 }

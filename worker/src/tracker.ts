@@ -12,6 +12,7 @@ interface HttpPeer {
   uploaded: number;
   downloaded: number;
   lastSeen: number;
+  userId?: number;
 }
 
 interface WsPeer {
@@ -19,6 +20,7 @@ interface WsPeer {
   ws: WebSocket;
   left: number;
   lastSeen: number;
+  userId?: number;
 }
 
 interface SwarmState {
@@ -65,6 +67,15 @@ function ipv4ToBytes(ip: string): Uint8Array | null {
 export class TrackerSwarm {
   private swarms = new Map<string, SwarmState>();
   private wsToPeer = new Map<WebSocket, { peerId: string; infoHashes: Set<string> }>();
+  private wsOwner = new Map<WebSocket, { userId: number; interval: number }>();
+  private kickedUntil = new Map<number, number>();
+
+  private isKicked(userId: number): boolean {
+    const until = this.kickedUntil.get(userId) || 0;
+    if (until > Date.now()) return true;
+    if (until) this.kickedUntil.delete(userId);
+    return false;
+  }
 
   constructor(private state: DurableObjectState, private env: any) {}
 
@@ -106,6 +117,50 @@ export class TrackerSwarm {
     const url = new URL(request.url);
     const path = url.pathname;
 
+    if (path === "/admin/peers") {
+      const torrents: any[] = [];
+      for (const [ih, swarm] of this.swarms) {
+        this.prune(swarm);
+        const peers: any[] = [];
+        for (const p of swarm.httpPeers.values()) peers.push({ type: "http", peerId: p.peerId, userId: p.userId || 0, ip: p.ip, port: p.port, seeder: p.left === 0, lastSeen: p.lastSeen });
+        for (const p of swarm.wsPeers.values()) peers.push({ type: "websocket", peerId: p.peerId, userId: p.userId || 0, ip: "", port: 0, seeder: p.left === 0, lastSeen: p.lastSeen });
+        if (peers.length) torrents.push({ infohash: ih, downloaded: swarm.completed, peers });
+      }
+      return Response.json({ torrents });
+    }
+    if (path === "/admin/kick") {
+      const body = await request.json() as any;
+      const userId = Number(body.userId);
+      let kicked = 0;
+      for (const swarm of this.swarms.values()) {
+        for (const [k, p] of swarm.httpPeers) if (p.userId === userId) { swarm.httpPeers.delete(k); kicked++; }
+        for (const [k, p] of swarm.wsPeers) if (p.userId === userId) { swarm.wsPeers.delete(k); kicked++; }
+      }
+      for (const [ws, owner] of this.wsOwner) {
+        if (owner.userId === userId) {
+          this.wsOwner.delete(ws);
+          this.wsToPeer.delete(ws);
+          try { ws.close(1008, "Disconnected by administrator"); } catch {}
+        }
+      }
+      if (Number(body.cooldownMs) > 0) this.kickedUntil.set(userId, Date.now() + Number(body.cooldownMs));
+      return Response.json({ ok: true, kicked });
+    }
+    if (path === "/admin/remove-torrent") {
+      const body = await request.json() as any;
+      const ih = String(body.infohash || "").toLowerCase();
+      const swarm = this.swarms.get(ih);
+      if (swarm) {
+        for (const p of swarm.wsPeers.values()) {
+          this.wsOwner.delete(p.ws);
+          this.wsToPeer.delete(p.ws);
+          try { p.ws.close(1008, "Torrent unavailable"); } catch {}
+        }
+        this.swarms.delete(ih);
+      }
+      return Response.json({ ok: true });
+    }
+
     if (path === "/ws" || request.headers.get("Upgrade") === "websocket") {
       return this.handleWebSocket(request);
     }
@@ -126,6 +181,11 @@ export class TrackerSwarm {
   }
 
   private handleAnnounce(request: Request, url: URL): Response {
+    const userId = Number(request.headers.get("X-Midas-User") || 0);
+    const announceInterval = Number(request.headers.get("X-Midas-Interval") || ANNOUNCE_INTERVAL);
+    if (userId && this.isKicked(userId)) {
+      return new Response(bencode({ "failure reason": "Disconnected by administrator. Try again later." }), { status: 403, headers: { "Content-Type": "text/plain" } });
+    }
     const rawQuery = url.search.startsWith("?") ? url.search.slice(1) : "";
     const ihBytes = extractRawParamBytes(rawQuery, "info_hash");
     const peerIdBytes = extractRawParamBytes(rawQuery, "peer_id");
@@ -165,6 +225,7 @@ export class TrackerSwarm {
         uploaded,
         downloaded,
         lastSeen: Date.now(),
+        userId,
       });
     }
 
@@ -194,8 +255,8 @@ export class TrackerSwarm {
     }
 
     const body = bencode({
-      interval: ANNOUNCE_INTERVAL,
-      "min interval": 30,
+      interval: announceInterval,
+      "min interval": Math.min(30, announceInterval),
       complete,
       incomplete,
       peers: peersField,
@@ -237,13 +298,17 @@ export class TrackerSwarm {
     });
   }
 
-  private handleWebSocket(_request: Request): Response {
+  private handleWebSocket(request: Request): Response {
     const pair = new WebSocketPair();
     const [client, server] = Object.values(pair);
     server.accept();
+    const wsUser = Number(request.headers.get("X-Midas-User") || 0);
+    if (wsUser && this.isKicked(wsUser)) server.close(1008, "Disconnected by administrator");
+    this.wsOwner.set(server, { userId: wsUser, interval: Number(request.headers.get("X-Midas-Interval") || ANNOUNCE_INTERVAL) });
 
     server.addEventListener("message", (evt) => {
       try {
+        if (!this.wsOwner.has(server)) return;
         const msg = JSON.parse(typeof evt.data === "string" ? evt.data : new TextDecoder().decode(evt.data as ArrayBuffer));
         this.onWsMessage(server, msg);
       } catch {
@@ -252,6 +317,7 @@ export class TrackerSwarm {
     });
 
     const cleanup = () => {
+      this.wsOwner.delete(server);
       const meta = this.wsToPeer.get(server);
       if (meta) {
         for (const ih of meta.infoHashes) {
@@ -295,6 +361,7 @@ export class TrackerSwarm {
       swarm.wsPeers.set(peerId, {
         peerId,
         ws,
+        userId: this.wsOwner.get(ws)?.userId || 0,
         left: Number(msg.left ?? 0),
         lastSeen: Date.now(),
       });
@@ -338,7 +405,7 @@ export class TrackerSwarm {
       const { complete, incomplete } = this.counts(swarm);
       ws.send(JSON.stringify({
         action: "announce",
-        interval: ANNOUNCE_INTERVAL,
+        interval: this.wsOwner.get(ws)?.interval || ANNOUNCE_INTERVAL,
         info_hash: rawIh,
         complete,
         incomplete,

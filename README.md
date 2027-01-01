@@ -33,3 +33,7 @@ node ../scripts/e2e-test.mjs
 bash android/build-apk.sh
 # Outputs artifacts/MidasMesh-v1.0.0.apk and artifacts/MidasMesh-v1.0.0-apk.zip
 ```
+
+## v1.2.0 administration
+
+The Admin link in the footer opens a hidden administration panel on both the website and Android app. See DEPLOY.md for local setup and the deployment plan.

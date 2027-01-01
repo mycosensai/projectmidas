@@ -14,6 +14,7 @@ import {
   type AuthUser,
 } from "./auth";
 import { renderAppHtml } from "./ui";
+import { handleAdmin, getSettings, getAdmin, findBlocked } from "./admin";
 
 export { TrackerSwarm };
 
@@ -23,6 +24,7 @@ export interface Env {
   TRACKER: DurableObjectNamespace;
   APP_NAME: string;
   APP_VERSION: string;
+  ADMIN_PASSWORD_HASH?: string;
 }
 
 function corsHeaders(request: Request): Record<string, string> {
@@ -65,6 +67,53 @@ function bytesFromBase64(b64: string): Uint8Array {
   return out;
 }
 
+function extractTrackerHashes(search: string): string[] {
+  const result: string[] = [];
+  for (const part of search.replace(/^\?/, "").split("&")) {
+    if (!part.startsWith("info_hash=")) continue;
+    const val = part.slice(10);
+    if (/^[0-9a-fA-F]{40}$/.test(val)) { result.push(val.toLowerCase()); continue; }
+    let hex = "";
+    for (let i = 0; i < val.length; i++) {
+      let c = val.charCodeAt(i) & 0xff;
+      if (val[i] === "%" && i + 2 < val.length) { c = parseInt(val.slice(i + 1, i + 3), 16); i += 2; }
+      else if (val[i] === "+") c = 32;
+      hex += (Number.isFinite(c) ? c : 0).toString(16).padStart(2, "0");
+    }
+    result.push(hex);
+  }
+  return result;
+}
+
+async function publicationGuard(request: Request, env: Env, slug: string, files: { path: string; size: number; sha256?: string }[], user: AuthUser): Promise<Response | null> {
+  const settings = await getSettings(env.DB);
+  if (files.length > settings.max_upload_files) return json(request, { error: "Upload limit exceeded: maximum " + settings.max_upload_files + " files." }, 413);
+  const size = files.reduce((n, f) => n + Number(f.size || 0), 0);
+  if (!Number.isFinite(size) || files.some(f => !Number.isFinite(Number(f.size || 0)) || Number(f.size || 0) < 0) || size > settings.max_upload_bytes) {
+    return json(request, { error: "Upload limit exceeded: maximum " + settings.max_upload_bytes + " bytes." }, 413);
+  }
+  const existing = await env.DB.prepare("SELECT uploaded_by_user_id, status FROM models WHERE slug = ?").bind(slug).first<any>();
+  if (existing) {
+    if (existing.status !== "active") return json(request, { error: "This model was removed or unpublished by an administrator." }, 403);
+    if (Number(existing.uploaded_by_user_id) !== user.id && !(await getAdmin(request, env))) {
+      return json(request, { error: "A model with this name already exists." }, 409);
+    }
+  }
+  return null;
+}
+
+async function saveAuditSamples(env: Env, slug: string, inputs: AuditFileInput[]): Promise<void> {
+  const samples = inputs.map(f => {
+    if (!f.sampleBytes) return null;
+    let out = "";
+    for (let i = 0; i < f.sampleBytes.length; i += 8192) {
+      out += String.fromCharCode(...f.sampleBytes.subarray(i, i + 8192));
+    }
+    return btoa(out);
+  });
+  await env.TORRENTS.put("audit-samples/" + slug + ".json", JSON.stringify(samples));
+}
+
 function inferParamCount(s: string): string {
   const m = s.match(/(\d+(?:\.\d+)?[bBmM])/);
   return m ? m[1].toUpperCase() : "Compact";
@@ -90,7 +139,7 @@ export default {
       return json(request, {
         ok: true,
         name: env.APP_NAME || "Midas Mesh",
-        version: "1.1.0",
+        version: "1.2.0",
         authRequired: true,
         privateTracker: true,
         swarmAudit: true,
@@ -98,7 +147,17 @@ export default {
     }
 
     // Auth endpoints (public)
+    if (path.startsWith("/api/admin/")) return handleAdmin(request, env);
+
+    const settings = await getSettings(env.DB);
+    if (settings.maintenance_mode && (path.startsWith("/api/") || /^\/(announce|scrape|ws)(\/|$)/.test(path)) && path !== "/api/health") {
+      if (!(await getAdmin(request, env))) {
+        return json(request, { error: "Midas Mesh is under maintenance. Please try again later." }, 503);
+      }
+    }
+
     if (path === "/api/auth/signup" && request.method === "POST") {
+      if (!settings.registration_open) return json(request, { error: "Registration is currently closed." }, 403);
       const body = await request.json().catch(() => null) as any;
       if (!body) return json(request, { error: "Invalid JSON" }, 400);
       const username = String(body.username || "").trim();
@@ -138,12 +197,13 @@ export default {
       if (!rl.allowed) {
         return json(request, { error: "Too many failed login attempts. Try again in " + rl.retryAfterSec + "s." }, 429);
       }
-      const row = await env.DB.prepare("SELECT id, username, email, password_hash, password_salt, passkey FROM users WHERE LOWER(username) = ? OR LOWER(email) = ?")
+      const row = await env.DB.prepare("SELECT id, username, email, password_hash, password_salt, passkey, disabled FROM users WHERE LOWER(username) = ? OR LOWER(email) = ?")
         .bind(identifier, identifier).first<any>();
       if (!row || !(await verifyPassword(password, row.password_hash, row.password_salt))) {
         await recordFailedLogin(env.DB, rlKey);
         return json(request, { error: "Invalid username/email or password." }, 401);
       }
+      if (row.disabled) return json(request, { error: "This account is disabled." }, 403);
       await clearFailedLogin(env.DB, rlKey);
       const token = await createSession(env.DB, Number(row.id));
       return json(request, {
@@ -179,7 +239,20 @@ export default {
       }
       const fwdUrl = new URL(request.url);
       fwdUrl.pathname = route;
-      return getTrackerStub(env).fetch(new Request(fwdUrl.toString(), request));
+      if (route !== "/ws") {
+        for (const h of extractTrackerHashes(fwdUrl.search)) {
+          const blocked = await env.DB.prepare("SELECT reason FROM hash_blocklist WHERE hash_value = ?").bind(h).first();
+          const m = await env.DB.prepare("SELECT status FROM models WHERE infohash_v1 = ? OR infohash_v2 = ?").bind(h, h).all<any>();
+          const rows = m.results || [];
+          if (blocked || (rows.length > 0 && !rows.some((r: any) => r.status === "active"))) {
+            return new Response(bencode({ "failure reason": "Torrent unavailable or blocked" }), { status: 403, headers: { "Content-Type": "text/plain" } });
+          }
+        }
+      }
+      const headers = new Headers(request.headers);
+      headers.set("X-Midas-User", String(user.id));
+      headers.set("X-Midas-Interval", String(settings.announce_interval));
+      return getTrackerStub(env).fetch(new Request(fwdUrl.toString(), { method: request.method, headers }));
     }
 
     // Serve Web App UI shell (login gate is rendered client-side until authenticated)
@@ -309,7 +382,12 @@ async function handleAuthenticatedApi(request: Request, env: Env, url: URL, path
       name, files: hf.files, trackers, webSeeds, license: hf.licenseSpdx, sourceUrl: "https://huggingface.co/" + hf.repoId,
     });
 
+    const hfGuard = await publicationGuard(request, env, slug, hf.files, user);
+    if (hfGuard) return hfGuard;
+    const hfBlocked = await findBlocked(env.DB, { infohash_v1: built.infohashV1, infohash_v2: built.infohashV2, manifest_json: JSON.stringify(hf.files) });
+    if (hfBlocked) return json(request, { error: "not allowed for security reasons: hash blocklist (" + hfBlocked + ")", rejectedBy: "hash-blocklist" }, 403);
     await env.TORRENTS.put(slug + ".torrent", built.torrentBytes, { httpMetadata: { contentType: "application/x-bittorrent" } });
+    await saveAuditSamples(env, slug, auditFiles);
     const quant = String(body.quantization || (hf.tags.includes("gguf") ? "GGUF" : hf.tags.includes("onnx") ? "ONNX" : "FP16"));
     const paramCount = String(body.param_count || inferParamCount(hf.repoId));
     const description = String(body.description || ("Public " + hf.architecture + " model mirrored from Hugging Face with BEP 19 web seeds."));
@@ -418,6 +496,17 @@ async function handleAuthenticatedApi(request: Request, env: Env, url: URL, path
       totalSize = built.totalSize;
     }
 
+    const guard = await publicationGuard(request, env, slug, files, user);
+    if (guard) return guard;
+    if (body.torrent_base64 && torrentBytes) {
+      const actual = await parseTorrentInfo(torrentBytes);
+      const actualAudit = runSwarmSecurityAudit(actual.files);
+      if (!actualAudit.ok) return json(request, { error: actualAudit.reason, rejectedBy: "swarm-security-audit", findings: actualAudit.findings }, 403);
+      if (actual.files.length !== files.length || actual.files.some((f, i) => f.path !== files[i].path || f.size !== files[i].size)) {
+        return json(request, { error: "not allowed for security reasons: torrent files do not match the submitted manifest", rejectedBy: "swarm-security-audit" }, 403);
+      }
+    }
+
     // Hash blocklist check
     const hashesToCheck = [infohashV1, infohashV2, ...files.map(f => (f.sha256 || "").toLowerCase())].filter(Boolean);
     for (const h of hashesToCheck) {
@@ -427,6 +516,7 @@ async function handleAuthenticatedApi(request: Request, env: Env, url: URL, path
 
     const magnetUri = String(body.magnet_uri || ("magnet:?xt=urn:btih:" + infohashV1 + (infohashV2 ? "&xt=urn:btmh:1220" + infohashV2 : "") + "&dn=" + encodeURIComponent(derivedName) + trackers.map(t => "&tr=" + encodeURIComponent(t)).join("") + webSeeds.map(w => "&ws=" + encodeURIComponent(w)).join("")));
     await env.TORRENTS.put(slug + ".torrent", torrentBytes, { httpMetadata: { contentType: "application/x-bittorrent" } });
+    await saveAuditSamples(env, slug, auditInputs);
 
     const quant = String(body.quantization || (files.some(f => f.path.endsWith(".gguf")) ? "GGUF" : files.some(f => f.path.endsWith(".onnx")) ? "ONNX" : "FP16"));
     const auditSummary = "Swarm audit passed (" + audit.checkedFiles + " file(s) verified)";
@@ -454,7 +544,7 @@ async function handleAuthenticatedApi(request: Request, env: Env, url: URL, path
     const slug = decodeURIComponent(modelMatch[1]);
     const sub = modelMatch[2] || "";
     const model = await env.DB.prepare("SELECT * FROM models WHERE slug = ? AND status = 'active'").bind(slug).first<any>();
-    if (!model) return json(request, { error: "Model not found" }, 404);
+    if (!model || await findBlocked(env.DB, model)) return json(request, { error: "Model not found" }, 404);
 
     if (sub === "torrent" && request.method === "GET") {
       const obj = await env.TORRENTS.get(slug + ".torrent");

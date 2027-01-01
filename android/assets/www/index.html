@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#070605" />
-<title>Midas Mesh v1.1 | AI Model Torrent Network</title>
+<title>Midas Mesh v1.2 | AI Model Torrent Network</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -85,7 +85,7 @@ tbody tr:hover { background: rgba(212,175,55,0.05); }
       <div class="brand-mark">M</div>
       <div>
         <h1>MIDAS MESH</h1>
-        <div class="tag">Private-Tracker AI Model Torrent Network | Swarm Security Audited | v1.1</div>
+        <div class="tag">Private-Tracker AI Model Torrent Network | Swarm Security Audited | v1.2</div>
       </div>
     </div>
     <nav id="mainNav" class="hidden">
@@ -703,6 +703,325 @@ document.getElementById("qInput").addEventListener("keydown", e => { if (e.key =
 ["taskFilter","quantFilter","sortFilter"].forEach(id => document.getElementById(id).addEventListener("change", loadModels));
 
 checkSession();
+
+(() => {
+  let adminToken = "";
+  let adminExpiry = 0;
+  let adminTimer = null;
+  let section = "dashboard";
+  const overlay = document.createElement("section");
+  overlay.id = "adminPanel";
+  overlay.className = "hidden";
+  overlay.setAttribute("aria-label", "Administration");
+  overlay.style.cssText = "position:fixed;inset:0;z-index:150;background:var(--bg);overflow:auto;padding:20px;";
+  overlay.innerHTML = '<div style="max-width:1280px;margin:auto"><div class="modal-head"><h2 style="margin:0;color:var(--gold-bright)">Administration</h2><div style="display:flex;gap:8px"><button type="button" class="ghost hidden" id="admLogout">Admin Sign Out</button><button type="button" class="ghost" id="admClose">Close</button></div></div><form id="admLogin" class="panel hidden" style="max-width:440px;margin:30px auto"><div class="form-group"><label for="admPassword">Admin password</label><input id="admPassword" type="password" autocomplete="off" required></div><button type="submit" class="primary" style="width:100%">Unlock Admin</button></form><div id="admMessage" role="status" style="margin:10px 0;white-space:pre-wrap"></div><div id="admNav" class="hidden" style="display:flex;flex-wrap:wrap;gap:6px;margin:12px 0"></div><div id="admContent"></div></div>';
+  document.body.appendChild(overlay);
+
+  const footer = document.createElement("footer");
+  footer.style.cssText = "text-align:center;padding:18px;color:var(--muted);font-size:12px";
+  const opener = document.createElement("button");
+  opener.type = "button";
+  opener.id = "admOpen";
+  opener.textContent = "Admin";
+  opener.style.cssText = "background:transparent;border:0;color:var(--muted);font-size:12px";
+  footer.appendChild(opener);
+  document.body.appendChild(footer);
+
+  const navBtn = document.createElement("button");
+  navBtn.type = "button";
+  navBtn.id = "admNavButton";
+  navBtn.className = "hidden";
+  navBtn.textContent = "Admin";
+  document.getElementById("mainNav").appendChild(navBtn);
+
+  const $a = id => document.getElementById(id);
+  const content = $a("admContent");
+  function el(tag, text, attrs = {}) {
+    const e = document.createElement(tag);
+    if (text !== undefined && text !== null) e.textContent = String(text);
+    for (const [k,v] of Object.entries(attrs)) {
+      if (k === "style") e.style.cssText = v;
+      else e.setAttribute(k, v);
+    }
+    return e;
+  }
+  function msg(text, bad = false) {
+    $a("admMessage").textContent = text || "";
+    $a("admMessage").style.color = bad ? "var(--red)" : "var(--green)";
+  }
+  function clearSession() {
+    adminToken = "";
+    adminExpiry = 0;
+    if (adminTimer) clearTimeout(adminTimer);
+    adminTimer = null;
+    $a("admPassword").value = "";
+    content.replaceChildren();
+    $a("admNav").classList.add("hidden");
+    $a("admLogout").classList.add("hidden");
+    navBtn.classList.add("hidden");
+    $a("admLogin").classList.remove("hidden");
+  }
+  async function req(path, body) {
+    const headers = { "Content-Type": "application/json" };
+    if (adminToken) headers["X-Midas-Admin-Token"] = adminToken;
+    else if (authToken && path !== "/login") headers["Authorization"] = "Bearer " + authToken;
+    const r = await fetch(API_BASE + "/api/admin" + path, {
+      method: body === undefined ? "GET" : "POST",
+      credentials: "include",
+      headers,
+      body: body === undefined ? undefined : JSON.stringify(body),
+    });
+    const d = await r.json().catch(() => ({ error: "HTTP " + r.status }));
+    if (!r.ok) {
+      if (r.status === 403 && path !== "/login" && d.error === "Admin access required") clearSession();
+      const e = new Error(d.error || ("HTTP " + r.status));
+      e.status = r.status;
+      throw e;
+    }
+    return d;
+  }
+  async function act(path, body, confirmText) {
+    if (confirmText && !confirm(confirmText)) return;
+    try {
+      const d = await req(path, body);
+      if (d.temporary_password) {
+        const ok = await load();
+        msg("Password reset. Temporary password (shown once): " + d.temporary_password);
+        return;
+      }
+      await load();
+      if (d.ok === false) msg(d.error || "Check failed", true);
+      else msg("Done.");
+    } catch (e) { msg(e.message, true); }
+  }
+  function btn(label, fn, kind = "ghost") {
+    const b = el("button", label, { type: "button", class: kind, style: "padding:5px 8px;font-size:12px;margin:2px" });
+    b.addEventListener("click", fn);
+    return b;
+  }
+  function group(...items) {
+    const d = el("div", "", { style: "display:flex;flex-wrap:wrap;gap:2px" });
+    d.append(...items);
+    return d;
+  }
+  function table(headers, rows) {
+    const wrap = el("div", "", { class: "table-wrap", style: "margin-bottom:16px" });
+    const t = el("table");
+    const head = el("thead"), hr = el("tr");
+    headers.forEach(h => hr.appendChild(el("th", h)));
+    head.appendChild(hr); t.appendChild(head);
+    const tb = el("tbody");
+    if (!rows.length) {
+      const tr = el("tr"); tr.appendChild(el("td", "Nothing here.", { colspan: String(headers.length) })); tb.appendChild(tr);
+    }
+    rows.forEach(row => {
+      const tr = el("tr");
+      row.forEach(v => {
+        const td = el("td", "", { style: "overflow-wrap:anywhere;max-width:420px" });
+        if (v instanceof Node) td.appendChild(v); else td.textContent = v == null ? "" : String(v);
+        tr.appendChild(td);
+      });
+      tb.appendChild(tr);
+    });
+    t.appendChild(tb); wrap.appendChild(t);
+    return wrap;
+  }
+  function searchBox(placeholder) {
+    const f = el("form", "", { style: "display:flex;gap:8px;margin-bottom:12px" });
+    const i = el("input", "", { type: "search", placeholder, style: "flex:1" });
+    i.value = queries[section] || "";
+    f.append(i, el("button", "Search", { type: "submit", class: "primary" }));
+    f.addEventListener("submit", e => { e.preventDefault(); queries[section] = i.value.trim(); load(); });
+    return f;
+  }
+  const queries = {};
+  function field(parent, label, name, value, type = "text") {
+    const g = el("div", "", { class: "form-group" });
+    const l = el("label", label);
+    let i;
+    if (type === "textarea") { i = el("textarea", "", { rows: "3" }); i.value = value ?? ""; }
+    else { i = el("input", "", { type }); if (type === "checkbox") i.checked = !!value; else i.value = value ?? ""; }
+    i.name = name;
+    l.appendChild(i);
+    g.appendChild(l); parent.appendChild(g);
+    return i;
+  }
+
+  const sections = [
+    ["dashboard","Dashboard"],["users","Users"],["models","Models"],["reports","Reports"],
+    ["blocklist","Blocklist"],["tracker","Tracker"],["settings","Settings"],["audit-log","Audit Log"]
+  ];
+  for (const [key, label] of sections) {
+    const b = btn(label, () => { section = key; msg(""); load(); });
+    b.dataset.adminSection = key;
+    $a("admNav").appendChild(b);
+  }
+
+  function editModel(m) {
+    content.replaceChildren();
+    const f = el("form", "", { class: "panel" });
+    f.appendChild(el("h3", "Edit " + m.slug));
+    const names = [["name","Name"],["author","Author"],["description","Description","textarea"],["architecture","Architecture"],["param_count","Parameters"],["quantization","Quantization"],["task","Task"],["source_url","Source URL"],["license","License (optional)"]];
+    const inputs = {};
+    for (const [n,l,t] of names) inputs[n] = field(f,l,n,m[n],t || "text");
+    f.append(el("button","Save",{type:"submit",class:"primary"}), btn("Cancel",()=>load()));
+    f.addEventListener("submit", e => {
+      e.preventDefault();
+      const fields = {};
+      for (const [n,i] of Object.entries(inputs)) fields[n] = i.value;
+      act("/models", { id:m.id, action:"edit", fields });
+    });
+    content.appendChild(f);
+  }
+
+  async function load() {
+    try {
+      const q = "?q=" + encodeURIComponent(queries[section] || "");
+      const d = await req("/" + section + ((section === "users" || section === "models") ? q : ""));
+      const nodes = [];
+      if (section === "dashboard") {
+        const g = el("div","",{style:"display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px"});
+        for (const [k,v] of Object.entries(d)) {
+          const c = el("div","",{class:"panel"});
+          c.append(el("div",k.replaceAll("_"," "),{style:"color:var(--muted);font-size:12px"}),el("strong",k==="bytes"?fmtBytes(v):v,{style:"font-size:24px"}));
+          g.appendChild(c);
+        }
+        nodes.push(g);
+      } else if (section === "users") {
+        nodes.push(searchBox("Search users by username or email"));
+        nodes.push(table(["User","Email","Role","Status","Actions"], d.users.map(u => [
+          u.username, u.email, u.role, (u.disabled ? "Disabled" : "Active") + (u.passkey_banned ? " / passkey banned" : ""),
+          group(
+            btn(u.disabled?"Enable":"Disable",()=>act("/users",{id:u.id,action:u.disabled?"enable":"disable"})),
+            btn("Reset password",()=>act("/users",{id:u.id,action:"reset"},"Reset password and sign out " + u.username + "?")),
+            btn(u.role==="admin"?"Demote":"Promote",()=>act("/users",{id:u.id,action:u.role==="admin"?"demote":"promote"},(u.role==="admin"?"Remove admin rights from ":"Promote to admin ")+u.username+"?")),
+            btn("Delete",()=>act("/users",{id:u.id,action:"delete"},"Delete account " + u.username + "?"),"danger")
+          )
+        ])));
+      } else if (section === "models") {
+        nodes.push(searchBox("Search models"));
+        nodes.push(table(["Model","Status","Security audit","Actions"], d.models.map(m => [
+          m.name + " (" + m.slug + ")", m.status, (m.audit_status || "") + ": " + (m.audit_summary || ""),
+          group(
+            btn("Edit",()=>editModel(m)),
+            m.status==="active" ? btn("Unpublish",()=>act("/models",{id:m.id,action:"unpublish"})) : btn("Republish",()=>act("/models",{id:m.id,action:"publish"})),
+            btn("Re-run audit",()=>act("/models",{id:m.id,action:"audit"})),
+            btn("Block hash",()=>{const reason=prompt("Reason for blocking this model:", "Blocked by admin"); if(reason!==null) act("/models",{id:m.id,action:"block",reason});},"danger"),
+            btn("Remove",()=>act("/models",{id:m.id,action:"remove"},"Permanently remove " + m.name + "?"),"danger")
+          )
+        ])));
+      } else if (section === "reports") {
+        nodes.push(table(["Report","Model","Reason","Status","Actions"], d.reports.map(r => [
+          "#" + r.id + " by " + r.reporter + " " + r.created_at,
+          r.slug || ("Model #" + r.model_id),
+          r.reason + (r.details ? ": " + r.details : ""),
+          r.status + (r.resolution ? ": " + r.resolution : ""),
+          r.status === "open" ? group(
+            btn("Resolve",()=>act("/reports",{id:r.id,action:"resolve"})),
+            btn("Dismiss",()=>act("/reports",{id:r.id,action:"dismiss"})),
+            btn("Take down",()=>act("/reports",{id:r.id,action:"takedown"},"Take down this model and block its hashes?"),"danger")
+          ) : ""
+        ])));
+      } else if (section === "blocklist") {
+        const f=el("form","",{class:"panel"});
+        const g=el("div","",{class:"form-group"});
+        const type=el("select","",{style:"width:100%"});
+        for(const t of ["sha256","infohash_v1","infohash_v2"]) type.appendChild(el("option",t,{value:t}));
+        const tl=el("label","Hash type"); tl.appendChild(type); g.appendChild(tl); f.appendChild(g);
+        const h=field(f,"Hash","hash","");
+        const reason=field(f,"Reason","reason","Blocked by admin");
+        f.appendChild(el("button","Add to blocklist",{type:"submit",class:"primary"}));
+        f.addEventListener("submit",e=>{e.preventDefault();act("/blocklist",{action:"add",type:type.value,hash:h.value,reason:reason.value});});
+        nodes.push(f,table(["Type","Hash","Reason","Actions"],d.blocklist.map(b=>[b.hash_type,el("code",b.hash_value),b.reason,btn("Unblock",()=>act("/blocklist",{action:"remove",hash:b.hash_value},"Remove this hash from the blocklist?"))])));
+      } else if (section === "tracker") {
+        nodes.push(el("h3","Active swarms"));
+        if (!d.torrents.length) nodes.push(el("p","No active peers."));
+        for(const t of d.torrents) {
+          const p=el("div","",{class:"panel"});
+          p.append(el("strong",(t.name || "Torrent") + " "),el("div",t.infohash,{class:"mono",style:"font-size:11px;word-break:break-all;margin-bottom:8px"}));
+          p.appendChild(table(["User","Connection","Address","Role","Last seen","Actions"],t.peers.map(x=>[
+            x.username || "Unknown",x.type,x.ip ? x.ip+":"+x.port : "",x.seeder?"Seeder":"Leecher",new Date(x.lastSeen).toLocaleString(),
+            x.userId ? group(btn("Kick",()=>act("/tracker",{userId:x.userId,action:"kick"})),btn("Ban passkey",()=>act("/tracker",{userId:x.userId,action:"ban"},"Ban this user's tracker passkey?"),"danger")) : ""
+          ])));
+          nodes.push(p);
+        }
+        nodes.push(el("h3","User tracker access"));
+        nodes.push(table(["User","Passkey status","Actions"],d.users.map(u=>[u.username,u.passkey_banned?"Banned":(u.disabled?"Account disabled":"Active"),group(
+          btn("Kick",()=>act("/tracker",{userId:u.id,action:"kick"})),
+          btn(u.passkey_banned?"Unban":"Ban",()=>act("/tracker",{userId:u.id,action:u.passkey_banned?"unban":"ban"})),
+          btn("Reset passkey",()=>act("/tracker",{userId:u.id,action:"reset_passkey"},"Issue a new passkey for " + u.username + "?"))
+        )])));
+      } else if (section === "settings") {
+        const s=d.settings, f=el("form","",{class:"panel"});
+        const reg=field(f," Registration open","registration_open",s.registration_open,"checkbox");
+        const maint=field(f," Maintenance mode","maintenance_mode",s.maintenance_mode,"checkbox");
+        const bytes=field(f,"Maximum upload size (bytes)","max_upload_bytes",s.max_upload_bytes,"number");
+        const files=field(f,"Maximum files per upload","max_upload_files",s.max_upload_files,"number");
+        const interval=field(f,"Tracker announce interval (seconds)","announce_interval",s.announce_interval,"number");
+        f.appendChild(el("button","Save settings",{type:"submit",class:"primary"}));
+        f.addEventListener("submit",e=>{e.preventDefault();act("/settings",{settings:{registration_open:reg.checked,maintenance_mode:maint.checked,max_upload_bytes:Number(bytes.value),max_upload_files:Number(files.value),announce_interval:Number(interval.value)}});});
+        nodes.push(f);
+      } else if (section === "audit-log") {
+        nodes.push(table(["Time (UTC)","Actor","Action","Target","Details","IP"],d.entries.map(x=>[x.created_at,x.actor,x.action,x.target,x.details,x.ip])));
+      }
+      content.replaceChildren(...nodes);
+      return true;
+    } catch(e) { msg(e.message,true); return false; }
+  }
+
+  function showConsole() {
+    $a("admLogin").classList.add("hidden");
+    $a("admNav").classList.remove("hidden");
+    $a("admLogout").classList.remove("hidden");
+    navBtn.classList.remove("hidden");
+  }
+  async function openAdmin() {
+    document.getElementById("modelModal").classList.remove("open");
+    overlay.classList.remove("hidden");
+    msg("");
+    if (adminToken && Date.now() >= adminExpiry) clearSession();
+    try {
+      await req("/me");
+      showConsole();
+      await load();
+    } catch {
+      $a("admLogin").classList.remove("hidden");
+      $a("admPassword").focus();
+    }
+  }
+  function closeAdmin() {
+    overlay.classList.add("hidden");
+    $a("admPassword").value = "";
+    if (!adminToken) navBtn.classList.add("hidden");
+  }
+  opener.addEventListener("click",openAdmin);
+  navBtn.addEventListener("click",openAdmin);
+  $a("admClose").addEventListener("click",closeAdmin);
+  $a("admLogin").addEventListener("submit",async e=>{
+    e.preventDefault();
+    const input=$a("admPassword");
+    const password=input.value;
+    input.value="";
+    try {
+      const d=await req("/login",{password});
+      adminToken=d.token;
+      adminExpiry=d.expires_at;
+      if(adminTimer) clearTimeout(adminTimer);
+      adminTimer=setTimeout(()=>{clearSession();msg("Admin session expired.",true);},Math.max(0,adminExpiry-Date.now()));
+      showConsole(); msg(""); await load();
+    } catch(err) { msg(err.message,true); }
+  });
+  $a("admLogout").addEventListener("click",async()=>{
+    try { await req("/logout",{}); } catch {}
+    clearSession(); closeAdmin();
+  });
+  document.getElementById("logoutBtn").addEventListener("click",async()=>{
+    if(adminToken) { try { await req("/logout",{}); } catch {} }
+    clearSession(); closeAdmin();
+  });
+  if(location.hash==="#admin") openAdmin();
+})();
+
 </script>
 </body>
 </html>

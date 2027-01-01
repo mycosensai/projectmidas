@@ -35,10 +35,10 @@ python3 -c "import zipfile; z=zipfile.ZipFile('$WORK/unsigned.apk','a',zipfile.Z
   --ks-key-alias androiddebugkey \
   --ks-pass pass:android \
   --key-pass pass:android \
-  --out "$OUT/MidasMesh-v1.1.0.apk" \
+  --out "$OUT/MidasMesh-v1.2.0.apk" \
   "$WORK/aligned.apk"
 
-"$BT/apksigner" verify --verbose "$OUT/MidasMesh-v1.1.0.apk"
-python3 -c "import zipfile; z=zipfile.ZipFile('$OUT/MidasMesh-v1.1.0-apk.zip','w',zipfile.ZIP_DEFLATED); z.write('$OUT/MidasMesh-v1.1.0.apk','MidasMesh-v1.1.0.apk'); z.close()"
-python3 -c "import zipfile; z=zipfile.ZipFile('$OUT/MidasMesh-v1.1.0-apk.zip'); assert z.testzip() is None, 'corrupt zip'; print('ZIP_OK:', z.namelist())"
+"$BT/apksigner" verify --verbose "$OUT/MidasMesh-v1.2.0.apk"
+python3 -c "import zipfile; z=zipfile.ZipFile('$OUT/MidasMesh-v1.2.0-apk.zip','w',zipfile.ZIP_DEFLATED); z.write('$OUT/MidasMesh-v1.2.0.apk','MidasMesh-v1.2.0.apk'); z.close()"
+python3 -c "import zipfile; z=zipfile.ZipFile('$OUT/MidasMesh-v1.2.0-apk.zip'); assert z.testzip() is None, 'corrupt zip'; print('ZIP_OK:', z.namelist())"
 rm -rf "$WORK"

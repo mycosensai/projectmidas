@@ -7,3 +7,7 @@ android/build-work/
 artifacts/
 *.log
 .DS_Store
+.dev.vars
+.dev.vars.*
+.env
+.env.*
