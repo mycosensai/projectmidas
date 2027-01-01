@@ -1,10 +1,13 @@
 node_modules/
+data/
+.wrangler/
+worker/.wrangler/
+worker/node_modules/
+android/build-work/
+artifacts/
+*.log
+.DS_Store
+.dev.vars
+.dev.vars.*
 .env
 .env.*
-!.env.example
-.DS_Store
-*.log
-# Local catalog data, model files and generated torrents are not source-control content.
-data/midas.json
-data/models/
-data/*.torrent

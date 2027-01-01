@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; frame-src http://127.0.0.1:* http://localhost:*; script-src 'self'" />
+<title>Midas Mesh</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body data-view="loading">
+<div id="wizard" class="wizard hidden">
+  <div class="wiz-card">
+    <div class="brand"><img src="../build/icon.png" alt="" /><div><h1>Midas Mesh</h1><p class="muted">Desktop server setup</p></div></div>
+    <div class="steps"><span data-s="1">1 Welcome</span><span data-s="2">2 Admin password</span><span data-s="3">3 Network</span><span data-s="4">4 Install</span></div>
+    <section data-step="1">
+      <p>This sets up the Midas Mesh server on this PC: the local database, the private tracker, the seeder and the catalog. Nothing is deployed to Cloudflare.</p>
+      <p class="muted">Data folder: <code id="wiz-data"></code></p>
+      <div class="row end"><button class="btn primary" data-next="2">Get started</button></div>
+    </section>
+    <section data-step="2" class="hidden">
+      <p>Choose the admin password. It gives master access to the Admin tab. Only a salted PBKDF2 hash is stored.</p>
+      <p id="wiz-admin-existing" class="ok hidden">An admin password is already configured. Leave both fields empty to keep it.</p>
+      <label>Admin password<input type="password" id="wiz-pw" autocomplete="new-password" /></label>
+      <label>Repeat admin password<input type="password" id="wiz-pw2" autocomplete="new-password" /></label>
+      <p id="wiz-pw-msg" class="err"></p>
+      <div class="row end"><button class="btn" data-next="1">Back</button><button class="btn primary" id="wiz-pw-next">Continue</button></div>
+    </section>
+    <section data-step="3" class="hidden">
+      <label class="check"><input type="checkbox" id="wiz-fw" checked /> Open the firewall for Midas Mesh ports, only to your LAN and tailnet (asks for Administrator once)</label>
+      <label class="check"><input type="checkbox" id="wiz-ollama" /> Install Ollama for local inference</label>
+      <p class="muted" id="wiz-ollama-note"></p>
+      <label class="check"><input type="checkbox" id="wiz-seed" checked /> Add the starter catalog of public AI models (needs internet)</label>
+      <label class="check"><input type="checkbox" id="wiz-autostart" /> Start Midas Mesh when Windows starts</label>
+      <div class="row end"><button class="btn" data-next="2">Back</button><button class="btn primary" id="wiz-install">Install</button></div>
+    </section>
+    <section data-step="4" class="hidden">
+      <pre id="wiz-log" class="log"></pre>
+      <div class="row end"><button class="btn primary hidden" id="wiz-done">Open Midas Mesh</button></div>
+    </section>
+  </div>
+</div>
+
+<div id="app" class="layout hidden">
+  <aside>
+    <div class="brand small"><img src="../build/icon.png" alt="" /><span>Midas Mesh</span></div>
+    <nav>
+      <button data-view="dashboard" class="active">Dashboard</button>
+      <button data-view="catalog">Catalog</button>
+      <button data-view="admin">Admin</button>
+      <button data-view="models">Models folder</button>
+      <button data-view="logs">Logs</button>
+      <button data-view="settings">Settings</button>
+    </nav>
+    <div class="side-foot"><span id="side-state" class="pill">checking</span><span class="muted" id="side-version"></span></div>
+  </aside>
+  <main>
+    <section id="view-dashboard" class="view">
+      <div class="head"><h2>Server</h2><div class="row">
+        <button class="btn primary" id="btn-start">Start</button>
+        <button class="btn" id="btn-stop">Stop</button>
+        <button class="btn" id="btn-restart">Restart</button>
+      </div></div>
+      <div class="cards">
+        <div class="card"><span class="muted">Worker</span><b id="st-worker">-</b></div>
+        <div class="card"><span class="muted">Tracker</span><b id="st-tracker">-</b></div>
+        <div class="card"><span class="muted">Seeder</span><b id="st-seeder">-</b></div>
+        <div class="card"><span class="muted">Ollama</span><b id="st-ollama">-</b></div>
+        <div class="card"><span class="muted">Peers</span><b id="st-peers">-</b></div>
+        <div class="card"><span class="muted">Seeded files</span><b id="st-files">-</b></div>
+      </div>
+      <h3>Reach this server at</h3>
+      <ul id="urls" class="urls"></ul>
+      <p class="muted">In the Android app, open Active Swarms and Settings and set Registry and Tracker API URL to one of these.</p>
+      <p id="dl-note" class="ok"></p>
+    </section>
+
+    <section id="view-catalog" class="view hidden"><webview id="site" partition="persist:site"></webview></section>
+    <section id="view-admin" class="view hidden"><webview id="site-admin" partition="persist:site"></webview></section>
+
+    <section id="view-models" class="view hidden">
+      <h2>Models folder</h2>
+      <p>Every model file in this folder is published and seeded automatically. Downloads made in this app are saved here and start seeding as soon as they finish.</p>
+      <p><code id="models-dir"></code></p>
+      <div class="row">
+        <button class="btn primary" id="btn-pick">Choose folder</button>
+        <button class="btn" id="btn-import">Add model files</button>
+        <button class="btn" id="btn-open">Open folder</button>
+        <button class="btn" id="btn-rescan">Rescan and seed now</button>
+      </div>
+      <p id="models-msg" class="ok"></p>
+    </section>
+
+    <section id="view-logs" class="view hidden">
+      <div class="head"><h2>Logs</h2><div class="row"><button class="btn" id="btn-clear-logs">Clear view</button></div></div>
+      <pre id="logs" class="log tall"></pre>
+    </section>
+
+    <section id="view-settings" class="view hidden">
+      <h2>Settings</h2>
+      <label class="check"><input type="checkbox" id="set-autostart" /> Start Midas Mesh when Windows starts</label>
+      <label class="check"><input type="checkbox" id="set-autoserver" /> Start the server when the app opens</label>
+      <label class="check"><input type="checkbox" id="set-tray" /> Keep running in the tray when the window is closed</label>
+      <h3>Admin password</h3>
+      <div class="row">
+        <input type="password" id="adm-pw" placeholder="New admin password" autocomplete="new-password" />
+        <input type="password" id="adm-pw2" placeholder="Repeat" autocomplete="new-password" />
+        <button class="btn" id="btn-adm">Change</button>
+      </div>
+      <p id="adm-msg" class="muted"></p>
+      <h3>Maintenance</h3>
+      <div class="row">
+        <button class="btn" id="btn-fw">Apply firewall rules</button>
+        <button class="btn" id="btn-seedcat">Seed starter catalog</button>
+      </div>
+      <p id="mnt-msg" class="muted"></p>
+      <p class="muted">Data folder: <code id="set-data"></code></p>
+    </section>
+  </main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

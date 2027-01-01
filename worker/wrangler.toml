@@ -1,0 +1,27 @@
+name = "midas-mesh"
+main = "src/index.ts"
+compatibility_date = "2025-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+APP_NAME = "Midas Mesh"
+APP_VERSION = "1.2.0"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "midas-mesh-db"
+database_id = "8d929f8e-5f05-4740-ae94-4f07887e20f5"
+migrations_dir = "migrations"
+
+[[r2_buckets]]
+binding = "TORRENTS"
+bucket_name = "midas-mesh-torrents"
+
+[durable_objects]
+bindings = [
+  { name = "TRACKER", class_name = "TrackerSwarm" }
+]
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["TrackerSwarm"]

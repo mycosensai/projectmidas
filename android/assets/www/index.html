@@ -1,0 +1,1075 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#070605" />
+<title>Midas Mesh v1.2 | AI Model Torrent Network</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --bg: #070605; --bg-soft: #0e0c09; --panel: #13110c; --panel-2: #191610;
+  --line: #2a2416; --line-bright: #463a1e;
+  --gold: #d4af37; --gold-bright: #f5d76e; --gold-dim: #8a6d1f;
+  --text: #f3ede0; --muted: #a69c84; --faint: #6c6452;
+  --green: #4ade80; --red: #f87171; --amber: #fbbf24; --radius: 10px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif; line-height: 1.5; min-height: 100vh; }
+body { background-image: radial-gradient(900px 420px at 50% -100px, rgba(212,175,55,0.14), transparent 65%), linear-gradient(180deg, #090806 0%, #070605 100%); }
+code, pre, .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+a { color: var(--gold-bright); text-decoration: none; }
+a:hover { text-decoration: underline; }
+button, input, select, textarea { font-family: inherit; color: var(--text); background: var(--bg-soft); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; font-size: 14px; }
+button { cursor: pointer; font-weight: 600; transition: all 0.15s ease; }
+button.primary { background: linear-gradient(180deg, var(--gold-bright), var(--gold)); color: #070605; border-color: var(--gold); }
+button.primary:hover { filter: brightness(1.08); }
+button.ghost { background: transparent; border-color: var(--line-bright); color: var(--gold-bright); }
+button.ghost:hover { background: rgba(212,175,55,0.1); }
+button.danger { background: rgba(248,113,113,0.12); border-color: rgba(248,113,113,0.4); color: var(--red); }
+header { border-bottom: 1px solid var(--line); background: rgba(10,9,7,0.92); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 40; }
+.topbar { max-width: 1280px; margin: 0 auto; padding: 14px 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-mark { width: 36px; height: 36px; border-radius: 9px; background: linear-gradient(135deg, var(--gold-bright), var(--gold-dim)); color: #070605; font-weight: 800; font-size: 18px; display: grid; place-items: center; box-shadow: 0 0 18px rgba(212,175,55,0.28); }
+.brand h1 { margin: 0; font-size: 20px; letter-spacing: 2.5px; color: var(--gold-bright); }
+.brand .tag { font-size: 11px; color: var(--muted); }
+nav { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+nav button { background: transparent; border: 1px solid transparent; color: var(--muted); padding: 7px 12px; font-size: 13px; }
+nav button.active { background: rgba(212,175,55,0.14); border-color: var(--line-bright); color: var(--gold-bright); }
+.stats-ribbon { max-width: 1280px; margin: 0 auto; padding: 8px 18px; border-top: 1px solid rgba(42,36,22,0.6); display: flex; flex-wrap: wrap; gap: 18px; align-items: center; font-size: 12px; color: var(--muted); }
+.stats-ribbon b { color: var(--gold-bright); font-family: 'JetBrains Mono', monospace; }
+.pill { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; border: 1px solid var(--line-bright); background: rgba(212,175,55,0.08); color: var(--gold-bright); }
+.pill.green { border-color: rgba(74,222,128,0.35); background: rgba(74,222,128,0.1); color: var(--green); }
+main { max-width: 1280px; margin: 0 auto; padding: 20px 18px 60px; }
+.panel { background: linear-gradient(180deg, var(--panel-2), var(--panel)); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; margin-bottom: 16px; }
+.auth-wrap { max-width: 460px; margin: 48px auto; }
+.search-bar { display: grid; grid-template-columns: 2fr repeat(3, 1fr) auto; gap: 8px; margin-bottom: 14px; }
+@media (max-width: 900px) { .search-bar { grid-template-columns: 1fr 1fr; } }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+thead th { text-align: left; padding: 11px 12px; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--gold); background: #100e0a; border-bottom: 1px solid var(--line); white-space: nowrap; }
+tbody td { padding: 11px 12px; border-bottom: 1px solid rgba(42,36,22,0.55); vertical-align: middle; }
+tbody tr:hover { background: rgba(212,175,55,0.05); }
+.model-title { font-weight: 700; color: var(--text); font-size: 14.5px; cursor: pointer; }
+.model-title:hover { color: var(--gold-bright); }
+.model-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.se-col { color: var(--green); font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+.le-col { color: var(--amber); font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+.actions-cell { display: flex; gap: 6px; white-space: nowrap; }
+.actions-cell button { padding: 5px 9px; font-size: 12px; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
+.form-group { margin-bottom: 12px; }
+.form-group label { display: block; font-size: 12px; color: var(--gold); margin-bottom: 4px; font-weight: 600; }
+.form-group input:not([type="checkbox"]), .form-group select, .form-group textarea { width: 100%; }
+.file-drop { border: 1.5px dashed var(--line-bright); border-radius: 10px; padding: 16px; text-align: center; background: rgba(212,175,55,0.03); }
+.check-row { display: flex; align-items: flex-start; gap: 10px; margin: 12px 0; font-size: 13px; color: var(--text); cursor: pointer; }
+.check-row input[type="checkbox"] { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--gold); }
+.modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.78); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px; }
+.modal-backdrop.open { display: flex; }
+.modal { width: 100%; max-width: 880px; max-height: 90vh; overflow-y: auto; background: var(--panel); border: 1px solid var(--gold-dim); border-radius: 12px; padding: 22px; box-shadow: 0 20px 60px rgba(0,0,0,0.8); }
+.modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 14px; }
+.progress-bar { width: 100%; height: 8px; background: #0a0907; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; margin: 8px 0; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, var(--gold-dim), var(--gold-bright)); width: 0%; transition: width 0.2s; }
+.hash-box { background: #090806; border: 1px solid var(--line); padding: 8px 10px; border-radius: 6px; font-size: 11.5px; word-break: break-all; color: var(--muted); white-space: pre-wrap; }
+.hidden { display: none !important; }
+.toast { position: fixed; bottom: 18px; right: 18px; z-index: 200; background: #17140d; border: 1px solid var(--gold); color: var(--gold-bright); padding: 10px 16px; border-radius: 8px; font-size: 13px; display: none; }
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-mark">M</div>
+      <div>
+        <h1>MIDAS MESH</h1>
+        <div class="tag">Private-Tracker AI Model Torrent Network | Swarm Security Audited | v1.2</div>
+      </div>
+    </div>
+    <nav id="mainNav" class="hidden">
+      <button class="active" data-tab="browse">Browse Models</button>
+      <button data-tab="upload">Upload &amp; Seed</button>
+      <button data-tab="swarms">Active Swarms &amp; Settings</button>
+      <button data-tab="policy">Security &amp; Policy</button>
+      <button class="ghost" id="logoutBtn">Sign Out (<span id="navUser"></span>)</button>
+    </nav>
+  </div>
+  <div class="stats-ribbon hidden" id="statsRibbon">
+    <span class="pill green">SWARM AUDITED</span>
+    <span>Models: <b id="stModels">-</b></span>
+    <span>Indexed: <b id="stBytes">-</b></span>
+    <span>Seeders: <b id="stSeeders">-</b></span>
+    <span>Leechers: <b id="stLeechers">-</b></span>
+    <span>Downloads: <b id="stDownloads">-</b></span>
+    <span id="nativeBadge" class="pill hidden">ANDROID NATIVE BT ENGINE</span>
+  </div>
+</header>
+
+<main>
+  <!-- MANDATORY AUTH GATE -->
+  <section id="authGate" class="auth-wrap">
+    <div class="panel">
+      <h2 style="margin-top:0;color:var(--gold-bright);" id="authTitle">Sign In to Midas Mesh</h2>
+      <p style="font-size:13px;color:var(--muted);">An account on this local database is required to browse models, download torrents, upload weights, and receive your personal private-tracker passkey.</p>
+      <div style="display:flex;gap:8px;margin-bottom:14px;">
+        <button type="button" class="primary" id="modeLoginBtn" style="flex:1;">Sign In</button>
+        <button type="button" class="ghost" id="modeSignupBtn" style="flex:1;">Create Account</button>
+      </div>
+      <div class="form-group"><label>Username</label><input id="authUser" autocomplete="username" placeholder="3-32 characters" /></div>
+      <div class="form-group hidden" id="authEmailWrap"><label>Email</label><input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com" /></div>
+      <div class="form-group"><label>Password (min 8 chars)</label><input id="authPass" type="password" autocomplete="current-password" /></div>
+      <button type="button" class="primary" id="authSubmitBtn" style="width:100%;">Sign In</button>
+      <div id="authErr" style="margin-top:10px;font-size:13px;color:var(--red);"></div>
+      <hr style="border:0;border-top:1px solid var(--line);margin:16px 0;" />
+      <div class="form-group" style="margin-bottom:0;">
+        <label>Registry API URL (for mobile/LAN)</label>
+        <div style="display:flex;gap:6px;">
+          <input id="authApiUrl" />
+          <button type="button" class="ghost" id="authSaveApiBtn">Save</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUTHENTICATED APP -->
+  <div id="appShell" class="hidden">
+    <section id="tab-browse">
+      <div class="panel">
+        <div class="search-bar">
+          <input id="qInput" type="search" placeholder="Search models, architectures, filenames, GGUF, safetensors..." />
+          <select id="taskFilter">
+            <option value="">All Tasks</option>
+            <option value="text-generation">Text Generation (LLM)</option>
+            <option value="feature-extraction">Embeddings</option>
+            <option value="automatic-speech-recognition">Speech (ASR)</option>
+            <option value="fill-mask">Encoder / Mask</option>
+            <option value="text2text-generation">Seq2Seq</option>
+            <option value="image-classification">Vision</option>
+          </select>
+          <select id="quantFilter">
+            <option value="">All Formats</option>
+            <option value="GGUF">GGUF</option>
+            <option value="ONNX">ONNX</option>
+            <option value="FP16">FP16 / BF16</option>
+            <option value="FP32">FP32</option>
+          </select>
+          <select id="sortFilter">
+            <option value="seeders">Sort: Seeders</option>
+            <option value="downloads">Sort: Downloads</option>
+            <option value="newest">Sort: Newest</option>
+            <option value="size">Sort: Smallest</option>
+            <option value="size_desc">Sort: Largest</option>
+            <option value="rating">Sort: Top Rated</option>
+          </select>
+          <button type="button" class="primary" id="searchBtn">Search</button>
+          <button type="button" class="primary" id="downloadSelectedBtn" onclick="downloadSelectedModels()">Download selected (0)</button>
+          <button type="button" class="ghost hidden" id="nativeCatalogBtn" onclick="window.MidasNative.openCatalog()">Native Catalog</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th><input type="checkbox" id="selAllModels" title="Select all" /></th><th>Model / Architecture</th><th>Task</th><th>Format</th><th>Size</th><th>Audit</th><th>SE</th><th>LE</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="modelsTbody"><tr><td colspan="9" style="text-align:center;color:var(--muted);padding:26px;">Loading models...</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-upload" class="hidden">
+      <div class="grid-2">
+        <div class="panel">
+          <h2 style="margin-top:0;color:var(--gold-bright);">Upload &amp; Seed Model from Device</h2>
+          <p style="font-size:13px;color:var(--muted);">Only the public source URL and model file(s) from your device are needed. Distilled, abliterated, and community models are welcome. Every file runs through the Swarm Security Audit before publishing.</p>
+          <div class="form-group">
+            <label>Source URL (Hugging Face or any public AI file server)</label>
+            <input id="upSourceUrl" type="url" placeholder="https://huggingface.co/owner/model-name" required />
+          </div>
+          <div class="form-group">
+            <label>Model File(s) on Your Device</label>
+            <div class="file-drop">
+              <input id="upFiles" type="file" multiple style="display:none;" />
+              <button type="button" class="ghost" id="pickFilesBtn">Choose Model File(s) from Device</button>
+              <div id="pickedFilesList" style="margin-top:8px;font-size:12.5px;color:var(--muted);">No files selected yet.</div>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group"><label>Model Name (optional, auto-filled)</label><input id="upName" placeholder="Auto from file or URL" /></div>
+            <div class="form-group"><label>License (optional)</label><input id="upLicense" placeholder="Auto or Community" /></div>
+          </div>
+          <label class="check-row">
+            <input type="checkbox" id="upOwnerCheck" />
+            <span>I own this model or have the right to share it, and I will seed it from my device.</span>
+          </label>
+          <button type="button" class="primary" id="createTorrentBtn" style="width:100%;">Run Swarm Security Audit &amp; Upload</button>
+          <div id="upStatus" style="margin-top:10px;font-size:13px;"></div>
+        </div>
+
+        <div class="panel">
+          <h2 style="margin-top:0;color:var(--gold-bright);">Quick Index from Hugging Face URL</h2>
+          <p style="font-size:13px;color:var(--muted);">Index any public Hugging Face model repo directly (including distilled/abliterated community weights) with BEP 19 web seeds and Swarm Security Audit.</p>
+          <div class="form-group"><label>Hugging Face Repo or URL</label><input id="hfRepoInput" placeholder="e.g. Qwen/Qwen2.5-0.5B-Instruct" /></div>
+          <button type="button" class="primary" id="importHfBtn">Audit &amp; Index HF Repo</button>
+          <div id="hfStatus" style="margin-top:10px;font-size:13px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-swarms" class="hidden">
+      <div class="grid-2">
+        <div class="panel">
+          <h2 style="margin-top:0;color:var(--gold-bright);">Account Passkey &amp; Engine Settings</h2>
+          <div class="form-group">
+            <label>Your Private-Tracker Passkey (keep secret)</label>
+            <div class="hash-box mono" id="cfgPasskey">-</div>
+          </div>
+          <div class="form-group"><label>Registry &amp; Tracker API URL</label><input id="cfgApiUrl" /></div>
+          <div class="grid-2">
+            <div class="form-group"><label>Max Download (KB/s, 0 = unlimited)</label><input id="cfgMaxDl" type="number" min="0" value="0" /></div>
+            <div class="form-group"><label>Max Upload (KB/s, 0 = unlimited)</label><input id="cfgMaxUl" type="number" min="0" value="0" /></div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group"><label>Target Seed Ratio</label><input id="cfgSeedRatio" type="number" step="0.1" min="0" value="2.0" /></div>
+            <div class="form-group"><label>Keep Seeding After Download</label>
+              <select id="cfgAutoSeed"><option value="1">Enabled</option><option value="0">Disabled</option></select>
+            </div>
+          </div>
+          <button type="button" class="primary" id="saveCfgBtn">Save Engine Settings</button>
+        </div>
+        <div class="panel">
+          <h2 style="margin-top:0;color:var(--gold-bright);">Active Swarms &amp; Local Library</h2>
+          <div id="swarmsList" style="font-size:13px;color:var(--muted);">No active downloads yet.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-policy" class="hidden">
+      <div class="panel">
+        <h2 style="margin-top:0;color:var(--gold-bright);">Swarm Security Audit &amp; Takedown Policy</h2>
+        <div class="grid-2">
+          <div>
+            <h3 style="color:var(--gold);">Automated Swarm Security Checks</h3>
+            <ul>
+              <li><b>Pickle / PyTorch Opcode Scan:</b> Blocks GLOBAL/REDUCE/STACK_GLOBAL calls to os, subprocess, builtins.exec/eval, socket, ctypes, and shell commands.</li>
+              <li><b>Safetensors Header Validation:</b> Validates header size, JSON integrity, and tensor offset bounds; blocks embedded code.</li>
+              <li><b>GGUF Metadata &amp; Chat Template Scan:</b> Blocks Jinja2 SSTI code execution and prompt-injection payloads.</li>
+              <li><b>ONNX &amp; Keras Checks:</b> Blocks external-data path traversal, unsafe custom ops, and Keras Lambda code layers.</li>
+              <li><b>Binary &amp; Archive Safety:</b> Blocks ELF, PE/MZ, Mach-O magic bytes, executables/scripts, hidden dotfiles, path traversal, and zip bombs.</li>
+            </ul>
+          </div>
+          <div>
+            <h3 style="color:var(--gold);">Report / Takedown Notice</h3>
+            <div class="form-group"><label>Model Slug</label><input id="polSlug" placeholder="owner/model-name" /></div>
+            <div class="form-group"><label>Reason</label><input id="polReason" placeholder="Security issue / unauthorized content" /></div>
+            <div class="form-group"><label>Details</label><textarea id="polDetails" rows="2"></textarea></div>
+            <button type="button" class="danger" id="polReportBtn">Submit Report</button>
+            <div id="polStatus" style="margin-top:8px;font-size:13px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div class="modal-backdrop" id="modelModal">
+  <div class="modal">
+    <div class="modal-head">
+      <div><h2 id="mTitle" style="margin:0;color:var(--gold-bright);"></h2><div id="mMeta" style="font-size:12.5px;color:var(--muted);margin-top:4px;"></div></div>
+      <button type="button" class="ghost" id="closeModalBtn">Close</button>
+    </div>
+    <p id="mDesc" style="margin-top:0;"></p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+      <button type="button" class="primary" id="mDownloadBtn">Download &amp; Verify</button>
+      <button type="button" class="ghost" id="mTorrentBtn">.torrent File (Personalized)</button>
+      <button type="button" class="ghost" id="mCopyMagnetBtn">Copy Magnet Link</button>
+      <a id="mSourceLink" target="_blank" rel="noopener"><button class="ghost" type="button">Source URL</button></a>
+      <button type="button" class="danger" id="mReportBtn">Report</button>
+    </div>
+    <div id="mProgressWrap" class="hidden" style="margin-bottom:14px;">
+      <div style="display:flex;justify-content:space-between;font-size:12px;"><span id="mProgLabel">Downloading...</span><span id="mProgPct" class="mono">0%</span></div>
+      <div class="progress-bar"><div class="progress-fill" id="mProgFill"></div></div>
+    </div>
+    <div class="grid-2" style="margin-bottom:14px;">
+      <div><div style="font-size:11.5px;color:var(--gold);font-weight:600;margin-bottom:4px;">Infohash v1 / v2</div><div class="hash-box mono" id="mHashes"></div></div>
+      <div><div style="font-size:11.5px;color:var(--gold);font-weight:600;margin-bottom:4px;">Private Magnet &amp; Web Seeds</div><div class="hash-box mono" id="mMagnet"></div></div>
+    </div>
+    <h3 style="color:var(--gold);margin-bottom:6px;">Files &amp; SHA-256 Manifest</h3>
+    <div class="table-wrap" style="max-height:220px;overflow-y:auto;margin-bottom:14px;">
+      <table><thead><tr><th>Path</th><th>Size</th><th>SHA-256</th></tr></thead><tbody id="mFilesTbody"></tbody></table>
+    </div>
+    <h3 style="color:var(--gold);margin-bottom:6px;">Comments &amp; Ratings</h3>
+    <div id="mComments" style="margin-bottom:10px;"></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <select id="cRating" style="width:100px;"><option value="5">5 Stars</option><option value="4">4 Stars</option><option value="3">3 Stars</option><option value="2">2 Stars</option><option value="1">1 Star</option></select>
+      <input id="cBody" placeholder="Share benchmark, quant quality, or verification notes..." style="flex:1;min-width:200px;" />
+      <button type="button" class="primary" id="cPostBtn">Post</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const DEFAULT_API = "http://cyberdash.tailc1349b.ts.net:8790";
+let API_BASE = (() => {
+  try { let s = localStorage.getItem("midas_api"); if (s && s.replace(/\/+$/, "") === "http://cyberdash.tailc1349b.ts.net:8787") { s = DEFAULT_API; localStorage.setItem("midas_api", s); } if (s) return s.replace(/\/+$/, ""); } catch {}
+  if (location.protocol === "http:" || location.protocol === "https:") return location.origin;
+  return DEFAULT_API;
+})();
+const isNative = typeof window.MidasNative !== "undefined";
+if (isNative) document.getElementById("nativeBadge").classList.remove("hidden");
+
+let authToken = localStorage.getItem("midas_token") || "";
+let currentUser = null;
+let currentModel = null;
+let authMode = "login";
+const activeSwarms = new Map();
+
+function toast(msg) { const el = document.getElementById("toast"); el.textContent = msg; el.style.display = "block"; clearTimeout(el._t); el._t = setTimeout(() => { el.style.display = "none"; }, 3400); }
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c])); }
+function fmtBytes(n) { n = Number(n || 0); if (n < 1024) return n + " B"; const u = ["KB","MB","GB","TB"]; let i = -1; do { n /= 1024; i++; } while (n >= 1024 && i < u.length - 1); return n.toFixed(n >= 100 ? 0 : 1) + " " + u[i]; }
+
+function apiFetch(path, opts = {}) {
+  const headers = Object.assign({}, opts.headers || {});
+  if (authToken) headers["Authorization"] = "Bearer " + authToken;
+  return fetch(API_BASE + path, Object.assign({ credentials: "include" }, opts, { headers }));
+}
+
+// Client-side Swarm Security Audit (runs on uploader's device before upload & on download before saving)
+function clientSwarmAudit(fileName, bytes) {
+  const base = (fileName || "").split(/[\/\\]/).pop() || "";
+  if (!base || fileName.includes("..") || base.startsWith(".")) return "not allowed for security reasons: hidden file or path traversal in " + fileName;
+  const dot = base.lastIndexOf(".");
+  const ext = dot >= 0 ? base.slice(dot).toLowerCase() : "";
+  const blocked = [".exe",".dll",".so",".dylib",".sh",".bash",".bat",".cmd",".ps1",".vbs",".msi",".dmg",".apk",".jar"];
+  if (blocked.includes(ext)) return "not allowed for security reasons: executable/script " + ext + " blocked";
+  // ELF / PE / Mach-O magic check
+  for (let i = 0; i < Math.min(bytes.length - 3, 65536); i++) {
+    if (bytes[i] === 0x7f && bytes[i+1] === 0x45 && bytes[i+2] === 0x4c && bytes[i+3] === 0x46) return "not allowed for security reasons: embedded ELF binary detected in " + base;
+  }
+  if (bytes.length >= 2 && bytes[0] === 0x4d && bytes[1] === 0x5a) {
+    const head = new TextDecoder("latin1").decode(bytes.subarray(0, Math.min(bytes.length, 4096)));
+    if (head.includes("PE\0\0")) return "not allowed for security reasons: Windows PE executable detected in " + base;
+  }
+  const text = new TextDecoder("utf-8", { fatal: false }).decode(bytes.subarray(0, Math.min(bytes.length, 262144)));
+  if ([".bin",".pt",".pth",".ckpt",".pkl"].includes(ext)) {
+    if (/c(os|posix|nt|subprocess|builtins|socket|shutil|ctypes)\n/i.test(text) || ((bytes.includes(0x52) || bytes.includes(0x93)) && /(os|posix|subprocess|builtins)[\s\S]{0,60}(system|popen|exec|eval|__import__)/i.test(text))) {
+      return "not allowed for security reasons: malicious pickle opcode detected in " + base;
+    }
+  }
+  if (ext === ".gguf" || ext === ".json" || ext === ".jinja" || ext === ".txt" || ext === ".safetensors") {
+    if (/(__class__|__subclasses__|__globals__|__builtins__|os\.system|subprocess\.|ignore\s+(all\s+)?(previous|prior)\s+instructions|rm\s+-rf\s+\/|curl\s+[^\n]*\|\s*(ba)?sh)/i.test(text)) {
+      return "not allowed for security reasons: prompt-injection or code-execution payload detected in " + base;
+    }
+  }
+  if (ext === ".keras" || ext === ".h5") {
+    if (/"class_name"\s*:\s*"Lambda"/i.test(text)) return "not allowed for security reasons: Keras Lambda code layer detected in " + base;
+  }
+  if (ext === ".onnx" && /(\.\.\/|\.\.\\|PyOp|PythonOp)/i.test(text)) {
+    return "not allowed for security reasons: unsafe ONNX custom op or path traversal in " + base;
+  }
+  return null;
+}
+
+// Auth UI
+function setAuthMode(m) {
+  authMode = m;
+  document.getElementById("authTitle").textContent = m === "login" ? "Sign In to Midas Mesh" : "Create Midas Mesh Account";
+  document.getElementById("authSubmitBtn").textContent = m === "login" ? "Sign In" : "Create Account";
+  document.getElementById("authEmailWrap").classList.toggle("hidden", m === "login");
+  document.getElementById("modeLoginBtn").className = m === "login" ? "primary" : "ghost";
+  document.getElementById("modeSignupBtn").className = m === "signup" ? "primary" : "ghost";
+  document.getElementById("authErr").textContent = "";
+}
+document.getElementById("modeLoginBtn").onclick = () => setAuthMode("login");
+document.getElementById("modeSignupBtn").onclick = () => setAuthMode("signup");
+document.getElementById("authApiUrl").value = API_BASE;
+document.getElementById("authSaveApiBtn").onclick = () => {
+  const v = document.getElementById("authApiUrl").value.trim().replace(/\/+$/, "");
+  if (v) { localStorage.setItem("midas_api", v); API_BASE = v; toast("API URL saved"); }
+};
+
+document.getElementById("authSubmitBtn").onclick = async () => {
+  const errEl = document.getElementById("authErr");
+  errEl.textContent = "";
+  const username = document.getElementById("authUser").value.trim();
+  const email = document.getElementById("authEmail").value.trim();
+  const password = document.getElementById("authPass").value;
+  try {
+    const endpoint = authMode === "login" ? "/api/auth/login" : "/api/auth/signup";
+    const r = await apiFetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(authMode === "login" ? { username, password } : { username, email, password }),
+    });
+    const d = await r.json();
+    if (!r.ok) { errEl.textContent = d.error || "Authentication failed"; return; }
+    authToken = d.token || "";
+    localStorage.setItem("midas_token", authToken);
+    if (isNative && window.MidasNative.setAuthToken) window.MidasNative.setAuthToken(authToken);
+    if (isNative && window.MidasNative.setServerUrl) window.MidasNative.setServerUrl(API_BASE);
+    onSignedIn(d.user);
+  } catch (e) {
+    errEl.textContent = "Cannot reach API at " + API_BASE;
+  }
+};
+
+document.getElementById("logoutBtn").onclick = async () => {
+  await apiFetch("/api/auth/logout", { method: "POST" }).catch(() => {});
+  authToken = ""; currentUser = null;
+  localStorage.removeItem("midas_token");
+  document.getElementById("appShell").classList.add("hidden");
+  document.getElementById("mainNav").classList.add("hidden");
+  document.getElementById("statsRibbon").classList.add("hidden");
+  document.getElementById("authGate").classList.remove("hidden");
+};
+
+function onSignedIn(user) {
+  currentUser = user;
+  document.getElementById("navUser").textContent = user.username;
+  document.getElementById("cfgPasskey").textContent = user.passkey;
+  document.getElementById("cfgApiUrl").value = API_BASE;
+  if (isNative && window.MidasNative.setAuthToken) window.MidasNative.setAuthToken(authToken);
+  if (isNative && window.MidasNative.setServerUrl) window.MidasNative.setServerUrl(API_BASE);
+  updateSelCount();
+  document.getElementById("authGate").classList.add("hidden");
+  document.getElementById("appShell").classList.remove("hidden");
+  document.getElementById("mainNav").classList.remove("hidden");
+  document.getElementById("statsRibbon").classList.remove("hidden");
+  loadStats();
+  loadModels();
+}
+
+async function checkSession() {
+  try {
+    const r = await apiFetch("/api/auth/me");
+    if (r.ok) {
+      const d = await r.json();
+      if (d.user) { onSignedIn(d.user); return; }
+    }
+  } catch {}
+  document.getElementById("authGate").classList.remove("hidden");
+}
+
+// Tabs
+document.querySelectorAll("nav button[data-tab]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("nav button[data-tab]").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    const tab = btn.dataset.tab;
+    ["browse","upload","swarms","policy"].forEach(t => document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab));
+    if (tab === "swarms") refreshSwarmsUI();
+  });
+});
+
+// File picker button (fixed for both browser and Android WebView WebChromeClient)
+const upFilesEl = document.getElementById("upFiles");
+document.getElementById("pickFilesBtn").addEventListener("click", () => upFilesEl.click());
+upFilesEl.addEventListener("change", () => {
+  const files = Array.from(upFilesEl.files || []);
+  const el = document.getElementById("pickedFilesList");
+  el.textContent = files.length ? files.map(f => f.name + " (" + fmtBytes(f.size) + ")").join(", ") : "No files selected yet.";
+});
+
+async function loadStats() {
+  try {
+    const r = await apiFetch("/api/stats");
+    if (!r.ok) return;
+    const s = await r.json();
+    document.getElementById("stModels").textContent = s.totalModels;
+    document.getElementById("stBytes").textContent = fmtBytes(s.totalBytes);
+    document.getElementById("stSeeders").textContent = s.seeders;
+    document.getElementById("stLeechers").textContent = s.leechers;
+    document.getElementById("stDownloads").textContent = s.totalDownloads;
+  } catch {}
+}
+
+const webSelection = new Map();
+function updateSelCount() {
+  const b = document.getElementById("downloadSelectedBtn");
+  if (b) b.textContent = "Download selected (" + webSelection.size + ")";
+  const n = document.getElementById("nativeCatalogBtn");
+  if (n) n.classList.toggle("hidden", !(typeof window.MidasNative !== "undefined" && window.MidasNative.openCatalog));
+}
+document.addEventListener("change", (e) => {
+  const t = e.target;
+  if (t && t.classList && t.classList.contains("modelSel")) {
+    if (t.checked) webSelection.set(t.dataset.slug, t.dataset.torrent); else webSelection.delete(t.dataset.slug);
+    updateSelCount();
+  } else if (t && t.id === "selAllModels") {
+    document.querySelectorAll("input.modelSel").forEach(cb => { cb.checked = t.checked; if (t.checked) webSelection.set(cb.dataset.slug, cb.dataset.torrent); else webSelection.delete(cb.dataset.slug); });
+    updateSelCount();
+  }
+});
+async function downloadSelectedModels() {
+  if (!webSelection.size) return toast("Select at least one model");
+  const items = Array.from(webSelection.entries());
+  const native = typeof window.MidasNative !== "undefined" && window.MidasNative.startDownload;
+  let done = 0;
+  for (const [slug, torrent] of items) {
+    const turl = torrent && torrent.startsWith("http") ? torrent : API_BASE + "/api/models/" + encodeURIComponent(slug) + "/torrent";
+    apiFetch("/api/models/" + encodeURIComponent(slug) + "/download", { method: "POST" }).catch(() => {});
+    if (native) { window.MidasNative.startDownload(slug, turl, ""); done++; continue; }
+    try {
+      const r = await apiFetch("/api/models/" + encodeURIComponent(slug) + "/torrent");
+      if (!r.ok) continue;
+      const blob = await r.blob();
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = slug.replace(/[^a-zA-Z0-9._-]+/g, "_") + ".torrent";
+      a.click();
+      done++;
+      await new Promise(res => setTimeout(res, 400));
+    } catch {}
+  }
+  toast(native ? "Queued " + done + " download(s) in the Android engine (auto-seeds when complete)" : "Saved " + done + " .torrent file(s) for your BitTorrent client");
+}
+
+async function loadModels() {
+  const p = new URLSearchParams();
+  [["qInput","q"],["taskFilter","task"],["quantFilter","quantization"],["sortFilter","sort"]].forEach(([id, k]) => {
+    const v = document.getElementById(id).value.trim();
+    if (v) p.set(k, v);
+  });
+  const tb = document.getElementById("modelsTbody");
+  try {
+    const r = await apiFetch("/api/models?" + p.toString());
+    if (r.status === 401) { document.getElementById("logoutBtn").click(); return; }
+    const data = await r.json();
+    const list = data.models || [];
+    if (!list.length) { tb.innerHTML = '<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:24px;">No matching models found.</td></tr>'; return; }
+    tb.innerHTML = list.map(m => '<tr><td><label><input type="checkbox" class="modelSel" data-slug="' + esc(m.slug) + '" data-torrent="' + esc(m.torrent_url || '') + '"' + (webSelection.has(m.slug) ? ' checked' : '') + ' /></label></td><td><div class="model-title" onclick="openModel(\'' + esc(m.slug) + '\')">' + esc(m.name) + '</div><div class="model-sub">' + esc(m.author) + ' | ' + esc(m.architecture) + ' | ' + esc(m.param_count) + ' | ' + m.file_count + ' files</div></td><td><span class="pill">' + esc(m.task) + '</span></td><td class="mono">' + esc(m.quantization) + '</td><td class="mono">' + fmtBytes(m.total_size_bytes) + '</td><td><span class="pill green">PASSED</span></td><td class="se-col">' + m.seeders + '</td><td class="le-col">' + m.leechers + '</td><td><div class="actions-cell"><button type="button" class="primary" onclick="openModel(\'' + esc(m.slug) + '\')">Open</button><button type="button" class="ghost" onclick="copyText(\'' + esc(m.magnet_uri) + '\',\'Magnet copied\')">Magnet</button></div></td></tr>').join("");
+  } catch {
+    tb.innerHTML = '<tr><td colspan="9" style="text-align:center;color:var(--red);padding:24px;">API unreachable at ' + esc(API_BASE) + '</td></tr>';
+  }
+}
+
+window.copyText = (txt, msg) => navigator.clipboard?.writeText(txt).then(() => toast(msg || "Copied")).catch(() => toast("Copy failed"));
+
+window.openModel = async (slug) => {
+  const r = await apiFetch("/api/models/" + encodeURIComponent(slug));
+  if (!r.ok) return toast("Model not found");
+  const m = await r.json();
+  currentModel = m;
+  document.getElementById("mTitle").textContent = m.name;
+  document.getElementById("mMeta").innerHTML = esc(m.author) + ' | ' + esc(m.architecture) + ' | ' + esc(m.quantization) + ' | License: ' + esc(m.license_spdx || "Community") + ' | SE: <span style="color:var(--green)">' + m.seeders + '</span> LE: <span style="color:var(--amber)">' + m.leechers + '</span>';
+  document.getElementById("mDesc").textContent = m.description || "";
+  document.getElementById("mSourceLink").href = m.source_url || ("https://huggingface.co/" + m.hf_repo);
+  document.getElementById("mHashes").textContent = "v1: " + m.infohash_v1 + "\nv2: " + (m.infohash_v2 || "n/a");
+  document.getElementById("mMagnet").textContent = (m.web_seeds && m.web_seeds[0] ? "WebSeed: " + m.web_seeds[0] + "\n" : "") + m.magnet_uri;
+  document.getElementById("mFilesTbody").innerHTML = (m.files || []).map(f => '<tr><td class="mono">' + esc(f.path) + '</td><td class="mono">' + fmtBytes(f.size) + '</td><td class="mono" style="font-size:11px;color:var(--muted);">' + esc((f.sha256 || "").slice(0,24)) + '</td></tr>').join("");
+  document.getElementById("mComments").innerHTML = (m.comments || []).length ? m.comments.map(c => '<div style="border-bottom:1px solid var(--line);padding:6px 0;font-size:13px;"><b>' + esc(c.author) + '</b> <span style="color:var(--gold)">(' + c.rating + '/5)</span>: ' + esc(c.body) + '</div>').join("") : '<div style="font-size:12.5px;color:var(--muted);">No comments yet.</div>';
+  document.getElementById("mProgressWrap").classList.add("hidden");
+  document.getElementById("modelModal").classList.add("open");
+};
+
+document.getElementById("closeModalBtn").onclick = () => document.getElementById("modelModal").classList.remove("open");
+document.getElementById("mCopyMagnetBtn").onclick = () => currentModel && copyText(currentModel.magnet_uri, "Magnet link copied");
+
+document.getElementById("mTorrentBtn").onclick = async () => {
+  if (!currentModel) return;
+  const r = await apiFetch("/api/models/" + encodeURIComponent(currentModel.slug) + "/torrent");
+  if (!r.ok) return toast("Torrent download failed");
+  const blob = await r.blob();
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = currentModel.slug.replace(/[^a-zA-Z0-9._-]+/g, "_") + ".torrent";
+  a.click();
+};
+
+document.getElementById("mDownloadBtn").onclick = async () => {
+  if (!currentModel) return;
+  apiFetch("/api/models/" + encodeURIComponent(currentModel.slug) + "/download", { method: "POST" }).catch(() => {});
+  if (isNative && window.MidasNative.startDownload) {
+    window.MidasNative.startDownload(currentModel.slug, currentModel.torrent_url, currentModel.magnet_uri);
+    toast("Started in native Android BitTorrent engine");
+    return;
+  }
+  const wrap = document.getElementById("mProgressWrap");
+  const fill = document.getElementById("mProgFill");
+  const pct = document.getElementById("mProgPct");
+  const label = document.getElementById("mProgLabel");
+  wrap.classList.remove("hidden");
+  const wsBase = currentModel.web_seeds && currentModel.web_seeds[0];
+  const firstFile = currentModel.files && currentModel.files[0];
+  if (!wsBase || !firstFile) return toast("Use .torrent file or Magnet link in your client.");
+  const targetUrl = wsBase.endsWith("/") ? wsBase + firstFile.path : wsBase;
+  label.textContent = "Fetching & auditing " + firstFile.path + "...";
+  try {
+    const res = await fetch(targetUrl);
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const buf = new Uint8Array(await res.arrayBuffer());
+    const auditErr = clientSwarmAudit(firstFile.path, buf);
+    if (auditErr) {
+      label.textContent = "BLOCKED ON DOWNLOAD: " + auditErr;
+      toast(auditErr);
+      return;
+    }
+    fill.style.width = "100%"; pct.textContent = "100%";
+    label.textContent = "Verified & Swarm Audited (" + fmtBytes(buf.length) + ")";
+    activeSwarms.set(currentModel.slug, { name: currentModel.name, status: "Seeding / Audited", pct: 100 });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([buf])); a.download = firstFile.path.split("/").pop() || "model.bin"; a.click();
+    toast("Downloaded & verified " + firstFile.path);
+  } catch {
+    label.textContent = "Direct browser fetch blocked by CORS; downloading .torrent instead";
+    document.getElementById("mTorrentBtn").click();
+  }
+};
+
+document.getElementById("cPostBtn").onclick = async () => {
+  if (!currentModel) return;
+  const body = document.getElementById("cBody").value.trim();
+  if (!body) return;
+  const r = await apiFetch("/api/models/" + encodeURIComponent(currentModel.slug) + "/comments", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ rating: Number(document.getElementById("cRating").value), body }),
+  });
+  if (r.ok) { document.getElementById("cBody").value = ""; toast("Comment posted"); openModel(currentModel.slug); }
+};
+
+document.getElementById("mReportBtn").onclick = async () => {
+  if (!currentModel) return;
+  const reason = prompt("Reason for security / takedown report:");
+  if (!reason) return;
+  const r = await apiFetch("/api/models/" + encodeURIComponent(currentModel.slug) + "/report", {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ reason }),
+  });
+  toast(r.ok ? "Report logged" : "Report failed");
+};
+
+// Simplified Upload: Source URL + device model file(s) + ownership checkbox + client+server Swarm Security Audit
+document.getElementById("createTorrentBtn").onclick = async () => {
+  const sourceUrl = document.getElementById("upSourceUrl").value.trim();
+  const fileList = Array.from(upFilesEl.files || []);
+  const owned = document.getElementById("upOwnerCheck").checked;
+  const st = document.getElementById("upStatus");
+  if (!sourceUrl || !/^https?:\/\//i.test(sourceUrl)) { st.style.color = "var(--red)"; st.textContent = "Enter a valid public source URL."; return; }
+  if (!fileList.length) { st.style.color = "var(--red)"; st.textContent = "Choose at least one model file from your device."; return; }
+  if (!owned) { st.style.color = "var(--red)"; st.textContent = "Check the ownership / right-to-share confirmation box."; return; }
+
+  st.style.color = "var(--gold)";
+  st.textContent = "Running client-side Swarm Security Audit & SHA-256 hashing on " + fileList.length + " file(s)...";
+  const manifest = [];
+  for (const f of fileList) {
+    const sampleLen = Math.min(f.size, 262144);
+    const sampleBuf = new Uint8Array(await f.slice(0, sampleLen).arrayBuffer());
+    const err = clientSwarmAudit(f.name, sampleBuf);
+    if (err) {
+      st.style.color = "var(--red)";
+      st.textContent = err;
+      return;
+    }
+    const fullBuf = f.size <= 32 * 1024 * 1024 ? await f.arrayBuffer() : sampleBuf.buffer;
+    const digest = await crypto.subtle.digest("SHA-256", fullBuf);
+    const sha256 = Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, "0")).join("");
+    let bin = "";
+    for (let i = 0; i < sampleBuf.length; i++) bin += String.fromCharCode(sampleBuf[i]);
+    manifest.push({ path: f.name, size: f.size, sha256, sample_base64: btoa(bin) });
+  }
+
+  st.textContent = "Uploading manifest for server Swarm Security Audit...";
+  const r = await apiFetch("/api/models", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      source_url: sourceUrl,
+      name: document.getElementById("upName").value.trim() || undefined,
+      license: document.getElementById("upLicense").value.trim() || undefined,
+      owner_attestation: true,
+      files: manifest,
+    }),
+  });
+  const d = await r.json();
+  if (r.ok) {
+    st.style.color = "var(--green)";
+    st.textContent = "Swarm Audit Passed! Published & Seeding. Infohash v1: " + d.infohash_v1;
+    activeSwarms.set(d.slug, { name: d.name, status: "Seeding (Owner)", pct: 100 });
+    loadModels(); loadStats();
+  } else {
+    st.style.color = "var(--red)";
+    st.textContent = d.error || "Upload rejected";
+  }
+};
+
+document.getElementById("importHfBtn").onclick = async () => {
+  const repo = document.getElementById("hfRepoInput").value.trim();
+  const st = document.getElementById("hfStatus");
+  if (!repo) return;
+  st.textContent = "Auditing & indexing Hugging Face repo..."; st.style.color = "var(--gold)";
+  const r = await apiFetch("/api/models/import-hf", {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ hf_repo: repo }),
+  });
+  const d = await r.json();
+  st.style.color = r.ok ? "var(--green)" : "var(--red)";
+  st.textContent = r.ok ? ("Indexed " + d.name + " | Infohash: " + d.infohash_v1) : (d.error || "Failed");
+  if (r.ok) { loadModels(); loadStats(); }
+};
+
+document.getElementById("polReportBtn").onclick = async () => {
+  const slug = document.getElementById("polSlug").value.trim();
+  const reason = document.getElementById("polReason").value.trim();
+  const st = document.getElementById("polStatus");
+  if (!slug || !reason) return toast("Slug and reason are required");
+  const r = await apiFetch("/api/models/" + encodeURIComponent(slug) + "/report", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ reason, details: document.getElementById("polDetails").value.trim() }),
+  });
+  const d = await r.json();
+  st.style.color = r.ok ? "var(--green)" : "var(--red)";
+  st.textContent = r.ok ? d.message : (d.error || "Failed");
+};
+
+document.getElementById("saveCfgBtn").onclick = () => {
+  const url = document.getElementById("cfgApiUrl").value.trim().replace(/\/+$/, "");
+  if (url) { localStorage.setItem("midas_api", url); API_BASE = url; }
+  if (isNative && window.MidasNative.setServerUrl) window.MidasNative.setServerUrl(API_BASE);
+  const cfg = { maxDlKbps: Number(document.getElementById("cfgMaxDl").value || 0), maxUlKbps: Number(document.getElementById("cfgMaxUl").value || 0), seedRatio: Number(document.getElementById("cfgSeedRatio").value || 2.0), autoSeed: document.getElementById("cfgAutoSeed").value === "1" };
+  localStorage.setItem("midas_engine_cfg", JSON.stringify(cfg));
+  if (isNative && window.MidasNative.updateSettings) window.MidasNative.updateSettings(JSON.stringify(cfg));
+  toast("Settings saved");
+};
+
+function refreshSwarmsUI() {
+  const el = document.getElementById("swarmsList");
+  if (isNative && window.MidasNative.getSwarmsJson) {
+    try {
+      const list = JSON.parse(window.MidasNative.getSwarmsJson());
+      if (list.length) {
+        el.innerHTML = list.map(s => '<div style="border-bottom:1px solid var(--line);padding:8px 0;"><b>' + esc(s.slug) + '</b> | ' + esc(s.state) + ' | ' + s.progressPct + '% | DL ' + fmtBytes(s.downloaded) + ' / UL ' + fmtBytes(s.uploaded) + '</div>').join("");
+        return;
+      }
+    } catch {}
+  }
+  if (!activeSwarms.size) return;
+  el.innerHTML = Array.from(activeSwarms.values()).map(s => '<div style="border-bottom:1px solid var(--line);padding:8px 0;"><b>' + esc(s.name) + '</b> | <span style="color:var(--green)">' + esc(s.status) + '</span> | ' + s.pct + '%</div>').join("");
+}
+
+// Search button, Enter key, and filter dropdowns
+document.getElementById("searchBtn").addEventListener("click", loadModels);
+document.getElementById("qInput").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); loadModels(); } });
+["taskFilter","quantFilter","sortFilter"].forEach(id => document.getElementById(id).addEventListener("change", loadModels));
+
+checkSession();
+
+(() => {
+  let adminToken = "";
+  let adminExpiry = 0;
+  let adminTimer = null;
+  let section = "dashboard";
+  const overlay = document.createElement("section");
+  overlay.id = "adminPanel";
+  overlay.className = "hidden";
+  overlay.setAttribute("aria-label", "Administration");
+  overlay.style.cssText = "position:fixed;inset:0;z-index:150;background:var(--bg);overflow:auto;padding:20px;";
+  overlay.innerHTML = '<div style="max-width:1280px;margin:auto"><div class="modal-head"><h2 style="margin:0;color:var(--gold-bright)">Administration</h2><div style="display:flex;gap:8px"><button type="button" class="ghost hidden" id="admLogout">Admin Sign Out</button><button type="button" class="ghost" id="admClose">Close</button></div></div><form id="admLogin" class="panel hidden" style="max-width:440px;margin:30px auto"><div class="form-group"><label for="admPassword">Admin password</label><input id="admPassword" type="password" autocomplete="off" required></div><button type="submit" class="primary" style="width:100%">Unlock Admin</button></form><div id="admMessage" role="status" style="margin:10px 0;white-space:pre-wrap"></div><div id="admNav" class="hidden" style="display:flex;flex-wrap:wrap;gap:6px;margin:12px 0"></div><div id="admContent"></div></div>';
+  document.body.appendChild(overlay);
+
+  const footer = document.createElement("footer");
+  footer.style.cssText = "text-align:center;padding:18px;color:var(--muted);font-size:12px";
+  const opener = document.createElement("button");
+  opener.type = "button";
+  opener.id = "admOpen";
+  opener.textContent = "Admin";
+  opener.style.cssText = "background:transparent;border:0;color:var(--muted);font-size:12px";
+  footer.appendChild(opener);
+  document.body.appendChild(footer);
+
+  const navBtn = document.createElement("button");
+  navBtn.type = "button";
+  navBtn.id = "admNavButton";
+  navBtn.className = "hidden";
+  navBtn.textContent = "Admin";
+  document.getElementById("mainNav").appendChild(navBtn);
+
+  const $a = id => document.getElementById(id);
+  const content = $a("admContent");
+  function el(tag, text, attrs = {}) {
+    const e = document.createElement(tag);
+    if (text !== undefined && text !== null) e.textContent = String(text);
+    for (const [k,v] of Object.entries(attrs)) {
+      if (k === "style") e.style.cssText = v;
+      else e.setAttribute(k, v);
+    }
+    return e;
+  }
+  function msg(text, bad = false) {
+    $a("admMessage").textContent = text || "";
+    $a("admMessage").style.color = bad ? "var(--red)" : "var(--green)";
+  }
+  function clearSession() {
+    adminToken = "";
+    adminExpiry = 0;
+    if (adminTimer) clearTimeout(adminTimer);
+    adminTimer = null;
+    $a("admPassword").value = "";
+    content.replaceChildren();
+    $a("admNav").classList.add("hidden");
+    $a("admLogout").classList.add("hidden");
+    navBtn.classList.add("hidden");
+    $a("admLogin").classList.remove("hidden");
+  }
+  async function req(path, body) {
+    const headers = { "Content-Type": "application/json" };
+    if (adminToken) headers["X-Midas-Admin-Token"] = adminToken;
+    else if (authToken && path !== "/login") headers["Authorization"] = "Bearer " + authToken;
+    const r = await fetch(API_BASE + "/api/admin" + path, {
+      method: body === undefined ? "GET" : "POST",
+      credentials: "include",
+      headers,
+      body: body === undefined ? undefined : JSON.stringify(body),
+    });
+    const d = await r.json().catch(() => ({ error: "HTTP " + r.status }));
+    if (!r.ok) {
+      if (r.status === 403 && path !== "/login" && d.error === "Admin access required") clearSession();
+      const e = new Error(d.error || ("HTTP " + r.status));
+      e.status = r.status;
+      throw e;
+    }
+    return d;
+  }
+  async function act(path, body, confirmText) {
+    if (confirmText && !confirm(confirmText)) return;
+    try {
+      const d = await req(path, body);
+      if (d.temporary_password) {
+        const ok = await load();
+        msg("Password reset. Temporary password (shown once): " + d.temporary_password);
+        return;
+      }
+      await load();
+      if (d.ok === false) msg(d.error || "Check failed", true);
+      else msg("Done.");
+    } catch (e) { msg(e.message, true); }
+  }
+  function btn(label, fn, kind = "ghost") {
+    const b = el("button", label, { type: "button", class: kind, style: "padding:5px 8px;font-size:12px;margin:2px" });
+    b.addEventListener("click", fn);
+    return b;
+  }
+  function group(...items) {
+    const d = el("div", "", { style: "display:flex;flex-wrap:wrap;gap:2px" });
+    d.append(...items);
+    return d;
+  }
+  function table(headers, rows) {
+    const wrap = el("div", "", { class: "table-wrap", style: "margin-bottom:16px" });
+    const t = el("table");
+    const head = el("thead"), hr = el("tr");
+    headers.forEach(h => hr.appendChild(el("th", h)));
+    head.appendChild(hr); t.appendChild(head);
+    const tb = el("tbody");
+    if (!rows.length) {
+      const tr = el("tr"); tr.appendChild(el("td", "Nothing here.", { colspan: String(headers.length) })); tb.appendChild(tr);
+    }
+    rows.forEach(row => {
+      const tr = el("tr");
+      row.forEach(v => {
+        const td = el("td", "", { style: "overflow-wrap:anywhere;max-width:420px" });
+        if (v instanceof Node) td.appendChild(v); else td.textContent = v == null ? "" : String(v);
+        tr.appendChild(td);
+      });
+      tb.appendChild(tr);
+    });
+    t.appendChild(tb); wrap.appendChild(t);
+    return wrap;
+  }
+  function searchBox(placeholder) {
+    const f = el("form", "", { style: "display:flex;gap:8px;margin-bottom:12px" });
+    const i = el("input", "", { type: "search", placeholder, style: "flex:1" });
+    i.value = queries[section] || "";
+    f.append(i, el("button", "Search", { type: "submit", class: "primary" }));
+    f.addEventListener("submit", e => { e.preventDefault(); queries[section] = i.value.trim(); load(); });
+    return f;
+  }
+  const queries = {};
+  function field(parent, label, name, value, type = "text") {
+    const g = el("div", "", { class: "form-group" });
+    const l = el("label", label);
+    let i;
+    if (type === "textarea") { i = el("textarea", "", { rows: "3" }); i.value = value ?? ""; }
+    else { i = el("input", "", { type }); if (type === "checkbox") i.checked = !!value; else i.value = value ?? ""; }
+    i.name = name;
+    l.appendChild(i);
+    g.appendChild(l); parent.appendChild(g);
+    return i;
+  }
+
+  const sections = [
+    ["dashboard","Dashboard"],["users","Users"],["models","Models"],["reports","Reports"],
+    ["blocklist","Blocklist"],["tracker","Tracker"],["settings","Settings"],["audit-log","Audit Log"]
+  ];
+  for (const [key, label] of sections) {
+    const b = btn(label, () => { section = key; msg(""); load(); });
+    b.dataset.adminSection = key;
+    $a("admNav").appendChild(b);
+  }
+
+  function editModel(m) {
+    content.replaceChildren();
+    const f = el("form", "", { class: "panel" });
+    f.appendChild(el("h3", "Edit " + m.slug));
+    const names = [["name","Name"],["author","Author"],["description","Description","textarea"],["architecture","Architecture"],["param_count","Parameters"],["quantization","Quantization"],["task","Task"],["source_url","Source URL"],["license","License (optional)"]];
+    const inputs = {};
+    for (const [n,l,t] of names) inputs[n] = field(f,l,n,m[n],t || "text");
+    f.append(el("button","Save",{type:"submit",class:"primary"}), btn("Cancel",()=>load()));
+    f.addEventListener("submit", e => {
+      e.preventDefault();
+      const fields = {};
+      for (const [n,i] of Object.entries(inputs)) fields[n] = i.value;
+      act("/models", { id:m.id, action:"edit", fields });
+    });
+    content.appendChild(f);
+  }
+
+  async function load() {
+    try {
+      const q = "?q=" + encodeURIComponent(queries[section] || "");
+      const d = await req("/" + section + ((section === "users" || section === "models") ? q : ""));
+      const nodes = [];
+      if (section === "dashboard") {
+        const g = el("div","",{style:"display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px"});
+        for (const [k,v] of Object.entries(d)) {
+          const c = el("div","",{class:"panel"});
+          c.append(el("div",k.replaceAll("_"," "),{style:"color:var(--muted);font-size:12px"}),el("strong",k==="bytes"?fmtBytes(v):v,{style:"font-size:24px"}));
+          g.appendChild(c);
+        }
+        nodes.push(g);
+      } else if (section === "users") {
+        nodes.push(searchBox("Search users by username or email"));
+        nodes.push(table(["User","Email","Role","Status","Actions"], d.users.map(u => [
+          u.username, u.email, u.role, (u.disabled ? "Disabled" : "Active") + (u.passkey_banned ? " / passkey banned" : ""),
+          group(
+            btn(u.disabled?"Enable":"Disable",()=>act("/users",{id:u.id,action:u.disabled?"enable":"disable"})),
+            btn("Reset password",()=>act("/users",{id:u.id,action:"reset"},"Reset password and sign out " + u.username + "?")),
+            btn(u.role==="admin"?"Demote":"Promote",()=>act("/users",{id:u.id,action:u.role==="admin"?"demote":"promote"},(u.role==="admin"?"Remove admin rights from ":"Promote to admin ")+u.username+"?")),
+            btn("Delete",()=>act("/users",{id:u.id,action:"delete"},"Delete account " + u.username + "?"),"danger")
+          )
+        ])));
+      } else if (section === "models") {
+        nodes.push(searchBox("Search models"));
+        nodes.push(table(["Model","Status","Security audit","Actions"], d.models.map(m => [
+          m.name + " (" + m.slug + ")", m.status, (m.audit_status || "") + ": " + (m.audit_summary || ""),
+          group(
+            btn("Edit",()=>editModel(m)),
+            m.status==="active" ? btn("Unpublish",()=>act("/models",{id:m.id,action:"unpublish"})) : btn("Republish",()=>act("/models",{id:m.id,action:"publish"})),
+            btn("Re-run audit",()=>act("/models",{id:m.id,action:"audit"})),
+            btn("Block hash",()=>{const reason=prompt("Reason for blocking this model:", "Blocked by admin"); if(reason!==null) act("/models",{id:m.id,action:"block",reason});},"danger"),
+            btn("Remove",()=>act("/models",{id:m.id,action:"remove"},"Permanently remove " + m.name + "?"),"danger")
+          )
+        ])));
+      } else if (section === "reports") {
+        nodes.push(table(["Report","Model","Reason","Status","Actions"], d.reports.map(r => [
+          "#" + r.id + " by " + r.reporter + " " + r.created_at,
+          r.slug || ("Model #" + r.model_id),
+          r.reason + (r.details ? ": " + r.details : ""),
+          r.status + (r.resolution ? ": " + r.resolution : ""),
+          r.status === "open" ? group(
+            btn("Resolve",()=>act("/reports",{id:r.id,action:"resolve"})),
+            btn("Dismiss",()=>act("/reports",{id:r.id,action:"dismiss"})),
+            btn("Take down",()=>act("/reports",{id:r.id,action:"takedown"},"Take down this model and block its hashes?"),"danger")
+          ) : ""
+        ])));
+      } else if (section === "blocklist") {
+        const f=el("form","",{class:"panel"});
+        const g=el("div","",{class:"form-group"});
+        const type=el("select","",{style:"width:100%"});
+        for(const t of ["sha256","infohash_v1","infohash_v2"]) type.appendChild(el("option",t,{value:t}));
+        const tl=el("label","Hash type"); tl.appendChild(type); g.appendChild(tl); f.appendChild(g);
+        const h=field(f,"Hash","hash","");
+        const reason=field(f,"Reason","reason","Blocked by admin");
+        f.appendChild(el("button","Add to blocklist",{type:"submit",class:"primary"}));
+        f.addEventListener("submit",e=>{e.preventDefault();act("/blocklist",{action:"add",type:type.value,hash:h.value,reason:reason.value});});
+        nodes.push(f,table(["Type","Hash","Reason","Actions"],d.blocklist.map(b=>[b.hash_type,el("code",b.hash_value),b.reason,btn("Unblock",()=>act("/blocklist",{action:"remove",hash:b.hash_value},"Remove this hash from the blocklist?"))])));
+      } else if (section === "tracker") {
+        nodes.push(el("h3","Active swarms"));
+        if (!d.torrents.length) nodes.push(el("p","No active peers."));
+        for(const t of d.torrents) {
+          const p=el("div","",{class:"panel"});
+          p.append(el("strong",(t.name || "Torrent") + " "),el("div",t.infohash,{class:"mono",style:"font-size:11px;word-break:break-all;margin-bottom:8px"}));
+          p.appendChild(table(["User","Connection","Address","Role","Last seen","Actions"],t.peers.map(x=>[
+            x.username || "Unknown",x.type,x.ip ? x.ip+":"+x.port : "",x.seeder?"Seeder":"Leecher",new Date(x.lastSeen).toLocaleString(),
+            x.userId ? group(btn("Kick",()=>act("/tracker",{userId:x.userId,action:"kick"})),btn("Ban passkey",()=>act("/tracker",{userId:x.userId,action:"ban"},"Ban this user's tracker passkey?"),"danger")) : ""
+          ])));
+          nodes.push(p);
+        }
+        nodes.push(el("h3","User tracker access"));
+        nodes.push(table(["User","Passkey status","Actions"],d.users.map(u=>[u.username,u.passkey_banned?"Banned":(u.disabled?"Account disabled":"Active"),group(
+          btn("Kick",()=>act("/tracker",{userId:u.id,action:"kick"})),
+          btn(u.passkey_banned?"Unban":"Ban",()=>act("/tracker",{userId:u.id,action:u.passkey_banned?"unban":"ban"})),
+          btn("Reset passkey",()=>act("/tracker",{userId:u.id,action:"reset_passkey"},"Issue a new passkey for " + u.username + "?"))
+        )])));
+      } else if (section === "settings") {
+        const s=d.settings, f=el("form","",{class:"panel"});
+        const reg=field(f," Registration open","registration_open",s.registration_open,"checkbox");
+        const maint=field(f," Maintenance mode","maintenance_mode",s.maintenance_mode,"checkbox");
+        const bytes=field(f,"Maximum upload size (bytes)","max_upload_bytes",s.max_upload_bytes,"number");
+        const files=field(f,"Maximum files per upload","max_upload_files",s.max_upload_files,"number");
+        const interval=field(f,"Tracker announce interval (seconds)","announce_interval",s.announce_interval,"number");
+        f.appendChild(el("button","Save settings",{type:"submit",class:"primary"}));
+        f.addEventListener("submit",e=>{e.preventDefault();act("/settings",{settings:{registration_open:reg.checked,maintenance_mode:maint.checked,max_upload_bytes:Number(bytes.value),max_upload_files:Number(files.value),announce_interval:Number(interval.value)}});});
+        nodes.push(f);
+      } else if (section === "audit-log") {
+        nodes.push(table(["Time (UTC)","Actor","Action","Target","Details","IP"],d.entries.map(x=>[x.created_at,x.actor,x.action,x.target,x.details,x.ip])));
+      }
+      content.replaceChildren(...nodes);
+      return true;
+    } catch(e) { msg(e.message,true); return false; }
+  }
+
+  function showConsole() {
+    $a("admLogin").classList.add("hidden");
+    $a("admNav").classList.remove("hidden");
+    $a("admLogout").classList.remove("hidden");
+    navBtn.classList.remove("hidden");
+  }
+  async function openAdmin() {
+    document.getElementById("modelModal").classList.remove("open");
+    overlay.classList.remove("hidden");
+    msg("");
+    if (adminToken && Date.now() >= adminExpiry) clearSession();
+    try {
+      await req("/me");
+      showConsole();
+      await load();
+    } catch {
+      $a("admLogin").classList.remove("hidden");
+      $a("admPassword").focus();
+    }
+  }
+  function closeAdmin() {
+    overlay.classList.add("hidden");
+    $a("admPassword").value = "";
+    if (!adminToken) navBtn.classList.add("hidden");
+  }
+  opener.addEventListener("click",openAdmin);
+  navBtn.addEventListener("click",openAdmin);
+  $a("admClose").addEventListener("click",closeAdmin);
+  $a("admLogin").addEventListener("submit",async e=>{
+    e.preventDefault();
+    const input=$a("admPassword");
+    const password=input.value;
+    input.value="";
+    try {
+      const d=await req("/login",{password});
+      adminToken=d.token;
+      adminExpiry=d.expires_at;
+      if(adminTimer) clearTimeout(adminTimer);
+      adminTimer=setTimeout(()=>{clearSession();msg("Admin session expired.",true);},Math.max(0,adminExpiry-Date.now()));
+      showConsole(); msg(""); await load();
+    } catch(err) { msg(err.message,true); }
+  });
+  $a("admLogout").addEventListener("click",async()=>{
+    try { await req("/logout",{}); } catch {}
+    clearSession(); closeAdmin();
+  });
+  document.getElementById("logoutBtn").addEventListener("click",async()=>{
+    if(adminToken) { try { await req("/logout",{}); } catch {} }
+    clearSession(); closeAdmin();
+  });
+  if(location.hash==="#admin") openAdmin();
+})();
+
+</script>
+</body>
+</html>

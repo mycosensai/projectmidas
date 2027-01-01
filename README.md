@@ -1,29 +1,39 @@
-# Project Midas — local prototype
+# Midas Mesh v1.0.0
 
-A license-aware catalog and opt-in BitTorrent mirroring proof-of-concept.
+Open AI Model BitTorrent Network: a Pirate Bay style index and peer-to-peer distribution network exclusively for openly licensed, redistributable AI models (LLMs, embeddings, speech, vision, adapters). Strictly zero copyright infringement or piracy.
 
-## Run locally
+## Architecture
 
-Requires Node.js 20+. `npm start` starts the web app at http://127.0.0.1:8787. State is in `data/midas.sqlite.json` (JSON in this prototype); models are NOT automatically downloaded or shared.
+- `worker/`: Cloudflare Worker + D1 catalog + R2 `.torrent` storage + Durable Object BitTorrent tracker (`/announce` BEP 3 HTTP, `/scrape` BEP 48 HTTP, `/ws` WebTorrent WebSocket tracker) + Gold-on-Obsidian TPB-style web app UI.
+- `android/`: Native Android app (`com.ratchetkrewelabs.midasmesh`, v1.0.0) with a native Java BitTorrent v1/v2 hybrid engine (HTTP announce/scrape, TCP peer wire leecher + `ServerSocket` seeder, BEP 19 HTTP web seed fallback, SHA-1/SHA-256 piece verification, pause/resume, bandwidth limits, target seed ratio, local model library) and the Midas Mesh Gold-on-Obsidian UI.
+- `scripts/seed-catalog.mjs`: Seeds 20 openly licensed models with real Hugging Face SHA-256 manifests and BEP 19 web seeds.
+- `scripts/e2e-test.mjs`: End-to-end verification of license gates, tracker announce/scrape, BEP 19 web seed download, and two-peer TCP BitTorrent swarm transfer with piece hash verification.
 
-- `/` — project explainer and node map (illustrative, browser-generated points; not live geolocation).
-- `/catalog` — public listing/forum, local search and detail pages.
-- `/admin` — local admin overview and operational controls. In this prototype controls affect local app settings only and are not an authentication boundary; do not expose this port to the internet.
-- `/api/health`, `/api/catalog`, `/api/admin` — inspect API.
+## No-Piracy Safeguards
 
-## Add a model locally
+1. Mandatory verified redistributable license allowlist (Apache-2.0, MIT, BSD, CC-BY, CC0, OpenRAIL, Llama/Gemma/Qwen/DeepSeek community licenses).
+2. Live Hugging Face API verification rejecting gated, private, or unlicensed repos.
+3. Strict model-only file extension allowlist blocking media, executables, archives, and non-model content.
+4. SHA-256 and infohash blocklist + takedown reporting endpoint and policy page.
 
-1. Copy legally redistributable model files into a directory.
-2. Start the server and open `/catalog`.
-3. Use **Register local model folder** to submit an absolute local path. This prototype does not accept uploads and does not download the path's contents over HTTP. It generates a v1 torrent and piece hashes for files on disk.
-4. Review the license, source, and provenance fields before publishing the listing.
+## Local Development & Testing
 
-**Important:** this first slice does not initiate a BitTorrent transfer or publicly announce the torrent. The preceding local seed/leech experiment is in `../model-seed`; the web prototype only generates metadata. Public seeding requires a tracker/DHT-capable client, a model directory the process can read, egress/port configuration, a tested VPN kill switch, and user opt-in. No admin toggle can replace those host/network prerequisites.
+```bash
+cd worker
+npx wrangler d1 migrations apply midas-mesh-db --local
+npx wrangler dev --port 8790 --local
+# In another shell:
+node ../scripts/seed-catalog.mjs
+node ../scripts/e2e-test.mjs
+```
 
-## Anonymous mode
+## Building the Android APK
 
-Read-only catalog browsing needs no account. Posting and changes in this prototype are local and unprotected; it is not safe to run on a public interface. Real anonymous participation would still expose network metadata to a tracker/peer unless routed correctly; do not promise anonymity. Add rate limits, moderation/abuse reporting, CSRF defenses, authentication for admin, signed manifests, backups, logs policy, and threat-model review before deployment.
+```bash
+bash android/build-apk.sh
+# Outputs artifacts/MidasMesh-v1.0.0.apk and artifacts/MidasMesh-v1.0.0-apk.zip
+```
 
-## Scope
+## v1.2.0 administration
 
-The request for "1,000 features" is converted into a small, testable first slice rather than a giant unverified feature dump. No claims of legal, anonymity, security, live map, or production readiness are made. Only list models whose licenses permit redistribution; maintain takedown/contact process and provenance. Do not list leaked or access-controlled weights.
+The Admin link in the footer opens a hidden administration panel on both the website and Android app. See DEPLOY.md for local setup and the deployment plan.
