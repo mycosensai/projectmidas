@@ -164,13 +164,15 @@ tbody tr:hover { background: rgba(212,175,55,0.05); }
             <option value="rating">Sort: Top Rated</option>
           </select>
           <button type="button" class="primary" id="searchBtn">Search</button>
+          <button type="button" class="primary" id="downloadSelectedBtn" onclick="downloadSelectedModels()">Download selected (0)</button>
+          <button type="button" class="ghost hidden" id="nativeCatalogBtn" onclick="window.MidasNative.openCatalog()">Native Catalog</button>
         </div>
         <div class="table-wrap">
           <table>
             <thead>
-              <tr><th>Model / Architecture</th><th>Task</th><th>Format</th><th>Size</th><th>Audit</th><th>SE</th><th>LE</th><th>Actions</th></tr>
+              <tr><th><input type="checkbox" id="selAllModels" title="Select all" /></th><th>Model / Architecture</th><th>Task</th><th>Format</th><th>Size</th><th>Audit</th><th>SE</th><th>LE</th><th>Actions</th></tr>
             </thead>
-            <tbody id="modelsTbody"><tr><td colspan="8" style="text-align:center;color:var(--muted);padding:26px;">Loading models...</td></tr></tbody>
+            <tbody id="modelsTbody"><tr><td colspan="9" style="text-align:center;color:var(--muted);padding:26px;">Loading models...</td></tr></tbody>
           </table>
         </div>
       </div>
@@ -310,7 +312,7 @@ tbody tr:hover { background: rgba(212,175,55,0.05); }
 <div class="toast" id="toast"></div>
 
 <script>
-const DEFAULT_API = "http://127.0.0.1:8787";
+const DEFAULT_API = "http://cyberdash.tailc1349b.ts.net:8787";
 let API_BASE = (() => {
   try { const s = localStorage.getItem("midas_api"); if (s) return s.replace(/\/+$/, ""); } catch {}
   if (location.protocol === "http:" || location.protocol === "https:") return location.origin;
@@ -407,6 +409,7 @@ document.getElementById("authSubmitBtn").onclick = async () => {
     authToken = d.token || "";
     localStorage.setItem("midas_token", authToken);
     if (isNative && window.MidasNative.setAuthToken) window.MidasNative.setAuthToken(authToken);
+    if (isNative && window.MidasNative.setServerUrl) window.MidasNative.setServerUrl(API_BASE);
     onSignedIn(d.user);
   } catch (e) {
     errEl.textContent = "Cannot reach API at " + API_BASE;
@@ -428,6 +431,9 @@ function onSignedIn(user) {
   document.getElementById("navUser").textContent = user.username;
   document.getElementById("cfgPasskey").textContent = user.passkey;
   document.getElementById("cfgApiUrl").value = API_BASE;
+  if (isNative && window.MidasNative.setAuthToken) window.MidasNative.setAuthToken(authToken);
+  if (isNative && window.MidasNative.setServerUrl) window.MidasNative.setServerUrl(API_BASE);
+  updateSelCount();
   document.getElementById("authGate").classList.add("hidden");
   document.getElementById("appShell").classList.remove("hidden");
   document.getElementById("mainNav").classList.remove("hidden");
@@ -480,6 +486,47 @@ async function loadStats() {
   } catch {}
 }
 
+const webSelection = new Map();
+function updateSelCount() {
+  const b = document.getElementById("downloadSelectedBtn");
+  if (b) b.textContent = "Download selected (" + webSelection.size + ")";
+  const n = document.getElementById("nativeCatalogBtn");
+  if (n) n.classList.toggle("hidden", !(typeof window.MidasNative !== "undefined" && window.MidasNative.openCatalog));
+}
+document.addEventListener("change", (e) => {
+  const t = e.target;
+  if (t && t.classList && t.classList.contains("modelSel")) {
+    if (t.checked) webSelection.set(t.dataset.slug, t.dataset.torrent); else webSelection.delete(t.dataset.slug);
+    updateSelCount();
+  } else if (t && t.id === "selAllModels") {
+    document.querySelectorAll("input.modelSel").forEach(cb => { cb.checked = t.checked; if (t.checked) webSelection.set(cb.dataset.slug, cb.dataset.torrent); else webSelection.delete(cb.dataset.slug); });
+    updateSelCount();
+  }
+});
+async function downloadSelectedModels() {
+  if (!webSelection.size) return toast("Select at least one model");
+  const items = Array.from(webSelection.entries());
+  const native = typeof window.MidasNative !== "undefined" && window.MidasNative.startDownload;
+  let done = 0;
+  for (const [slug, torrent] of items) {
+    const turl = torrent && torrent.startsWith("http") ? torrent : API_BASE + "/api/models/" + encodeURIComponent(slug) + "/torrent";
+    apiFetch("/api/models/" + encodeURIComponent(slug) + "/download", { method: "POST" }).catch(() => {});
+    if (native) { window.MidasNative.startDownload(slug, turl, ""); done++; continue; }
+    try {
+      const r = await apiFetch("/api/models/" + encodeURIComponent(slug) + "/torrent");
+      if (!r.ok) continue;
+      const blob = await r.blob();
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = slug.replace(/[^a-zA-Z0-9._-]+/g, "_") + ".torrent";
+      a.click();
+      done++;
+      await new Promise(res => setTimeout(res, 400));
+    } catch {}
+  }
+  toast(native ? "Queued " + done + " download(s) in the Android engine (auto-seeds when complete)" : "Saved " + done + " .torrent file(s) for your BitTorrent client");
+}
+
 async function loadModels() {
   const p = new URLSearchParams();
   [["qInput","q"],["taskFilter","task"],["quantFilter","quantization"],["sortFilter","sort"]].forEach(([id, k]) => {
@@ -492,10 +539,10 @@ async function loadModels() {
     if (r.status === 401) { document.getElementById("logoutBtn").click(); return; }
     const data = await r.json();
     const list = data.models || [];
-    if (!list.length) { tb.innerHTML = '<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:24px;">No matching models found.</td></tr>'; return; }
-    tb.innerHTML = list.map(m => '<tr><td><div class="model-title" onclick="openModel(\'' + esc(m.slug) + '\')">' + esc(m.name) + '</div><div class="model-sub">' + esc(m.author) + ' | ' + esc(m.architecture) + ' | ' + esc(m.param_count) + ' | ' + m.file_count + ' files</div></td><td><span class="pill">' + esc(m.task) + '</span></td><td class="mono">' + esc(m.quantization) + '</td><td class="mono">' + fmtBytes(m.total_size_bytes) + '</td><td><span class="pill green">PASSED</span></td><td class="se-col">' + m.seeders + '</td><td class="le-col">' + m.leechers + '</td><td><div class="actions-cell"><button type="button" class="primary" onclick="openModel(\'' + esc(m.slug) + '\')">Open</button><button type="button" class="ghost" onclick="copyText(\'' + esc(m.magnet_uri) + '\',\'Magnet copied\')">Magnet</button></div></td></tr>').join("");
+    if (!list.length) { tb.innerHTML = '<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:24px;">No matching models found.</td></tr>'; return; }
+    tb.innerHTML = list.map(m => '<tr><td><label><input type="checkbox" class="modelSel" data-slug="' + esc(m.slug) + '" data-torrent="' + esc(m.torrent_url || '') + '"' + (webSelection.has(m.slug) ? ' checked' : '') + ' /></label></td><td><div class="model-title" onclick="openModel(\'' + esc(m.slug) + '\')">' + esc(m.name) + '</div><div class="model-sub">' + esc(m.author) + ' | ' + esc(m.architecture) + ' | ' + esc(m.param_count) + ' | ' + m.file_count + ' files</div></td><td><span class="pill">' + esc(m.task) + '</span></td><td class="mono">' + esc(m.quantization) + '</td><td class="mono">' + fmtBytes(m.total_size_bytes) + '</td><td><span class="pill green">PASSED</span></td><td class="se-col">' + m.seeders + '</td><td class="le-col">' + m.leechers + '</td><td><div class="actions-cell"><button type="button" class="primary" onclick="openModel(\'' + esc(m.slug) + '\')">Open</button><button type="button" class="ghost" onclick="copyText(\'' + esc(m.magnet_uri) + '\',\'Magnet copied\')">Magnet</button></div></td></tr>').join("");
   } catch {
-    tb.innerHTML = '<tr><td colspan="8" style="text-align:center;color:var(--red);padding:24px;">API unreachable at ' + esc(API_BASE) + '</td></tr>';
+    tb.innerHTML = '<tr><td colspan="9" style="text-align:center;color:var(--red);padding:24px;">API unreachable at ' + esc(API_BASE) + '</td></tr>';
   }
 }
 
@@ -676,6 +723,7 @@ document.getElementById("polReportBtn").onclick = async () => {
 document.getElementById("saveCfgBtn").onclick = () => {
   const url = document.getElementById("cfgApiUrl").value.trim().replace(/\/+$/, "");
   if (url) { localStorage.setItem("midas_api", url); API_BASE = url; }
+  if (isNative && window.MidasNative.setServerUrl) window.MidasNative.setServerUrl(API_BASE);
   const cfg = { maxDlKbps: Number(document.getElementById("cfgMaxDl").value || 0), maxUlKbps: Number(document.getElementById("cfgMaxUl").value || 0), seedRatio: Number(document.getElementById("cfgSeedRatio").value || 2.0), autoSeed: document.getElementById("cfgAutoSeed").value === "1" };
   localStorage.setItem("midas_engine_cfg", JSON.stringify(cfg));
   if (isNative && window.MidasNative.updateSettings) window.MidasNative.updateSettings(JSON.stringify(cfg));

@@ -22,9 +22,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        File modelsDir = getExternalFilesDir("models");
-        if (modelsDir == null) modelsDir = new File(getFilesDir(), "models");
-        engine = new MidasTorrentEngine(modelsDir);
+        engine = EngineHolder.engine(this);
 
         webView = new WebView(this);
         WebSettings ws = webView.getSettings();
@@ -55,6 +53,9 @@ public class MainActivity extends Activity {
             }
         });
         webView.addJavascriptInterface(new MidasBridge(), "MidasNative");
+        if (android.os.Build.VERSION.SDK_INT >= 33 && checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[]{ android.Manifest.permission.POST_NOTIFICATIONS }, 1302);
+        }
         setContentView(webView);
         webView.loadUrl("file:///android_asset/www/index.html");
     }
@@ -90,11 +91,24 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void setAuthToken(String token) {
             engine.setAuthToken(token);
+            EngineHolder.prefs(MainActivity.this).edit().putString("token", token == null ? "" : token).apply();
+        }
+
+        /** Called by the website with the current server URL so the native catalog uses the same server. */
+        @JavascriptInterface
+        public void setServerUrl(String url) {
+            if (url != null && url.startsWith("http")) EngineHolder.prefs(MainActivity.this).edit().putString("server", url.replaceAll("/+$", "")).apply();
+        }
+
+        @JavascriptInterface
+        public void openCatalog() {
+            runOnUiThread(() -> startActivity(new Intent(MainActivity.this, CatalogActivity.class)));
         }
 
         @JavascriptInterface
         public void startDownload(String slug, String torrentUrl, String magnetUri) {
             engine.startDownload(slug, torrentUrl);
+            SeedService.start(MainActivity.this);
         }
 
         @JavascriptInterface
@@ -111,6 +125,8 @@ public class MainActivity extends Activity {
         public void updateSettings(String jsonCfg) {
             try {
                 org.json.JSONObject o = new org.json.JSONObject(jsonCfg);
+                EngineHolder.prefs(MainActivity.this).edit().putString("autoSeed", o.optBoolean("autoSeed", true) ? "1" : "0")
+                    .putInt("maxDlKbps", o.optInt("maxDlKbps", 0)).putInt("maxUlKbps", o.optInt("maxUlKbps", 0)).apply();
                 engine.updateSettings(
                     o.optInt("maxDlKbps", 0),
                     o.optInt("maxUlKbps", 0),
